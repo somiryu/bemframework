@@ -1,157 +1,700 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import { bemContent, type Lang } from '$lib/content/bem';
-	import { triviaData } from '$lib/content/trivia';
-	import { gameState } from '$lib/gameStore';
-
 	import SEO from '$lib/components/SEO.svelte';
-	import HeroSection from '$lib/components/sections/HeroSection.svelte';
-	import IntroductionSection from '$lib/components/sections/IntroductionSection.svelte';
-	import TextSection from '$lib/components/sections/TextSection.svelte';
-	import ArchitectureSection from '$lib/components/sections/ArchitectureSection.svelte';
-	import GameDesignSection from '$lib/components/sections/GameDesignSection.svelte';
-	import ParadigmsSection from '$lib/components/sections/ParadigmsSection.svelte';
-	import DriversSection from '$lib/components/sections/DriversSection.svelte';
-	import CreatorSection from '$lib/components/sections/CreatorSection.svelte';
-	import DisciplineSection from '$lib/components/sections/DisciplineSection.svelte';
-	import TriviaCard from '$lib/components/sections/TriviaCard.svelte';
-	import BEMCard from '$lib/components/BEMCard.svelte';
-	import { fade } from 'svelte/transition';
+	import EngagementCurve from '$lib/components/home/EngagementCurve.svelte';
+	import { landing } from '$lib/content/landing';
+	import {
+		services,
+		domains,
+		cases,
+		clients,
+		clientLabel,
+		CREDENTIALS,
+		type Lang
+	} from '$lib/content/site';
 
 	let { data }: { data: PageData } = $props();
 	const lang = $derived(data.lang as Lang);
-	const content = $derived(bemContent[lang]);
-
-	// Card discovery state
-	const discoveredCount = $derived($gameState.discoveredLandingSlots?.length ?? 0);
-	const percentDiscovered = $derived((discoveredCount / 6) * 100);
+	const t = $derived(landing[lang]);
 </script>
 
-<SEO {...content.seo} {lang} />
+<SEO {...t.seo} {lang} />
 
-<HeroSection {...content.hero} />
-
-<IntroductionSection {...content.introduction} />
-<BEMCard {lang} slotIndex={1} />
-
-<TextSection {...content.positioning} />
-<BEMCard {lang} slotIndex={2} />
-
-<ArchitectureSection {...content.architecture} />
-<BEMCard {lang} slotIndex={3} />
-
-<GameDesignSection {...content.gameDesign} />
-<BEMCard {lang} slotIndex={4} />
-
-<ParadigmsSection {...content.paradigms} />
-<BEMCard {lang} slotIndex={5} />
-
-<DriversSection {...content.drivers} {lang} />
-<BEMCard {lang} slotIndex={6} />
-
-<DisciplineSection {...content.discipline} />
-<BEMCard {lang} />
-
-<CreatorSection {...content.creator} />
-<TriviaCard questions={triviaData[lang].landing} {lang} />
-
-<!-- FLOATING CARD DISCOVERY GAME HUD -->
-{#if discoveredCount > 0}
-	<div class="discovery-hud-wrapper" transition:fade>
-		<div class="discovery-hud">
-			<div class="hud-content">
-				<span class="hud-emoji">🔍</span>
-				<div class="hud-text">
-					{#if discoveredCount < 6}
-						<strong>{lang === 'es' ? '¡Buscador de Cartas Activo!' : 'Card Hunter Active!'}</strong>
-						<span>{lang === 'es' ? `Has descubierto ${discoveredCount} de 6 cartas en esta página` : `Discovered ${discoveredCount} of 6 cards on this page`}</span>
-					{:else}
-						<strong class="success-glow">{lang === 'es' ? '🎉 ¡Juego Completado!' : '🎉 Game Completed!'}</strong>
-						<span>{lang === 'es' ? '¡Descubriste todas las cartas! +200 XP ganados' : 'Discovered all cards! +200 XP awarded'}</span>
-					{/if}
-				</div>
+<!-- ═══════════════ 1. HERO — la tesis ═══════════════ -->
+<section class="hero">
+	<div class="container hero__grid">
+		<div class="hero__copy">
+			<p class="u-label u-label--ember">{t.hero.eyebrow}</p>
+			<h1>{t.hero.title}</h1>
+			<p class="hero__lede">{t.hero.lede}</p>
+			<div class="hero__actions">
+				<a href={`/${lang}/contact`} class="btn btn--primary btn--lg">{t.hero.ctaPrimary}</a>
+				<a href="#servicios" class="btn btn--secondary btn--lg">{t.hero.ctaSecondary}</a>
 			</div>
-			
-			<div class="hud-progress-bar">
-				<div class="hud-progress-fill" style="width: {percentDiscovered}%" class:complete={percentDiscovered === 100}></div>
+		</div>
+
+		<div class="hero__figure">
+			<EngagementCurve {lang} />
+		</div>
+	</div>
+</section>
+
+<!-- ═══════════════ 2. CREDIBILIDAD ═══════════════ -->
+<section class="trust">
+	<div class="container">
+		<div class="trust__stats">
+			{#each t.trust.credentials as c}
+				<div class="stat">
+					<span class="stat__value u-nums">{c.value}</span>
+					<span class="stat__unit">{c.unit}</span>
+					<span class="stat__desc">{c.desc}</span>
+				</div>
+			{/each}
+		</div>
+
+		<div class="trust__clients">
+			<p class="u-label">{t.trust.clientsLabel}</p>
+			<ul class="clients">
+				{#each clients as client}
+					<li class="client">
+						<span class="client__name">{clientLabel(client, lang)}</span>
+						<span class="client__desc">{client.descriptor[lang]}</span>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<!-- ═══════════════ 3. EL PROBLEMA — reencuadre ═══════════════ -->
+<section class="section section--alt">
+	<div class="container">
+		<div class="split">
+			<div class="split__aside">
+				<p class="u-label u-label--ember">{t.problem.label}</p>
+			</div>
+			<div class="split__main">
+				<h2>{t.problem.title}</h2>
+				<div class="u-prose problem__body">
+					{#each t.problem.paragraphs as p}
+						<p>{p}</p>
+					{/each}
+				</div>
+				<blockquote class="pullquote">{t.problem.pullquote}</blockquote>
 			</div>
 		</div>
 	</div>
-{/if}
+</section>
+
+<!-- ═══════════════ 4. EL MÉTODO ═══════════════ -->
+<section class="section" id="metodo">
+	<div class="container">
+		<div class="split">
+			<div class="split__aside">
+				<p class="u-label u-label--ember">{t.method.label}</p>
+			</div>
+			<div class="split__main">
+				<h2>{t.method.title}</h2>
+				<p class="u-lede method__lede">{t.method.lede}</p>
+			</div>
+		</div>
+
+		<ol class="beats">
+			{#each t.method.beats as beat}
+				<li class="beat">
+					<div class="beat__mark" aria-hidden="true">{beat.letter}</div>
+					<div class="beat__body">
+						<h3 class="beat__name">{beat.name}</h3>
+						<p class="beat__question">{beat.question}</p>
+						<p class="beat__text">{beat.body}</p>
+					</div>
+				</li>
+			{/each}
+		</ol>
+
+		<p class="method__link">
+			<a href={`/${lang}/framework`} class="u-arrow">{t.method.linkText}</a>
+		</p>
+	</div>
+</section>
+
+<!-- ═══════════════ 5. SERVICIOS ═══════════════ -->
+<section class="section section--alt" id="servicios">
+	<div class="container">
+		<div class="split">
+			<div class="split__aside">
+				<p class="u-label u-label--ember">{t.services.label}</p>
+			</div>
+			<div class="split__main">
+				<h2>{t.services.title}</h2>
+				<p class="u-lede">{t.services.lede}</p>
+			</div>
+		</div>
+
+		<div class="services">
+			{#each services[lang] as service, i}
+				<article class="service">
+					<header class="service__head">
+						<span class="service__num u-mono">{String(i + 1).padStart(2, '0')}</span>
+						<h3 class="service__title">{service.title}</h3>
+					</header>
+					<p class="service__pitch">{service.pitch}</p>
+					<dl class="service__meta">
+						<div class="service__row">
+							<dt>{t.services.forWhomLabel}</dt>
+							<dd>{service.forWhom}</dd>
+						</div>
+						<div class="service__row">
+							<dt>{t.services.deliverableLabel}</dt>
+							<dd>{service.deliverable}</dd>
+						</div>
+					</dl>
+				</article>
+			{/each}
+		</div>
+	</div>
+</section>
+
+<!-- ═══════════════ 6. DOMINIOS ═══════════════ -->
+<section class="section">
+	<div class="container">
+		<div class="split">
+			<div class="split__aside">
+				<p class="u-label u-label--ember">{t.domains.label}</p>
+			</div>
+			<div class="split__main">
+				<h2>{t.domains.title}</h2>
+				<p class="u-lede">{t.domains.lede}</p>
+			</div>
+		</div>
+
+		<ul class="domains">
+			{#each domains[lang] as domain}
+				<li class="domain">
+					<h3 class="domain__name">{domain.name}</h3>
+					<p class="domain__desc">{domain.desc}</p>
+				</li>
+			{/each}
+		</ul>
+
+		<p class="domains__note">{t.domains.note}</p>
+	</div>
+</section>
+
+<!-- ═══════════════ 7. CASOS ═══════════════ -->
+<section class="section section--alt" id="casos">
+	<div class="container">
+		<div class="split">
+			<div class="split__aside">
+				<p class="u-label u-label--ember">{t.cases.label}</p>
+			</div>
+			<div class="split__main">
+				<h2>{t.cases.title}</h2>
+				<p class="u-lede">{t.cases.lede}</p>
+			</div>
+		</div>
+
+		<div class="cases">
+			{#each cases[lang] as c}
+				<article class="case">
+					<p class="case__domain u-label">{c.domain}</p>
+					<h3 class="case__title">{c.title}</h3>
+
+					<div class="case__block">
+						<p class="case__label">{t.cases.challengeLabel}</p>
+						<p class="case__text">{c.challenge}</p>
+					</div>
+					<div class="case__block">
+						<p class="case__label">{t.cases.approachLabel}</p>
+						<p class="case__text">{c.approach}</p>
+					</div>
+					<div class="case__block">
+						<p class="case__label">{t.cases.insightLabel}</p>
+						<p class="case__text case__text--insight">{c.insight}</p>
+					</div>
+
+					<footer class="case__status">
+						<span class="case__label">{t.cases.statusLabel}</span>
+						<span class="case__statusText">{c.status}</span>
+					</footer>
+				</article>
+			{/each}
+		</div>
+	</div>
+</section>
+
+<!-- ═══════════════ 8. CONVERSIÓN ═══════════════ -->
+<section class="on-deep conversion">
+	<div class="container conversion__inner">
+		<p class="u-label u-label--ember">{t.conversion.label}</p>
+		<h2 class="conversion__title">{t.conversion.title}</h2>
+		<p class="conversion__lede">{t.conversion.lede}</p>
+		<div class="conversion__actions">
+			<a href={`/${lang}/contact`} class="btn btn--primary btn--lg">{t.conversion.ctaPrimary}</a>
+			<a
+				href={CREDENTIALS.linkedin}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="btn btn--secondary btn--lg conversion__ghost">{t.conversion.ctaSecondary}</a
+			>
+		</div>
+		<p class="conversion__note">{t.conversion.reassurance}</p>
+	</div>
+</section>
 
 <style>
-.discovery-hud-wrapper {
-	position: fixed;
-	bottom: var(--space-md);
-	left: 50%;
-	transform: translateX(-50%);
-	z-index: 100;
-	width: 90%;
-	max-width: 460px;
-	pointer-events: none;
-}
+	/* ---------- Primitiva de sección: etiqueta a la izquierda, cuerpo a la derecha ---------- */
+	.split {
+		display: grid;
+		grid-template-columns: 9rem minmax(0, 1fr);
+		gap: var(--s-md);
+		align-items: start;
+		margin-bottom: var(--s-xl);
+	}
+	.split__aside {
+		padding-top: 0.65rem;
+	}
+	.split__main > * + * {
+		margin-top: var(--s-md);
+	}
 
-.discovery-hud {
-	background: rgba(17, 24, 39, 0.85);
-	backdrop-filter: blur(12px);
-	border: 1px solid rgba(255, 255, 255, 0.15);
-	padding: 1rem 1.5rem;
-	border-radius: var(--radius-md);
-	box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-	pointer-events: auto;
-	display: flex;
-	flex-direction: column;
-	gap: 0.75rem;
-}
+	@media (max-width: 720px) {
+		.split {
+			grid-template-columns: 1fr;
+			gap: var(--s-sm);
+		}
+		.split__aside {
+			padding-top: 0;
+		}
+	}
 
-.hud-content {
-	display: flex;
-	align-items: center;
-	gap: 1rem;
-}
+	/* ═══════════════ HERO ═══════════════ */
+	.hero {
+		padding-block: clamp(3.5rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem);
+		border-bottom: 1px solid var(--c-rule);
+	}
 
-.hud-emoji {
-	font-size: 1.5rem;
-}
+	.hero__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		gap: clamp(2.5rem, 6vw, 5rem);
+		align-items: center;
+	}
 
-.hud-text {
-	display: flex;
-	flex-direction: column;
-	color: white;
-}
+	.hero__copy > * + * {
+		margin-top: var(--s-md);
+	}
 
-.hud-text strong {
-	font-size: 0.95rem;
-	font-weight: 800;
-}
+	.hero h1 {
+		max-width: 13ch;
+	}
 
-.hud-text .success-glow {
-	color: var(--color-green);
-	text-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
-}
+	.hero__lede {
+		font-size: var(--t-lg);
+		line-height: 1.55;
+		color: var(--c-ink-mid);
+		max-width: 36ch;
+	}
 
-.hud-text span {
-	font-size: 0.8rem;
-	color: rgba(255, 255, 255, 0.7);
-	font-weight: 600;
-}
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s-xs);
+		margin-top: var(--s-lg);
+	}
 
-.hud-progress-bar {
-	width: 100%;
-	height: 6px;
-	background: rgba(255, 255, 255, 0.1);
-	border-radius: var(--radius-full);
-	overflow: hidden;
-}
+	.hero__figure {
+		min-width: 0;
+	}
 
-.hud-progress-fill {
-	height: 100%;
-	background: var(--color-purple);
-	border-radius: var(--radius-full);
-	transition: width 0.4s ease;
-}
+	@media (max-width: 900px) {
+		.hero__grid {
+			grid-template-columns: 1fr;
+		}
+		.hero h1 {
+			max-width: 16ch;
+		}
+	}
 
-.hud-progress-fill.complete {
-	background: var(--color-green);
-}
+	/* ═══════════════ CREDIBILIDAD ═══════════════ */
+	.trust {
+		padding-block: var(--s-lg);
+		border-bottom: 1px solid var(--c-rule);
+	}
+
+	.trust__stats {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: var(--s-md);
+		padding-bottom: var(--s-lg);
+	}
+
+	.stat {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		grid-template-areas:
+			'value unit'
+			'desc  desc';
+		gap: 0 0.5rem;
+		align-items: baseline;
+	}
+
+	.stat__value {
+		grid-area: value;
+		font-family: var(--f-display);
+		font-size: 2.6rem;
+		font-weight: 800;
+		letter-spacing: -0.04em;
+		line-height: 1;
+		color: var(--c-ink);
+	}
+
+	.stat__unit {
+		grid-area: unit;
+		font-family: var(--f-mono);
+		font-size: var(--t-xs);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--c-ember);
+	}
+
+	.stat__desc {
+		grid-area: desc;
+		margin-top: 0.4rem;
+		font-size: var(--t-sm);
+		line-height: 1.5;
+		color: var(--c-ink-mid);
+		max-width: 26ch;
+	}
+
+	.trust__clients {
+		border-top: 1px solid var(--c-rule-soft);
+		padding-top: var(--s-md);
+		display: flex;
+		flex-direction: column;
+		gap: var(--s-sm);
+	}
+
+	.clients {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		gap: var(--s-sm) var(--s-md);
+	}
+
+	.client {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		padding-left: var(--s-xs);
+		border-left: 2px solid var(--c-rule);
+	}
+
+	.client__name {
+		font-family: var(--f-display);
+		font-weight: 600;
+		font-size: var(--t-base);
+		color: var(--c-ink);
+		letter-spacing: -0.012em;
+	}
+
+	.client__desc {
+		font-size: var(--t-sm);
+		color: var(--c-ink-soft);
+	}
+
+	/* ═══════════════ PROBLEMA ═══════════════ */
+	.problem__body {
+		max-width: var(--w-text);
+	}
+
+	.pullquote {
+		margin: var(--s-lg) 0 0;
+		padding-left: var(--s-md);
+		border-left: 3px solid var(--c-ember);
+		font-family: var(--f-display);
+		font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+		font-weight: 600;
+		line-height: 1.3;
+		letter-spacing: -0.024em;
+		color: var(--c-ink);
+		max-width: 24ch;
+		text-wrap: balance;
+	}
+
+	/* ═══════════════ MÉTODO ═══════════════ */
+	.method__lede {
+		max-width: 44ch;
+	}
+
+	.beats {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+		gap: var(--s-md);
+		border-top: 1px solid var(--c-rule);
+	}
+
+	.beat {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--s-sm);
+		padding-top: var(--s-md);
+	}
+
+	.beat__mark {
+		font-family: var(--f-display);
+		font-size: 2.4rem;
+		font-weight: 800;
+		line-height: 0.85;
+		letter-spacing: -0.05em;
+		color: var(--c-ember);
+	}
+
+	.beat__name {
+		font-size: var(--t-lg);
+		letter-spacing: -0.02em;
+	}
+
+	.beat__question {
+		margin-top: 0.35rem;
+		font-family: var(--f-mono);
+		font-size: var(--t-xs);
+		line-height: 1.5;
+		letter-spacing: 0.02em;
+		color: var(--c-system);
+	}
+
+	.beat__text {
+		margin-top: var(--s-2xs);
+		font-size: var(--t-base);
+		line-height: 1.65;
+		color: var(--c-ink-mid);
+	}
+
+	.method__link {
+		margin-top: var(--s-lg);
+	}
+
+	/* ═══════════════ SERVICIOS ═══════════════ */
+	.services {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+		gap: 1px;
+		background-color: var(--c-rule);
+		border: 1px solid var(--c-rule);
+	}
+
+	.service {
+		background-color: var(--c-paper-alt);
+		padding: var(--s-md);
+		display: flex;
+		flex-direction: column;
+		gap: var(--s-sm);
+	}
+
+	.service__head {
+		display: flex;
+		align-items: baseline;
+		gap: 0.7rem;
+	}
+
+	.service__num {
+		font-size: var(--t-xs);
+		font-weight: 600;
+		color: var(--c-ember);
+		letter-spacing: 0.08em;
+	}
+
+	.service__title {
+		font-size: var(--t-lg);
+		letter-spacing: -0.022em;
+	}
+
+	.service__pitch {
+		font-size: var(--t-base);
+		line-height: 1.6;
+		color: var(--c-ink-mid);
+		flex-grow: 1;
+	}
+
+	.service__meta {
+		display: flex;
+		flex-direction: column;
+		gap: var(--s-2xs);
+		margin: 0;
+		padding-top: var(--s-sm);
+		border-top: 1px solid var(--c-rule);
+	}
+
+	.service__row {
+		display: grid;
+		grid-template-columns: 5.5rem minmax(0, 1fr);
+		gap: 0.5rem;
+		align-items: baseline;
+	}
+
+	.service__row dt {
+		font-family: var(--f-mono);
+		font-size: 0.66rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--c-ink-soft);
+	}
+
+	.service__row dd {
+		margin: 0;
+		font-size: var(--t-sm);
+		line-height: 1.5;
+		color: var(--c-ink);
+	}
+
+	/* ═══════════════ DOMINIOS ═══════════════ */
+	.domains {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: var(--s-md) var(--s-lg);
+		border-top: 1px solid var(--c-rule);
+		padding-top: var(--s-md);
+	}
+
+	.domain {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+	}
+
+	.domain__name {
+		font-size: var(--t-base);
+		font-weight: 700;
+		letter-spacing: -0.014em;
+	}
+
+	.domain__desc {
+		font-size: var(--t-sm);
+		line-height: 1.55;
+		color: var(--c-ink-mid);
+	}
+
+	.domains__note {
+		margin-top: var(--s-lg);
+		padding-left: var(--s-sm);
+		border-left: 2px solid var(--c-system);
+		font-size: var(--t-sm);
+		line-height: 1.6;
+		color: var(--c-ink-mid);
+		max-width: 46ch;
+	}
+
+	/* ═══════════════ CASOS ═══════════════ */
+	.cases {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+		gap: var(--s-md);
+	}
+
+	.case {
+		background-color: var(--c-surface);
+		border: 1px solid var(--c-rule);
+		padding: var(--s-md);
+		display: flex;
+		flex-direction: column;
+		gap: var(--s-sm);
+	}
+
+	.case__domain {
+		color: var(--c-system);
+	}
+
+	.case__title {
+		font-size: var(--t-lg);
+		letter-spacing: -0.024em;
+		line-height: 1.15;
+	}
+
+	.case__block {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+
+	.case__label {
+		font-family: var(--f-mono);
+		font-size: 0.66rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--c-ink-soft);
+	}
+
+	.case__text {
+		font-size: var(--t-sm);
+		line-height: 1.62;
+		color: var(--c-ink-mid);
+	}
+
+	.case__text--insight {
+		color: var(--c-ink);
+		font-style: italic;
+	}
+
+	.case__status {
+		margin-top: auto;
+		padding-top: var(--s-sm);
+		border-top: 1px solid var(--c-rule);
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+
+	.case__statusText {
+		font-family: var(--f-mono);
+		font-size: 0.72rem;
+		line-height: 1.5;
+		color: var(--c-ink);
+	}
+
+	/* ═══════════════ CONVERSIÓN ═══════════════ */
+	.conversion {
+		padding-block: clamp(4rem, 8vw, 7rem);
+	}
+
+	.conversion__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--s-md);
+	}
+
+	.conversion__title {
+		max-width: 18ch;
+	}
+
+	.conversion__lede {
+		font-size: var(--t-lg);
+		line-height: 1.55;
+		color: var(--c-on-deep-mid);
+		max-width: 46ch;
+	}
+
+	.conversion__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s-xs);
+		margin-top: var(--s-2xs);
+	}
+
+	/* El botón secundario vive sobre tinta: hereda tokens de .on-deep */
+	.conversion__ghost {
+		color: var(--c-on-deep);
+		border-color: var(--c-rule-deep);
+	}
+	.conversion__ghost:hover {
+		border-color: var(--c-on-deep);
+		background-color: rgba(255, 255, 255, 0.06);
+	}
+
+	.conversion__note {
+		font-family: var(--f-mono);
+		font-size: var(--t-xs);
+		letter-spacing: 0.04em;
+		color: var(--c-on-deep-soft);
+	}
 </style>

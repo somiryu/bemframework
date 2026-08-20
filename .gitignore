@@ -23,3 +23,9 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
 /docs
+
+# Datos locales con información personal (respaldo de leads y suscriptores,
+# previsualización de correos). Nunca deben viajar en el repositorio.
+/data/leads.json
+/data/subscribers.json
+/data/last_sent_simulation.html

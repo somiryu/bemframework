@@ -1,0 +1,141 @@
+/* =========================================================================
+   BEM — Sistema de diseño "Blueprint & Ember"
+   =========================================================================
+   Fuente única de verdad para color, tipografía, espaciado y ritmo.
+
+   Concepto: el framework BEM trata sobre la tensión entre la arquitectura
+   del sistema y el impulso humano. El sistema tipográfico y cromático
+   codifica esa dualidad de forma literal:
+
+     · Azul blueprint (--c-system)  → estructura, reglas, arquitectura
+     · Ámbar ember     (--c-ember)  → motivación, calor, acción humana
+     · Archivo                      → la voz del sistema (títulos, UI, etiquetas)
+     · Newsreader                   → la voz humana (argumentos, casos, prosa)
+     · JetBrains Mono               → andamiaje estructural (numeración, datos)
+
+   Los siete colores de driver se conservan como escala semántica: codifican
+   información real del framework, no decoración.
+   ========================================================================= */
+
+:root {
+	/* ---------- Ground & ink ---------- */
+	--c-paper: #efeeea; /* papel cálido-neutro, superficie de lectura */
+	--c-paper-alt: #e7e5e0; /* bandas alternas, zonas hundidas */
+	--c-surface: #ffffff; /* tarjetas, superficies elevadas */
+	--c-ink-deep: #14171b; /* anclas oscuras: hero, cierre, conversión */
+	--c-ink-deep-alt: #1d2128; /* superficie elevada dentro de zona oscura */
+
+	--c-ink: #14171b; /* texto principal */
+	--c-ink-mid: #4a5058; /* texto secundario */
+	--c-ink-soft: #757b84; /* texto atenuado, metadatos */
+	--c-rule: #d6d4ce; /* hairlines, bordes */
+	--c-rule-soft: #e3e1dc;
+
+	/* Texto sobre fondo oscuro */
+	--c-on-deep: #efeeea;
+	--c-on-deep-mid: #a9aeb6;
+	--c-on-deep-soft: #767d87;
+	--c-rule-deep: #2b3038;
+
+	/* ---------- La dualidad ---------- */
+	--c-system: #1f3d5c; /* azul blueprint: estructura */
+	--c-system-lift: #2f5c88; /* variante para hover / fondo oscuro */
+	--c-system-wash: #e6ebf1; /* fondo teñido */
+
+	--c-ember: #c0502a; /* ámbar quemado: acción, CTA */
+	--c-ember-lift: #d9633a; /* hover */
+	--c-ember-wash: #f7eae4; /* fondo teñido */
+
+	/* ---------- Siete drivers (escala semántica) ---------- */
+	--c-dr-identity: #5b3f97; /* Identidad Épica y Propósito */
+	--c-dr-discovery: #1c7a5e; /* Descubrimiento y Creatividad */
+	--c-dr-empowerment: #2f6d8f; /* Empoderamiento y Control */
+	--c-dr-mastery: #b26a12; /* Maestría y Progreso */
+	--c-dr-relatedness: #a34a76; /* Vinculación y Empatía */
+	--c-dr-efficiency: #4a6a2c; /* Eficiencia y Productividad */
+	--c-dr-hedonism: #b8452f; /* Hedonismo y Placer Estético */
+
+	/* ---------- Estado ---------- */
+	--c-ok: #2a6a52;
+	--c-warn: #9a5f09;
+	--c-bad: #b03028;
+
+	/* ---------- Tipografía ---------- */
+	--f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+	--f-prose: 'Newsreader', Georgia, 'Times New Roman', serif;
+	--f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	/* Escala tipográfica — razón 1.25, fluida en los extremos superiores */
+	--t-xs: 0.75rem;
+	--t-sm: 0.875rem;
+	--t-base: 1rem;
+	--t-md: 1.125rem;
+	--t-lg: 1.375rem;
+	--t-xl: clamp(1.6rem, 2.2vw, 1.95rem);
+	--t-2xl: clamp(2rem, 3.4vw, 2.75rem);
+	--t-3xl: clamp(2.1rem, 4vw, 3.1rem);
+	--t-4xl: clamp(2.6rem, 5.4vw, 4.1rem);
+
+	/* ---------- Ritmo ---------- */
+	--s-3xs: 0.25rem;
+	--s-2xs: 0.5rem;
+	--s-xs: 0.75rem;
+	--s-sm: 1rem;
+	--s-md: 1.5rem;
+	--s-lg: 2.5rem;
+	--s-xl: 4rem;
+	--s-2xl: 6rem;
+	--s-3xl: 9rem;
+
+	/* Ritmo vertical de sección — la respiración del sitio */
+	--section-y: clamp(4.5rem, 9vw, 8rem);
+
+	/* ---------- Medida y contenedores ---------- */
+	--w-full: 78rem; /* contenedor ancho */
+	--w-text: 40rem; /* columna de lectura ~68ch */
+	--w-narrow: 32rem;
+	--gutter: clamp(1.25rem, 5vw, 3.5rem);
+
+	/* ---------- Forma ---------- */
+	/* Radios contenidos: el lenguaje es técnico, no blando. */
+	--r-xs: 2px;
+	--r-sm: 3px;
+	--r-md: 5px;
+	--r-pill: 999px;
+
+	--shadow-sm: 0 1px 2px rgba(20, 23, 27, 0.06);
+	--shadow-md: 0 4px 16px -4px rgba(20, 23, 27, 0.1), 0 1px 3px rgba(20, 23, 27, 0.05);
+	--shadow-lg: 0 18px 48px -12px rgba(20, 23, 27, 0.18), 0 4px 12px rgba(20, 23, 27, 0.06);
+
+	/* ---------- Movimiento ---------- */
+	--e-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+	--e-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+	--d-fast: 160ms;
+	--d-base: 280ms;
+	--d-slow: 620ms;
+}
+
+/* =========================================================================
+   Zona oscura — se aplica con .on-deep a cualquier sección que use el ancla
+   de tinta profunda. Redefine los tokens de lectura, no los de marca, para
+   que los componentes internos no necesiten saber en qué fondo viven.
+   ========================================================================= */
+.on-deep {
+	--c-paper: var(--c-ink-deep);
+	--c-paper-alt: var(--c-ink-deep-alt);
+	--c-surface: var(--c-ink-deep-alt);
+	--c-ink: var(--c-on-deep);
+	--c-ink-mid: var(--c-on-deep-mid);
+	--c-ink-soft: var(--c-on-deep-soft);
+	--c-rule: var(--c-rule-deep);
+	--c-rule-soft: #232830;
+	--c-system: #7fa8ce;
+	--c-system-lift: #9dbedd;
+	--c-system-wash: #1b2530;
+	--c-ember: #e8724a;
+	--c-ember-lift: #f18a63;
+	--c-ember-wash: #2c1a13;
+
+	background-color: var(--c-ink-deep);
+	color: var(--c-on-deep);
+}

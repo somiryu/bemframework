@@ -1,40 +1,129 @@
+/* =========================================================================
+   CAPA DE COMPATIBILIDAD — temporal
+   =========================================================================
+   El sistema real vive en tokens.css. Este archivo sólo mapea los nombres
+   antiguos sobre los nuevos para que las páginas todavía sin migrar no se
+   rompan durante el rediseño.
+
+   Se elimina cuando no queden referencias. Para comprobarlo:
+     grep -rn "color-purple\|space-md\|container-narrow\|btn-primary" src/
+
+   NO añadir tokens nuevos aquí. Van en tokens.css.
+   ========================================================================= */
+
 :root {
-  /* Brand Colors */
-  --color-purple: hsl(262, 52%, 47%);      /* Most important */
-  --color-green: hsl(142, 71%, 45%);       /* Exploration / New */
-  --color-orange: hsl(27, 96%, 50%);       /* Mastery */
-  --color-red: hsl(0, 84%, 60%);          /* Urgent */
+	/* --- Colores de marca antiguos --- */
+	--color-purple: var(--c-dr-identity);
+	--color-green: var(--c-dr-discovery);
+	--color-orange: var(--c-dr-mastery);
+	--color-red: var(--c-ember);
 
-  /* Neutral Colors */
-  --color-bg: hsl(0, 0%, 100%);
-  --color-bg-alt: hsl(210, 20%, 98%);
-  --color-text: hsl(220, 20%, 10%);
-  --color-text-muted: hsl(220, 10%, 40%);
-  --color-border: hsl(220, 15%, 90%);
+	/* --- Neutros antiguos --- */
+	--color-bg: var(--c-paper);
+	--color-bg-alt: var(--c-paper-alt);
+	--color-text: var(--c-ink);
+	--color-text-muted: var(--c-ink-mid);
+	--color-border: var(--c-rule);
 
-  /* Typography */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  
-  /* Spacing - Balanced */
-  --space-xs: 0.5rem;
-  --space-sm: 1rem;
-  --space-md: 2rem;
-  --space-lg: 3.5rem;
-  --space-xl: 5rem;
-  --space-2xl: 8rem;
+	/* --- Tokens que se usaban sin estar definidos (bugs del auditado) --- */
+	--color-primary: var(--c-system);
+	--text-muted: var(--c-ink-mid);
+	--accent-color: var(--c-ember);
+	--shadow-xl: var(--shadow-lg);
+	--transition-smooth: var(--d-base) var(--e-out);
 
-  /* Border Radius */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 24px;
-  --radius-full: 9999px;
+	/* --- Tipografía antigua --- */
+	--font-sans: var(--f-display);
 
-  /* Transitions */
-  --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-normal: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+	/* --- Espaciado antiguo --- */
+	--space-xs: var(--s-2xs);
+	--space-sm: var(--s-sm);
+	--space-md: var(--s-md);
+	--space-lg: var(--s-lg);
+	--space-xl: var(--s-xl);
+	--space-2xl: var(--s-2xl);
 
-  /* Shadow - Soft & Deep */
-  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
-  --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.02);
-  --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.08), 0 10px 10px -5px rgba(0,0,0,0.03);
+	/* --- Radios antiguos --- */
+	--radius-sm: var(--r-xs);
+	--radius-md: var(--r-sm);
+	--radius-lg: var(--r-md);
+	--radius-full: var(--r-pill);
+
+	/* --- Transiciones antiguas --- */
+	--transition-fast: var(--d-fast) var(--e-out);
+	--transition-normal: var(--d-base) var(--e-out);
+}
+
+/* --- Clases heredadas --- */
+
+.container-narrow {
+	width: 100%;
+	max-width: calc(var(--w-text) + var(--gutter) * 2);
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+/* Las páginas viejas usan .btn.btn-primary / .btn-secondary (guion simple) */
+.btn-primary {
+	background-color: var(--c-ember);
+	color: #fff;
+	border-color: transparent;
+}
+.btn-primary:hover {
+	background-color: var(--c-ember-lift);
+}
+
+.btn-secondary {
+	background-color: transparent;
+	color: var(--c-ink);
+	border-color: var(--c-rule);
+}
+.btn-secondary:hover {
+	border-color: var(--c-ink);
+}
+
+.text-important {
+	color: var(--c-dr-identity);
+}
+.text-exploration {
+	color: var(--c-dr-discovery);
+}
+.text-mastery {
+	color: var(--c-dr-mastery);
+}
+.text-urgent {
+	color: var(--c-ember);
+}
+
+.bg-important {
+	background-color: var(--c-dr-identity);
+	color: #fff;
+}
+.bg-exploration {
+	background-color: var(--c-dr-discovery);
+	color: #fff;
+}
+.bg-mastery {
+	background-color: var(--c-dr-mastery);
+	color: #fff;
+}
+.bg-urgent {
+	background-color: var(--c-ember);
+	color: #fff;
+}
+
+/* .card / .glass-card se usaban en ~20 archivos sin estar definidas nunca
+   (hallazgo GFX-04). Se les da una definición real y sobria para que esas
+   páginas dejen de renderizarse planas mientras se migran. */
+.card {
+	background-color: var(--c-surface);
+	border: 1px solid var(--c-rule);
+	border-radius: var(--r-md);
+}
+
+.glass-card {
+	background-color: var(--c-surface);
+	border: 1px solid var(--c-rule);
+	border-radius: var(--r-md);
+	box-shadow: var(--shadow-sm);
 }
