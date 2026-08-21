@@ -436,3 +436,65 @@ select {
 	line-height: 1.65;
 	color: var(--c-ink-mid);
 }
+
+/* -------------------------------------------------------------------------
+   Prosa larga (contenido HTML de blog, {@html})
+   ------------------------------------------------------------------------- */
+
+.prose {
+	font-size: var(--t-md);
+	line-height: 1.8;
+	color: var(--c-ink);
+	max-width: var(--w-text);
+}
+.prose > * + * {
+	margin-top: var(--s-md);
+}
+.prose h2,
+.prose h3 {
+	margin-top: var(--s-xl);
+	letter-spacing: -0.022em;
+}
+.prose h2 {
+	font-size: var(--t-xl);
+}
+.prose h3 {
+	font-size: var(--t-lg);
+}
+.prose p {
+	color: var(--c-ink);
+}
+.prose strong {
+	color: var(--c-ink);
+}
+.prose blockquote {
+	padding-left: var(--s-md);
+	border-left: 3px solid var(--c-ember);
+	font-family: var(--f-display);
+	font-style: normal;
+	font-size: var(--t-lg);
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: -0.014em;
+	color: var(--c-ink);
+}
+.prose ul,
+.prose ol {
+	padding-left: 1.4rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+.prose li {
+	line-height: 1.7;
+}
+.prose a {
+	color: var(--c-ember);
+	border-bottom: 1px solid color-mix(in srgb, var(--c-ember) 40%, transparent);
+}
+.prose a:hover {
+	border-bottom-color: var(--c-ember);
+}
+.prose img {
+	border: 1px solid var(--c-rule);
+}

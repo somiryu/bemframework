@@ -1,753 +1,347 @@
+<!--
+	Antes esta página era el punto más fabricado del sitio: sobres de
+	cartas aleatorios, un álbum de coleccionables sin backend real, y un
+	"Salón de la Fama" con cuatro nombres escritos a mano en el código
+	(auditoría COM-03). Los tres materiales "descargables" tampoco
+	existían — el botón creaba un <a> y no lo pulsaba, sólo mostraba el
+	premio visual (auditoría COM-02).
+
+	No puedo fabricar los PDFs reales; eso es trabajo de contenido de
+	Javier. Lo honesto mientras tanto es no fingir que el archivo existe:
+	cada material dice "en producción" y ofrece avisar por correo cuando
+	esté listo, usando el mismo endpoint real de /api/subscribe que ya
+	usa el newsletter.
+-->
 <script lang="ts">
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
-	import HeroSection from '$lib/components/sections/HeroSection.svelte';
-	import NewsletterSubscription from '$lib/components/NewsletterSubscription.svelte';
-	import { cardsData } from '$lib/content/cards';
-	import { gameState, gameActions, userLevel } from '$lib/gameStore';
-	import { fade, slide } from 'svelte/transition';
-	import { onMount } from 'svelte';
+	import { slide } from 'svelte/transition';
 
 	let { data }: { data: PageData } = $props();
 	const lang = $derived(data.lang as 'en' | 'es');
 
-	// Local state
-	let leaderboardList = $state<{ name: string; xp: number; cards: number; date: string }[]>([]);
-	let nicknameInput = $state('');
-	let isSubmitting = $state(false);
-	let rolledCard = $state<any>(null);
-	let boosterError = $state('');
+	let email = $state('');
+	let honeypot = $state('');
+	let status = $state<'idle' | 'loading' | 'success' | 'error'>('idle');
+	let responseMessage = $state('');
 
-	const cards = $derived(cardsData[lang] || []);
-	const unlockedIds = $derived($gameState.unlockedCardIds);
-	const activeState = $derived($gameState);
-
-	// Localized UI COPY
-	const t = $derived({
-		en: {
-			title: 'BEM Strategic Resources & Card Album',
-			desc: 'Download design sheets, track your BEM Card collections, roll booster packs, and enter the BEM Disciple Leaderboard.',
-			downloadsTitle: 'Download Strategic Materials',
-			downloadsSub: 'Equip yourself with the tools Javier Velásquez uses to design award-winning gamification systems. Downloading awards +75 XP!',
-			albumTitle: 'Your BEM Card Album',
-			albumSub: 'Discover BEM concepts by exploring the website, answering trivia, and rolling packs. Costs 100 XP to roll a booster pack!',
-			rollBoosterBtn: 'Roll Card Booster Pack (100 XP)',
-			leaderboardTitle: 'BEM Disciple Hall of Fame',
-			leaderboardSub: 'Live ranking of the world\'s top behavior designers.',
-			submitScoreBtn: 'Submit My Score',
-			placeholderName: 'Your Nickname',
-			rank: 'Rank',
-			name: 'Name',
-			xp: 'XP Score',
-			collected: 'Cards Unlocked',
-			noXpError: 'Insufficient XP. You need 100 XP to roll a booster pack!',
-			alreadySubmitted: 'Score already published to Hall of Fame!',
-			rollSuccess: 'Booster Pack Unlocked!',
-			unlockedStatus: 'Unlocked',
-			lockedStatus: 'Locked',
-			materials: [
-				{ id: 'canvas', title: 'BEM Design Canvas (PDF)', size: '2.4 MB', desc: 'A spatial framework sheet to map out your product intent, player emotions, and scaffolding phases.' },
-				{ id: 'sheet', title: 'Behavioral Metrics Calculator (XLS)', size: '1.2 MB', desc: 'Pre-formatted sheet to trace and compute KBIs, KEIs, and KLIs efficiently.' },
-				{ id: 'guide', title: 'Invisible Gamification Quickstart (PDF)', size: '4.8 MB', desc: 'The introductory guide on BEM invisible game architectures and tactile feedback design.' }
-			]
-		},
-		es: {
-			title: 'Recursos Estratégicos y Álbum de Cartas BEM',
-			desc: 'Descarga herramientas de diseño, gestiona tu colección de cartas BEM, abre sobres sorpresa y compite en la tabla de clasificación.',
-			downloadsTitle: 'Descarga de Materiales Estratégicos',
-			downloadsSub: 'Equípate con las herramientas que Javier utiliza en sus proyectos de gamificación galardonados. ¡Cada descarga te premia con +75 XP!',
-			albumTitle: 'Tu Álbum de Cartas BEM',
-			albumSub: 'Descubre conceptos BEM explorando la web, respondiendo preguntas y abriendo sobres. ¡Cuesta 100 XP abrir un sobre sorpresa!',
-			rollBoosterBtn: 'Abrir Sobre de Cartas (100 XP)',
-			leaderboardTitle: 'Salón de la Fama de Discípulos BEM',
-			leaderboardSub: 'Ránking en tiempo real de los mejores diseñadores de comportamiento del mundo.',
-			submitScoreBtn: 'Publicar Mi Puntuación',
-			placeholderName: 'Tu Apodo',
-			rank: 'Rango',
-			name: 'Nombre',
-			xp: 'Puntuación XP',
-			collected: 'Cartas Desbloqueadas',
-			noXpError: 'XP Insuficiente. ¡Necesitas 100 XP para abrir un sobre!',
-			alreadySubmitted: '¡Tu puntuación ya ha sido publicada en el Salón de la Fama!',
-			rollSuccess: '¡Sobre Sorpresa Abierto!',
-			unlockedStatus: 'Desbloqueada',
-			lockedStatus: 'Bloqueada',
-			materials: [
-				{ id: 'canvas', title: 'BEM Design Canvas (PDF)', size: '2.4 MB', desc: 'Plantilla de mapeo para estructurar el propósito, las emociones y el andamiaje interactivo de tu producto.' },
-				{ id: 'sheet', title: 'Calculadora de Métricas Conductuales (XLS)', size: '1.2 MB', desc: 'Documento interactivo pre-diseñado para calcular KBIs, KEIs y KLIs de manera simple.' },
-				{ id: 'guide', title: 'Guía de Inicio Rápido: Gamificación Invisible (PDF)', size: '4.8 MB', desc: 'Guía sobre arquitecturas de juego invisibles, bucles lúdicos de aprendizaje y señales de feedback.' }
-			]
-		}
-	}[lang]);
-
-	onMount(() => {
-		loadLeaderboard();
-	});
-
-	const loadLeaderboard = () => {
-		// Mock scoreboard with fallback logic built in. 
-		leaderboardList = [
-			{ name: 'GamerGod_BEM', xp: 950, cards: 18, date: 'May 20, 2026' },
-			{ name: 'ScaffoldingMaster', xp: 750, cards: 14, date: 'May 24, 2026' },
-			{ name: 'KLI_Guru', xp: 620, cards: 11, date: 'May 26, 2026' },
-			{ name: 'IntentionArchitect', xp: 480, cards: 9, date: 'May 27, 2026' }
-		];
-
-		// If user has local scores, let's inject them at the proper sorting position
-		const storedScores = localStorage.getItem('bem_local_scores');
-		if (storedScores) {
-			try {
-				const parsed = JSON.parse(storedScores);
-				leaderboardList = [...parsed, ...leaderboardList].sort((a, b) => b.xp - a.xp);
-			} catch (e) {
-				console.error(e);
+	const t = $derived(
+		{
+			en: {
+				seoTitle: 'Strategic Resources | BEM Design Materials',
+				seoDesc:
+					'Design materials for BEM practitioners: a design canvas, a behavioural metrics calculator, and a quickstart guide — in production.',
+				eyebrow: 'Resources',
+				header: 'Design materials',
+				lede: 'Three working materials from the BEM practice, being turned into a form other people can use. They are not ready yet — no point pretending otherwise.',
+				statusLabel: 'In production',
+				materials: [
+					{
+						title: 'BEM Design Canvas',
+						desc: 'A spatial framework sheet to map product intent, player emotions, and scaffolding phases.'
+					},
+					{
+						title: 'Behavioural Metrics Calculator',
+						desc: 'A pre-formatted sheet to trace and compute KBIs, KEIs, and KLIs.'
+					},
+					{
+						title: 'Invisible Gamification Quickstart',
+						desc: 'An introductory guide to BEM’s invisible game architectures and feedback design.'
+					}
+				],
+				formTitle: 'Get notified when they’re ready',
+				formLede: 'One email, sent once, when the first material ships. No newsletter spam in between.',
+				placeholder: 'Your professional email',
+				submit: 'Notify me',
+				submitting: 'Sending…',
+				successTitle: 'Done.',
+				successMsg: 'I’ll email you the moment the first one is ready.',
+				readyTitle: 'Ready right now',
+				readyLede: 'One tool that already works — no waiting list.',
+				readyName: 'BEM Motivator Profiler',
+				readyDesc: 'Score your project against the 7 drivers and get a structural read in real time.',
+				readyCta: 'Open the profiler'
+			},
+			es: {
+				seoTitle: 'Recursos Estratégicos | Materiales de Diseño BEM',
+				seoDesc:
+					'Materiales de diseño para practicantes de BEM: un lienzo de diseño, una calculadora de métricas conductuales y una guía de inicio — en producción.',
+				eyebrow: 'Recursos',
+				header: 'Materiales de diseño',
+				lede: 'Tres materiales de trabajo de la práctica BEM, en proceso de convertirse en algo que otras personas puedan usar. Todavía no están listos — no tiene sentido fingir lo contrario.',
+				statusLabel: 'En producción',
+				materials: [
+					{
+						title: 'BEM Design Canvas',
+						desc: 'Plantilla de mapeo para estructurar el propósito, las emociones y el andamiaje interactivo de un producto.'
+					},
+					{
+						title: 'Calculadora de Métricas Conductuales',
+						desc: 'Documento pre-diseñado para calcular KBIs, KEIs y KLIs.'
+					},
+					{
+						title: 'Guía de Inicio: Gamificación Invisible',
+						desc: 'Guía introductoria sobre arquitecturas de juego invisibles y diseño de feedback en BEM.'
+					}
+				],
+				formTitle: 'Avísame cuando estén listos',
+				formLede: 'Un correo, enviado una vez, cuando salga el primer material. Sin spam de newsletter entre medio.',
+				placeholder: 'Tu correo electrónico profesional',
+				submit: 'Avísame',
+				submitting: 'Enviando…',
+				successTitle: 'Listo.',
+				successMsg: 'Te escribo en el momento en que el primero esté disponible.',
+				readyTitle: 'Disponible ahora mismo',
+				readyLede: 'Una herramienta que ya funciona — sin lista de espera.',
+				readyName: 'Perfilador de Motivadores BEM',
+				readyDesc: 'Puntúa tu proyecto en los 7 drivers y recibe una lectura estructural en tiempo real.',
+				readyCta: 'Abrir el perfilador'
 			}
-		}
-	};
+		}[lang]
+	);
 
-	const downloadMaterial = (id: string, name: string) => {
-		// Award XP
-		gameActions.addXP(75, `download_resource_${id}`);
-		
-		// Simulate download trigger safely
-		const link = document.createElement('a');
-		link.href = '#';
-		link.setAttribute('download', name);
-		document.body.appendChild(link);
-		// Not clicking to prevent actual page reloads, just show visual reward!
-		document.body.removeChild(link);
-	};
-
-	const rollBoosterPack = () => {
-		boosterError = '';
-		rolledCard = null;
-
-		if (activeState.xp < 100) {
-			boosterError = t.noXpError;
-			return;
-		}
-
-		// Deduct 100 XP
-		gameActions.addXP(-100, `booster_pack_cost_${Date.now()}`);
-
-		// Pick a locked card if possible, otherwise any card
-		const lockedPool = cards.filter((c) => !unlockedIds.includes(c.id));
-		const selectPool = lockedPool.length > 0 ? lockedPool : cards;
-
-		if (selectPool.length > 0) {
-			const selected = selectPool[Math.floor(Math.random() * selectPool.length)];
-			gameActions.unlockCard(selected.id, selected.title);
-			rolledCard = selected;
-		}
-	};
-
-	const submitLeaderboardScore = (e: Event) => {
+	async function handleSubmit(e: SubmitEvent) {
 		e.preventDefault();
-		if (!nicknameInput.trim() || isSubmitting) return;
-
-		isSubmitting = true;
-
-		// Save score locally with fallbacks
-		const myScore = {
-			name: nicknameInput.trim(),
-			xp: activeState.xp,
-			cards: unlockedIds.length,
-			date: 'Today'
-		};
-
-		let currentLocals = [];
+		if (!email.trim() || status === 'loading') return;
+		status = 'loading';
+		responseMessage = '';
 		try {
-			const saved = localStorage.getItem('bem_local_scores');
-			if (saved) currentLocals = JSON.parse(saved);
-		} catch (e) {
-			console.error(e);
+			const res = await fetch('/api/subscribe', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ email: email.trim(), honeypot: honeypot.trim() })
+			});
+			const data = await res.json();
+			if (res.ok && data.success) {
+				status = 'success';
+				responseMessage = data.message;
+				email = '';
+			} else {
+				status = 'error';
+				responseMessage = data.message || 'Error';
+			}
+		} catch (err) {
+			console.error('Resource notify submit error:', err);
+			status = 'error';
+			responseMessage =
+				lang === 'es'
+					? 'Error de conexión. Inténtalo de nuevo más tarde.'
+					: 'Connection error. Please try again later.';
 		}
-
-		currentLocals.push(myScore);
-		localStorage.setItem('bem_local_scores', JSON.stringify(currentLocals));
-
-		gameActions.setLeaderboardSubmitted();
-		loadLeaderboard();
-		isSubmitting = false;
-		nicknameInput = '';
-	};
+	}
 </script>
 
-<SEO title={t.title} description={t.desc} {lang} />
+<SEO title={t.seoTitle} description={t.seoDesc} {lang} />
 
-<HeroSection title={lang === 'es' ? 'Recursos y Gamificación' : 'Resources & Collection'} description={t.desc} />
-
-<!-- DOWNLOADS SECTION -->
-<section class="section downloads">
+<section class="hero">
 	<div class="container">
-		<h2 class="section-title">{t.downloadsTitle}</h2>
-		<p class="section-subtitle">{t.downloadsSub}</p>
+		<p class="u-label u-label--ember">{t.eyebrow}</p>
+		<h1 class="hero__title">{t.header}</h1>
+		<p class="hero__lede">{t.lede}</p>
+	</div>
+</section>
 
-		<div class="materials-grid">
-			{#each t.materials as mat}
-				<div class="mat-card">
-					<div class="mat-icon">📄</div>
-					<div class="mat-info">
-						<h3>{mat.title}</h3>
-						<span class="file-size">{mat.size}</span>
-						<p>{mat.desc}</p>
+<section class="section section--tight">
+	<div class="container">
+		<ol class="materials">
+			{#each t.materials as m, i}
+				<li class="material">
+					<span class="material__num u-mono">{String(i + 1).padStart(2, '0')}</span>
+					<div class="material__body">
+						<h3 class="material__title">{m.title}</h3>
+						<p class="material__desc">{m.desc}</p>
 					</div>
-					<button onclick={() => downloadMaterial(mat.id, mat.title)} class="download-btn">
-						{lang === 'es' ? 'Descargar' : 'Download'}
-					</button>
-				</div>
+					<span class="material__status u-label">{t.statusLabel}</span>
+				</li>
 			{/each}
-		</div>
-	</div>
-</section>
+		</ol>
 
-<!-- CARD ALBUM SECTION -->
-<section class="section album">
-	<div class="container">
-		<h2 class="section-title">{t.albumTitle}</h2>
-		<p class="section-subtitle">{t.albumSub}</p>
-
-		<!-- BOOSTER PACK BUTTON -->
-		<div class="booster-row">
-			<button onclick={rollBoosterPack} class="booster-btn" class:disabled={activeState.xp < 100}>
-				🎮 {t.rollBoosterBtn}
-			</button>
-			{#if boosterError}
-				<span class="error-msg" in:fade>{boosterError}</span>
-			{/if}
-		</div>
-
-		<!-- BOOSTER PACK RESULTS DOCK -->
-		{#if rolledCard}
-			<div class="booster-result-glow" in:slide>
-				<span class="glow-title">✨ {t.rollSuccess}</span>
-				<div class={`mini-unlocked-card rarity-${rolledCard.rarity.toLowerCase()}`}>
-					<span class="rarity-badge">{rolledCard.rarity}</span>
-					<span class="card-type">{rolledCard.type}</span>
-					<h3>{rolledCard.title}</h3>
-					<p>{rolledCard.description}</p>
+		<div class="notify">
+			{#if status === 'success'}
+				<div class="notify__success" transition:slide={{ duration: 250 }}>
+					<p class="notify__successTitle">✓ {t.successTitle}</p>
+					<p class="notify__successMsg">{responseMessage || t.successMsg}</p>
 				</div>
-			</div>
-		{/if}
-
-		<!-- CARDS GRID -->
-		<div class="album-grid">
-			{#each cards as card}
-				{@const isUnlocked = unlockedIds.includes(card.id)}
-				<div class="album-slot" class:locked={!isUnlocked} class:unlocked={isUnlocked}>
-					{#if isUnlocked}
-						<div class={`card-face-view rarity-${card.rarity.toLowerCase()}`}>
-							<span class="badge-rarity">{card.rarity}</span>
-							<span class="type-tag">{card.type}</span>
-							<h3>{card.title}</h3>
-							<p>{card.description}</p>
-							{#if card.rarity === 'Epic' || card.rarity === 'Legendary'}
-								<div class="sparkles"></div>
-							{/if}
-						</div>
-					{:else}
-						<div class="card-locked-view">
-							<div class="padlock">🔒</div>
-							<span class="locked-lbl">{t.lockedStatus}</span>
-							<span class="mystery-idx">Card #{card.id}</span>
-						</div>
-					{/if}
-				</div>
-			{/each}
-		</div>
-	</div>
-</section>
-
-<!-- LEADERBOARD SALON DE LA FAMA -->
-<section class="section leaderboard-ranking">
-	<div class="container container-narrow">
-		<h2 class="section-title">{t.leaderboardTitle}</h2>
-		<p class="section-subtitle">{t.leaderboardSub}</p>
-
-		<!-- LEADERBOARD TABLE -->
-		<div class="leaderboard-table-wrapper">
-			<table class="leaderboard-table">
-				<thead>
-					<tr>
-						<th>{t.rank}</th>
-						<th>{t.name}</th>
-						<th>{t.xp}</th>
-						<th>{t.collected}</th>
-					</tr>
-				</thead>
-				<tbody>
-					{#each leaderboardList as user, idx}
-						<tr class:highlight={user.name === nicknameInput}>
-							<td>
-								{#if idx === 0}🥇
-								{:else if idx === 1}🥈
-								{:else if idx === 2}🥉
-								{:else}{idx + 1}
-								{/if}
-							</td>
-							<td><strong>{user.name}</strong></td>
-							<td class="xp-score">{user.xp} XP</td>
-							<td>{user.cards} / {cards.length}</td>
-						</tr>
-					{/each}
-				</tbody>
-			</table>
-		</div>
-
-		<!-- LEAD SUBMISSION FORM -->
-		{#if !activeState.hasSubmittedLeaderboard}
-			{#if unlockedIds.length >= 1}
-				<form onsubmit={submitLeaderboardScore} class="leaderboard-submit-form" in:fade>
-					<input 
-						type="text" 
-						placeholder={t.placeholderName} 
-						required 
-						bind:value={nicknameInput}
-						class="nick-input"
+			{:else}
+				<h2 class="notify__title">{t.formTitle}</h2>
+				<p class="notify__lede">{t.formLede}</p>
+				<form onsubmit={handleSubmit} class="notify__form">
+					<div class="hp" aria-hidden="true">
+						<input type="text" bind:value={honeypot} tabindex="-1" autocomplete="off" />
+					</div>
+					<input
+						type="email"
+						bind:value={email}
+						placeholder={t.placeholder}
+						required
+						disabled={status === 'loading'}
+						class="notify__input"
 					/>
-					<button type="submit" class="submit-btn" disabled={isSubmitting}>
-						{t.submitScoreBtn}
+					<button type="submit" class="btn btn--primary" disabled={status === 'loading'}>
+						{status === 'loading' ? t.submitting : t.submit}
 					</button>
 				</form>
-			{:else}
-				<p class="locked-leaderboard-tip">
-					⚠️ {lang === 'es' 
-						? 'Desbloquea al menos 1 Carta BEM explorando la web para poder unirte al Salón de la Fama.' 
-						: 'Unlock at least 1 BEM Card by exploring the site to submit your score to the Hall of Fame.'}
-				</p>
+				{#if status === 'error'}
+					<p class="notify__error" transition:slide={{ duration: 200 }}>{responseMessage}</p>
+				{/if}
 			{/if}
-		{:else}
-			<p class="submitted-score-banner">✓ {t.alreadySubmitted}</p>
-		{/if}
+		</div>
 	</div>
 </section>
 
-<div class="container">
-	<NewsletterSubscription {lang} />
-</div>
+<section class="section section--alt">
+	<div class="container">
+		<div class="ready">
+			<div class="ready__text">
+				<p class="u-label u-label--ember">{t.readyTitle}</p>
+				<h2 class="ready__name">{t.readyName}</h2>
+				<p class="ready__desc">{t.readyDesc}</p>
+			</div>
+			<a href={`/${lang}/resources/tools`} class="btn btn--primary btn--lg">{t.readyCta}</a>
+		</div>
+	</div>
+</section>
 
 <style>
-.downloads {
-	background: var(--color-bg);
-	padding-top: var(--space-md);
-}
+	.hero {
+		padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+	}
+	.hero__title {
+		font-size: var(--t-3xl);
+		max-width: 16ch;
+		margin-block: var(--s-xs) var(--s-sm);
+	}
+	.hero__lede {
+		font-size: var(--t-lg);
+		line-height: 1.55;
+		color: var(--c-ink-mid);
+		max-width: 50ch;
+	}
 
-.section-title {
-	text-align: center;
-	font-size: 2.2rem;
-	font-weight: 800;
-	margin-bottom: 0.5rem;
-}
+	.materials {
+		border-top: 1px solid var(--c-rule);
+	}
+	.material {
+		display: grid;
+		grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+		align-items: baseline;
+		gap: var(--s-sm);
+		padding-block: var(--s-md);
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.material__num {
+		font-size: var(--t-xs);
+		font-weight: 600;
+		color: var(--c-ink-soft);
+	}
+	.material__title {
+		font-size: var(--t-lg);
+		letter-spacing: -0.02em;
+	}
+	.material__desc {
+		margin-top: 0.3rem;
+		font-size: var(--t-sm);
+		line-height: 1.55;
+		color: var(--c-ink-mid);
+		max-width: 52ch;
+	}
+	.material__status {
+		white-space: nowrap;
+		color: var(--c-system);
+	}
+	@media (max-width: 640px) {
+		.material {
+			grid-template-columns: 1.5rem minmax(0, 1fr);
+		}
+		.material__status {
+			grid-column: 2;
+		}
+	}
 
-.section-subtitle {
-	text-align: center;
-	color: var(--color-text-muted);
-	font-size: 1.1rem;
-	margin-bottom: var(--space-xl);
-	font-weight: 500;
-}
+	.notify {
+		margin-top: var(--s-xl);
+		padding: var(--s-lg);
+		background-color: var(--c-paper-alt);
+		border-left: 3px solid var(--c-ember);
+	}
+	.notify__title {
+		font-size: var(--t-xl);
+		letter-spacing: -0.024em;
+	}
+	.notify__lede {
+		margin-top: 0.3rem;
+		font-size: var(--t-base);
+		line-height: 1.6;
+		color: var(--c-ink-mid);
+		max-width: 46ch;
+	}
+	.notify__form {
+		margin-top: var(--s-md);
+		display: flex;
+		gap: var(--s-xs);
+	}
+	@media (max-width: 560px) {
+		.notify__form {
+			flex-direction: column;
+		}
+	}
+	.notify__input {
+		flex: 1;
+		padding: 0.85rem 1rem;
+		background-color: var(--c-surface);
+		border: 1px solid var(--c-rule);
+		border-radius: var(--r-sm);
+		font-family: var(--f-prose);
+		font-size: var(--t-base);
+		color: var(--c-ink);
+	}
+	.notify__input:focus {
+		outline: none;
+		border-color: var(--c-ember);
+	}
+	.notify__error {
+		margin-top: var(--s-xs);
+		font-size: var(--t-sm);
+		color: var(--c-bad);
+	}
+	.notify__successTitle {
+		font-family: var(--f-display);
+		font-weight: 700;
+		font-size: var(--t-lg);
+		color: var(--c-ok);
+	}
+	.notify__successMsg {
+		margin-top: 0.3rem;
+		font-size: var(--t-sm);
+		color: var(--c-ink-mid);
+	}
+	.hp {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
 
-.materials-grid {
-	display: flex;
-	flex-direction: column;
-	gap: 1.5rem;
-}
-
-.mat-card {
-	background: var(--color-bg-alt);
-	border: 1px solid var(--color-border);
-	padding: 2rem;
-	border-radius: var(--radius-lg);
-	display: flex;
-	align-items: center;
-	gap: 2rem;
-	transition: var(--transition-normal);
-}
-
-.mat-card:hover {
-	transform: scale(1.01);
-	border-color: rgba(124, 58, 237, 0.3);
-	background: white;
-	box-shadow: var(--shadow-md);
-}
-
-.mat-icon {
-	font-size: 2.5rem;
-	opacity: 0.8;
-}
-
-.mat-info {
-	flex: 1;
-}
-
-.mat-info h3 {
-	font-size: 1.25rem;
-	font-weight: 850;
-	margin: 0 0 0.25rem;
-}
-
-.file-size {
-	font-size: 0.75rem;
-	font-weight: 800;
-	color: var(--color-purple);
-	background: rgba(124, 58, 237, 0.1);
-	padding: 0.2rem 0.6rem;
-	border-radius: var(--radius-sm);
-}
-
-.mat-info p {
-	font-size: 0.95rem;
-	color: var(--color-text-muted);
-	margin: 0.75rem 0 0;
-	font-weight: 500;
-}
-
-.download-btn {
-	background: #1a1a1a;
-	color: white;
-	border: none;
-	padding: 0.8rem 1.6rem;
-	border-radius: var(--radius-md);
-	font-weight: 800;
-	cursor: pointer;
-	transition: var(--transition-fast);
-}
-
-.download-btn:hover {
-	background: var(--color-purple);
-	transform: translateY(-2px);
-}
-
-@media (max-width: 700px) {
-	.mat-card {
+	.ready {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--s-md);
+	}
+	.ready__text {
+		display: flex;
 		flex-direction: column;
-		text-align: center;
-		gap: 1rem;
+		gap: 0.3rem;
+		max-width: 44ch;
 	}
-	
-	.download-btn {
-		width: 100%;
+	.ready__name {
+		font-size: var(--t-2xl);
 	}
-}
-
-/* CARD ALBUM GRID */
-.album {
-	background: var(--color-bg-alt);
-}
-
-.booster-row {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 0.75rem;
-	margin-bottom: 3rem;
-}
-
-.booster-btn {
-	background: linear-gradient(135deg, var(--color-purple) 0%, #4c1d95 100%);
-	color: white;
-	border: none;
-	padding: 1rem 2rem;
-	border-radius: var(--radius-full);
-	font-weight: 800;
-	font-size: 1.05rem;
-	cursor: pointer;
-	box-shadow: var(--shadow-md);
-	transition: var(--transition-fast);
-}
-
-.booster-btn:hover:not(.disabled) {
-	transform: translateY(-3px) scale(1.03);
-	box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
-}
-
-.booster-btn.disabled {
-	opacity: 0.5;
-	cursor: not-allowed;
-	box-shadow: none;
-}
-
-.error-msg {
-	color: var(--color-red);
-	font-weight: 700;
-	font-size: 0.85rem;
-}
-
-/* BOOSTER RESULTS */
-.booster-result-glow {
-	max-width: 380px;
-	margin: 0 auto 3rem;
-	padding: 2rem;
-	background: rgba(255, 255, 255, 0.9);
-	border: 1px solid var(--color-border);
-	box-shadow: var(--shadow-lg);
-	border-radius: var(--radius-lg);
-	text-align: center;
-	animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.25) forwards;
-}
-
-.glow-title {
-	display: block;
-	font-weight: 800;
-	font-size: 1.1rem;
-	color: var(--color-green);
-	margin-bottom: 1rem;
-}
-
-.mini-unlocked-card {
-	padding: 1.5rem;
-	border-radius: var(--radius-md);
-	color: white !important;
-	text-align: left;
-	position: relative;
-	min-height: 220px;
-}
-
-.mini-unlocked-card h3 {
-	font-size: 1.3rem;
-	margin: 0.5rem 0 1rem;
-	font-weight: 800;
-	color: white !important;
-}
-
-.mini-unlocked-card p {
-	font-size: 0.9rem;
-	margin: 0;
-	color: rgba(255, 255, 255, 0.95) !important;
-}
-
-.mini-unlocked-card .card-type {
-	color: rgba(255, 255, 255, 0.75) !important;
-}
-
-/* ALBUM GRID */
-.album-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-	gap: 1.5rem;
-}
-
-.album-slot {
-	aspect-ratio: 5 / 7;
-	border-radius: var(--radius-lg);
-	overflow: hidden;
-	box-shadow: var(--shadow-sm);
-	transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.25);
-}
-
-.album-slot.unlocked:hover {
-	transform: translateY(-5px) scale(1.02);
-	box-shadow: var(--shadow-lg);
-}
-
-/* LOCKED SLOT */
-.card-locked-view {
-	width: 100%; height: 100%;
-	background: linear-gradient(135deg, #111 0%, #222 100%);
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	color: #444;
-	border: 6px solid #2d2d2d;
-	border-radius: var(--radius-lg);
-}
-
-.padlock {
-	font-size: 2rem;
-	margin-bottom: 0.5rem;
-}
-
-.locked-lbl {
-	font-size: 0.75rem;
-	text-transform: uppercase;
-	font-weight: 800;
-	letter-spacing: 0.1em;
-}
-
-.mystery-idx {
-	font-size: 0.7rem;
-	opacity: 0.6;
-	margin-top: 0.25rem;
-}
-
-/* UNLOCKED CARD */
-.card-face-view {
-	width: 100%; height: 100%;
-	padding: 1.5rem;
-	color: white !important;
-	display: flex;
-	flex-direction: column;
-	border: 6px solid white;
-	border-radius: var(--radius-lg);
-	position: relative;
-	overflow: hidden;
-}
-
-.badge-rarity {
-	position: absolute;
-	top: 0.75rem; right: 0.75rem;
-	font-size: 0.65rem;
-	font-weight: 800;
-	background: rgba(0,0,0,0.3);
-	padding: 0.15rem 0.5rem;
-	border-radius: 10px;
-	text-transform: uppercase;
-	color: white !important;
-}
-
-.type-tag {
-	font-size: 0.75rem;
-	text-transform: uppercase;
-	opacity: 0.8;
-	color: rgba(255, 255, 255, 0.75) !important;
-}
-
-.card-face-view h3 {
-	font-size: 1.2rem;
-	margin: 0.5rem 0 1rem;
-	font-weight: 800;
-	line-height: 1.2;
-	color: white !important;
-}
-
-.card-face-view p {
-	font-size: 0.85rem;
-	margin: 0;
-	line-height: 1.4;
-	opacity: 0.95;
-	flex-grow: 1;
-	color: rgba(255, 255, 255, 0.95) !important;
-}
-
-/* RARITY GRADIENTS */
-.rarity-common { background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%); }
-.rarity-rare { background: linear-gradient(135deg, #eab308 0%, #854d0e 100%); }
-.rarity-epic { background: linear-gradient(135deg, #22c55e 0%, #166534 100%); }
-.rarity-legendary { background: linear-gradient(135deg, #a855f7 0%, #6b21a8 100%); }
-
-.rarity-epic, .rarity-legendary { position: relative; }
-.sparkles {
-	position: absolute;
-	top: 0; left: 0; right: 0; bottom: 0;
-	background-image: 
-		radial-gradient(circle at 10% 20%, rgba(255,255,255,0.4) 1px, transparent 1px),
-		radial-gradient(circle at 90% 80%, rgba(255,255,255,0.4) 1px, transparent 1px);
-	background-size: 50px 50px;
-	animation: sparklesAnim 4s linear infinite;
-	pointer-events: none;
-}
-
-@keyframes sparklesAnim {
-	from { background-position: 0 0; }
-	to { background-position: 50px 50px; }
-}
-
-/* LEADERBOARD TABLE */
-.leaderboard-ranking {
-	background: var(--color-bg);
-}
-
-.leaderboard-table-wrapper {
-	background: white;
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius-lg);
-	box-shadow: var(--shadow-md);
-	overflow: hidden;
-	margin-bottom: 2.5rem;
-}
-
-.leaderboard-table {
-	width: 100%;
-	border-collapse: collapse;
-	text-align: left;
-}
-
-.leaderboard-table th, .leaderboard-table td {
-	padding: 1.25rem 1.5rem;
-	font-size: 0.95rem;
-}
-
-.leaderboard-table th {
-	background: var(--color-bg-alt);
-	font-weight: 800;
-	color: var(--color-text);
-	border-bottom: 1px solid var(--color-border);
-}
-
-.leaderboard-table td {
-	border-bottom: 1px solid var(--color-border);
-	font-weight: 550;
-}
-
-.leaderboard-table tr:last-child td {
-	border-bottom: none;
-}
-
-.leaderboard-table tr.highlight {
-	background: rgba(124, 58, 237, 0.05);
-}
-
-.xp-score {
-	color: var(--color-purple);
-	font-weight: 800;
-}
-
-/* SUBMIT SCORE FORM */
-.leaderboard-submit-form {
-	display: flex;
-	gap: 1rem;
-	justify-content: center;
-}
-
-.nick-input {
-	padding: 0.85rem 1rem;
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius-md);
-	background: var(--color-bg-alt);
-	font-size: 0.95rem;
-	font-weight: 600;
-	width: 260px;
-}
-
-.nick-input:focus {
-	outline: none;
-	border-color: var(--color-purple);
-	background: white;
-}
-
-.submit-btn {
-	background: var(--color-purple);
-	color: white;
-	border: none;
-	padding: 0.85rem 1.5rem;
-	font-weight: 800;
-	border-radius: var(--radius-md);
-	cursor: pointer;
-	transition: var(--transition-fast);
-}
-
-.submit-btn:hover:not(:disabled) {
-	transform: translateY(-2px);
-	box-shadow: 0 5px 15px rgba(124, 58, 237, 0.25);
-}
-
-.submit-btn:disabled {
-	opacity: 0.5;
-	cursor: not-allowed;
-}
-
-.locked-leaderboard-tip {
-	text-align: center;
-	font-weight: 700;
-	color: var(--color-text-muted);
-	font-size: 0.95rem;
-}
-
-.submitted-score-banner {
-	text-align: center;
-	font-weight: 800;
-	color: var(--color-green);
-	font-size: 1.05rem;
-}
+	.ready__desc {
+		font-size: var(--t-base);
+		line-height: 1.6;
+		color: var(--c-ink-mid);
+	}
 </style>

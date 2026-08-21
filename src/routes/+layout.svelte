@@ -71,7 +71,7 @@
 					href: `/${lang}/academy/manifesto`
 				},
 				{ label: 'BEM AI', href: `/${lang}/ai` },
-				{ label: lang === 'en' ? 'Tools' : 'Herramientas', href: `/${lang}/resources/tools` }
+				{ label: lang === 'en' ? 'Resources' : 'Recursos', href: `/${lang}/resources` }
 			]
 		}
 	]);
