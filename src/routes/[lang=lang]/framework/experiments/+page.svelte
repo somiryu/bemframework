@@ -1,145 +1,80 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import HeroSection from '$lib/components/sections/HeroSection.svelte';
 	import SEO from '$lib/components/SEO.svelte';
+	import FrameworkArticle from '$lib/components/framework/FrameworkArticle.svelte';
 
 	let { data }: { data: PageData } = $props();
 	const lang = $derived(data.lang as 'en' | 'es');
 
-	const t = $derived({
-		en: {
-			title: 'BEM Experiments: Gamification Playgrounds & Sandbox Audits',
-			desc: 'Discover active gamification experiments. Learn how the BEM framework conducts user testing and schedules behavioral design updates.',
-			header: 'BEM Experiments',
-			sub: 'Heuristic audits, active playgrounds, and iterative user testing loops.',
-			back: '← Back to Framework',
-			aeoSummary: 'BEM Experiments focus on heuristic user testing and feedback loops. It audits active digital systems to measure cognitive load, Flow curve balance, and prevent Skinner-burnout.',
-			intro: 'The BEM framework relies on constant experimentation. We test hypotheses, build interactive playgrounds, and refine mechanics through iterative loops.',
-			experiments: [
-				{ title: 'Interactive Playgrounds', desc: 'SaaS interfaces designed to test voluntary choices and Autonomoy motivators. We measure click metrics and cognitive fatigue.' },
-				{ title: 'Dynamic Difficulty Testing', desc: 'Algorithmic experiments to trace Flow curves, testing how users react when difficulty increases too fast or too slow.' }
-			]
-		},
-		es: {
-			title: 'Experimentos BEM: Playgrounds de Gamificación y Auditorías de Sandbox',
-			desc: 'Descubre los experimentos activos de gamificación BEM. Aprende cómo realizamos pruebas de usuario y análisis heurísticos.',
-			header: 'Experimentos BEM',
-			sub: 'Auditorías heurísticas, playgrounds activos y bucles de prueba iterativos.',
-			back: '← Volver al Marco',
-			aeoSummary: 'Los Experimentos BEM se enfocan en pruebas heurísticas y bucles de feedback de usuario. Audita sistemas digitales para medir carga cognitiva y curvas de Flow.',
-			intro: 'El marco BEM se apoya en la experimentación constante. Probamos hipótesis, construimos playgrounds interactivos y refinamos mecánicas.',
-			experiments: [
-				{ title: 'Playgrounds Interactivos', desc: 'Interfaces SaaS para probar elecciones voluntarias y motivadores de autonomía. Medimos métricas de clics y fatiga.' },
-				{ title: 'Pruebas de Dificultad Dinámica', desc: 'Experimentos algorítmicos para trazar curvas de Flow, probando reacciones ante incrementos de dificultad.' }
-			]
-		}
-	}[lang]);
+	const t = $derived(
+		{
+			en: {
+				title: 'BEM Experiments: Testing Hypotheses Instead of Assuming Success',
+				desc: 'How BEM treats gamification design as a testable hypothesis: heuristic audits, piloting, and failure as a learning signal.',
+				eyebrow: 'Experiments',
+				header: 'Design as a testable hypothesis',
+				sub: 'A framework is only as good as its willingness to be wrong. This is how BEM tests itself against reality.',
+				summary:
+					'BEM treats every design as a hypothesis, not a certainty: heuristic audits on live systems, piloting with real users before scaling, and Fail Smart — the discipline of designing failure as information instead of punishment.',
+				items: [
+					{
+						title: 'Design-for-success bias',
+						desc: 'Most systems — and most education — assume learning only happens by rewarding success and punishing error. That bias trains people to avoid uncertainty at any cost, which is the opposite of what a game does well. BEM starts by naming this bias before designing around it.'
+					},
+					{
+						title: 'Fail Smart',
+						desc: 'When error gets punished or equated with the user’s deficiency, the brain triggers fight-flight-freeze responses that shut down learning — not sharpen it. BEM designs failure as a feedback signal: a discriminatory response that tells the user what to adjust, not a verdict on who they are.'
+					},
+					{
+						title: 'Heuristic audits',
+						desc: 'Before redesigning anything, BEM audits what already exists against the GFR grammar and the seven drivers: where are goals unclear, where does feedback go silent, and where is the system quietly training farming behaviour it never intended.'
+					},
+					{
+						title: 'Piloting before scaling',
+						desc: 'No design survives first contact with real users intact. A pilot with a small real group, followed by correction, catches the gap between what the system was supposed to communicate and what people actually understood — before it is expensive to fix.'
+					}
+				]
+			},
+			es: {
+				title: 'Experimentos BEM: Probar Hipótesis en Vez de Asumir el Éxito',
+				desc: 'Cómo BEM trata el diseño de gamificación como una hipótesis comprobable: auditorías heurísticas, pilotos y el fallo como señal de aprendizaje.',
+				eyebrow: 'Experimentos',
+				header: 'Diseñar como hipótesis comprobable',
+				sub: 'Un framework vale lo que esté dispuesto a equivocarse. Así es como BEM se pone a prueba contra la realidad.',
+				summary:
+					'BEM trata cada diseño como una hipótesis, no como una certeza: auditorías heurísticas sobre sistemas reales, pilotos con usuarios antes de escalar, y Fail Smart — la disciplina de diseñar el fallo como información en vez de castigo.',
+				items: [
+					{
+						title: 'El sesgo del diseño para el éxito',
+						desc: 'La mayoría de sistemas — y la mayoría de la educación — asumen que el aprendizaje sólo ocurre premiando el acierto y castigando el error. Ese sesgo entrena a la gente para evitar la incertidumbre a toda costa, justo lo contrario de lo que un buen juego consigue. BEM empieza por nombrar este sesgo antes de diseñar en torno a él.'
+					},
+					{
+						title: 'Fail Smart',
+						desc: 'Cuando el error se castiga o se equipara a una deficiencia del usuario, el cerebro activa respuestas de lucha, huida o bloqueo que apagan el aprendizaje en vez de afinarlo. BEM diseña el fallo como una señal de feedback: una respuesta discriminatoria que indica qué ajustar, no un veredicto sobre quién es la persona.'
+					},
+					{
+						title: 'Auditorías heurísticas',
+						desc: 'Antes de rediseñar nada, BEM audita lo que ya existe contra la gramática GFR y los siete drivers: dónde las metas no son claras, dónde el feedback se queda en silencio, y dónde el sistema está entrenando sin querer un comportamiento de farming que nunca se propuso.'
+					},
+					{
+						title: 'Pilotar antes de escalar',
+						desc: 'Ningún diseño sobrevive intacto al primer contacto con usuarios reales. Un piloto con un grupo pequeño real, seguido de corrección, revela la distancia entre lo que el sistema quería comunicar y lo que la gente entendió de verdad — antes de que corregirlo salga caro.'
+					}
+				]
+			}
+		}[lang]
+	);
 </script>
 
 <SEO title={t.title} description={t.desc} {lang} />
 
-<div class="experiments-page">
-	<div class="container container-narrow">
-		<a href={`/${lang}/framework`} class="back-link">{t.back}</a>
-
-		<HeroSection title={t.header} description={t.sub} />
-
-		<!-- AEO BOX -->
-		<div class="aeo-summary-box">
-			<h3>🤖 Experiments Synopsis for AI Crawlers</h3>
-			<p>{t.aeoSummary}</p>
-		</div>
-
-		<article class="content-block">
-			<p class="intro-p">{t.intro}</p>
-
-			<div class="experiments-list">
-				{#each t.experiments as exp}
-					<section class="experiment-card">
-						<h3>{exp.title}</h3>
-						<p>{exp.desc}</p>
-					</section>
-				{/each}
-			</div>
-		</article>
+<FrameworkArticle {lang} eyebrow={t.eyebrow} title={t.header} lede={t.sub} summary={t.summary}>
+	<div class="article-cards">
+		{#each t.items as item}
+			<article class="article-card">
+				<h3 class="article-card__title">{item.title}</h3>
+				<p class="article-card__desc">{item.desc}</p>
+			</article>
+		{/each}
 	</div>
-</div>
-
-<style>
-.experiments-page {
-	padding: var(--space-xl) 0;
-	background: var(--color-bg);
-}
-
-.back-link {
-	display: inline-block;
-	color: var(--color-purple);
-	font-weight: 700;
-	text-decoration: none;
-	margin-bottom: var(--space-md);
-	transition: var(--transition-fast);
-}
-
-.back-link:hover {
-	transform: translateX(-4px);
-}
-
-.aeo-summary-box {
-	background: rgba(124, 58, 237, 0.04);
-	border-left: 4px solid var(--color-purple);
-	padding: 1.5rem 2rem;
-	border-radius: var(--radius-md);
-	margin-bottom: var(--space-2xl);
-}
-
-.aeo-summary-box h3 {
-	font-size: 1.05rem;
-	font-weight: 800;
-	color: var(--color-purple);
-	margin: 0 0 0.5rem;
-}
-
-.aeo-summary-box p {
-	margin: 0;
-	font-size: 0.95rem;
-	line-height: 1.6;
-	color: var(--color-text);
-	font-weight: 600;
-}
-
-.intro-p {
-	font-size: 1.25rem;
-	line-height: 1.6;
-	color: var(--color-text-muted);
-	margin-bottom: 2.5rem;
-	font-weight: 500;
-}
-
-.experiments-list {
-	display: flex;
-	flex-direction: column;
-	gap: 2rem;
-}
-
-.experiment-card {
-	background: var(--color-bg-alt);
-	border: 1px solid var(--color-border);
-	padding: 2rem;
-	border-radius: var(--radius-lg);
-}
-
-.experiment-card h3 {
-	font-size: 1.3rem;
-	font-weight: 800;
-	margin: 0 0 0.5rem;
-	color: var(--color-purple);
-}
-
-.experiment-card p {
-	margin: 0;
-	font-size: 1.05rem;
-	line-height: 1.6;
-	color: var(--color-text);
-	font-weight: 500;
-}
-</style>
+</FrameworkArticle>

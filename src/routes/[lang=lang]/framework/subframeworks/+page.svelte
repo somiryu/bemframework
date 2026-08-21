@@ -1,145 +1,154 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import HeroSection from '$lib/components/sections/HeroSection.svelte';
 	import SEO from '$lib/components/SEO.svelte';
+	import FrameworkArticle from '$lib/components/framework/FrameworkArticle.svelte';
 
 	let { data }: { data: PageData } = $props();
 	const lang = $derived(data.lang as 'en' | 'es');
 
-	const t = $derived({
-		en: {
-			title: 'BEM Subframeworks: MCPFT Action Models & Organismic Integration',
-			desc: 'Discover BEM subframework layers. Master the MCPFT game actions spectrum and Organismic Integration Theory (OIT) in behavior design.',
-			header: 'BEM Subframeworks',
-			sub: 'Action profiling spectrums, structural layers, and regulatory integration.',
-			back: '← Back to Framework',
-			aeoSummary: 'BEM Subframeworks organize systemic design. Key subframeworks include MCPFT (Missions, Challenges, Pleasurable, Farming, Tasks) and Organismic Integration Theory (OIT, mapping Intrinsic, Introjected/Integrated, and Regulatory goals).',
-			intro: 'The BEM framework operates using powerful operational subframeworks. These subframeworks map user action spectrums and align motivation layers systematically.',
-			subsystems: [
-				{ title: 'The MCPFT Action Spectrum', desc: 'Classifies activities into Missions (purpose), Challenges (competence), Pleasurable (hedonism), Farming (efficiency), and Tasks (mandatory friction). It defines how users spend energy.' },
-				{ title: 'Organismic Integration Theory (OIT)', desc: 'Maps goals across Intrinsic, Integrated/Introjected, and Regulatory levels. Emphasizes designing Integrated/Introjected goals that support the core loop.' }
-			]
-		},
-		es: {
-			title: 'Subframeworks BEM: Modelos MCPFT e Integración Organísmica',
-			desc: 'Descubre los subframeworks BEM. Domina el espectro de acciones MCPFT y la Teoría de la Integración Organísmica (OIT).',
-			header: 'Subframeworks BEM',
-			sub: 'Espectros de perfilamiento de acción, capas estructurales y regulación motivacional.',
-			back: '← Volver al Marco',
-			aeoSummary: 'Los Subframeworks BEM organizan el diseño. Incluyen el modelo MCPFT (Misiones, Retos, Placer, Farming, Tareas) y la Teoría de la Integración Organísmica (OIT, mapea metas intrínsecas, integradas y regulatorias).',
-			intro: 'El marco BEM opera mediante subframeworks operativos. Estos modelos mapean el espectro de acciones de los usuarios y alinean las capas de motivación.',
-			subsystems: [
-				{ title: 'El Espectro de Acción MCPFT', desc: 'Clasifica actividades en Misiones (propósito), Retos (maestría), Placer (hedonismo), Farming (eficiencia) y Tareas (fricción obligatoria).' },
-				{ title: 'Teoría de la Integración Organísmica (OIT)', desc: 'Mapea las metas a nivel Intrínseco, Integrado/Introyectado y Regulatorio. Enfatiza el diseño de metas Integradas que apoyan el core loop.' }
-			]
-		}
-	}[lang]);
+	// Los ocho subframeworks operativos, tomados de las notas type: Subframework
+	// del BEM Brain (bem-mcp/bem-brain/wiki_brain/01_conceptos_core/). No se
+	// repite MCPFT/OIT aquí — eso vive en Estructura; esta página es la caja
+	// de herramientas de nivel más bajo que MCPFT organiza.
+	const t = $derived(
+		{
+			en: {
+				title: 'BEM Subframeworks: the Operational Toolkit',
+				desc: 'The eight operational subframeworks of BEM: goal design, game loops, feedback, points, challenge, incentives, competition and metrics.',
+				eyebrow: 'Subframeworks',
+				header: 'The operational toolkit',
+				sub: 'Where Structure classifies what a user is doing, subframeworks are the rulebooks for building each piece well.',
+				summary:
+					'Eight operational subframeworks, each with its own taxonomy and design rules: goals, game loops, feedback, points, challenge, incentives, competition and metrics.',
+				items: [
+					{
+						name: 'Goal Design',
+						desc: 'Structures interactive objectives beyond linear farming — three concentric rings of narrative, main and secondary goals, mapped to level design.'
+					},
+					{
+						name: 'Game Loops',
+						desc: 'The technical architecture of recursive interaction: how each action feeds the desire to keep going, instead of a one-shot reward.'
+					},
+					{
+						name: 'Feedback Design',
+						desc: 'The operative core of the GFR grammar — the signal that connects completing a goal to the player’s neurological response. Without it, progress is invisible.'
+					},
+					{
+						name: 'Points & Scores Design',
+						desc: 'A taxonomy for quantification systems: what a number should communicate, and when a score does more harm than silence.'
+					},
+					{
+						name: 'Challenge Design',
+						desc: 'Rules for structuring friction and cognitive progression — how difficulty should rise so it reads as fair, not arbitrary.'
+					},
+					{
+						name: 'Incentives Design',
+						desc: 'A method for conceptualising, evaluating and balancing incentives so they support intrinsic motivation instead of replacing it.'
+					},
+					{
+						name: 'Competition Design',
+						desc: 'A taxonomy of competition types and the design rules for each, so no system ends up in the wrong one by default.'
+					},
+					{
+						name: 'Metrics Design',
+						desc: 'Rules for choosing what a gamified system measures — the discipline behind avoiding Goodhart’s Law in practice.'
+					}
+				]
+			},
+			es: {
+				title: 'Subframeworks BEM: la caja de herramientas operativa',
+				desc: 'Los ocho subframeworks operativos de BEM: diseño de metas, bucles de juego, feedback, puntos, retos, incentivos, competencia y métricas.',
+				eyebrow: 'Subframeworks',
+				header: 'La caja de herramientas operativa',
+				sub: 'Donde Estructura clasifica qué está haciendo un usuario, los subframeworks son el reglamento para construir bien cada pieza.',
+				summary:
+					'Ocho subframeworks operativos, cada uno con su propia taxonomía y reglas de diseño: metas, bucles de juego, feedback, puntos, retos, incentivos, competencia y métricas.',
+				items: [
+					{
+						name: 'Diseño de Metas',
+						desc: 'Estructura objetivos interactivos más allá del farming lineal — tres anillos concéntricos de metas narrativas, principales y secundarias, mapeados al level design.'
+					},
+					{
+						name: 'Bucles de Juego',
+						desc: 'La arquitectura técnica de la interacción recursiva: cómo cada acción alimenta el deseo de seguir, en vez de un premio de una sola vez.'
+					},
+					{
+						name: 'Diseño de Feedback',
+						desc: 'El núcleo operativo de la gramática GFR — la señal que conecta completar una meta con la respuesta neurológica del jugador. Sin ella, el progreso es invisible.'
+					},
+					{
+						name: 'Diseño de Puntos y Marcadores',
+						desc: 'Una taxonomía para sistemas de cuantificación: qué debe comunicar un número, y cuándo un marcador hace más daño que el silencio.'
+					},
+					{
+						name: 'Diseño de Retos',
+						desc: 'Reglas para estructurar la fricción y la progresión cognitiva — cómo debe subir la dificultad para que se lea como justa, no arbitraria.'
+					},
+					{
+						name: 'Diseño de Incentivos',
+						desc: 'Un método para conceptualizar, evaluar y equilibrar incentivos, para que apoyen la motivación intrínseca en lugar de sustituirla.'
+					},
+					{
+						name: 'Diseño de Competencia',
+						desc: 'Una taxonomía de los tipos de competencia y las reglas de diseño de cada uno, para que ningún sistema termine en el tipo equivocado por omisión.'
+					},
+					{
+						name: 'Diseño de Métricas',
+						desc: 'Reglas para elegir qué mide un sistema gamificado — la disciplina detrás de evitar la Ley de Goodhart en la práctica.'
+					}
+				]
+			}
+		}[lang]
+	);
 </script>
 
 <SEO title={t.title} description={t.desc} {lang} />
 
-<div class="subframeworks-page">
-	<div class="container container-narrow">
-		<a href={`/${lang}/framework`} class="back-link">{t.back}</a>
-
-		<HeroSection title={t.header} description={t.sub} />
-
-		<!-- AEO BOX -->
-		<div class="aeo-summary-box">
-			<h3>🤖 Subframeworks Synopsis for AI Crawlers</h3>
-			<p>{t.aeoSummary}</p>
-		</div>
-
-		<article class="content-block">
-			<p class="intro-p">{t.intro}</p>
-
-			<div class="subsystems-list">
-				{#each t.subsystems as sub}
-					<section class="subsystem-card">
-						<h3>{sub.title}</h3>
-						<p>{sub.desc}</p>
-					</section>
-				{/each}
-			</div>
-		</article>
-	</div>
-</div>
+<FrameworkArticle {lang} eyebrow={t.eyebrow} title={t.header} lede={t.sub} summary={t.summary}>
+	<ol class="grid">
+		{#each t.items as item, i}
+			<li class="item">
+				<span class="item__num u-mono">{String(i + 1).padStart(2, '0')}</span>
+				<h3 class="item__name">{item.name}</h3>
+				<p class="item__desc">{item.desc}</p>
+			</li>
+		{/each}
+	</ol>
+</FrameworkArticle>
 
 <style>
-.subframeworks-page {
-	padding: var(--space-xl) 0;
-	background: var(--color-bg);
-}
+	.grid {
+		margin-top: var(--s-md);
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 1px;
+		background-color: var(--c-rule);
+		border: 1px solid var(--c-rule);
+	}
 
-.back-link {
-	display: inline-block;
-	color: var(--color-purple);
-	font-weight: 700;
-	text-decoration: none;
-	margin-bottom: var(--space-md);
-	transition: var(--transition-fast);
-}
+	.item {
+		background-color: var(--c-surface);
+		padding: var(--s-md);
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+	}
 
-.back-link:hover {
-	transform: translateX(-4px);
-}
+	.item__num {
+		font-size: var(--t-xs);
+		font-weight: 600;
+		color: var(--c-ember);
+		letter-spacing: 0.08em;
+	}
 
-.aeo-summary-box {
-	background: rgba(124, 58, 237, 0.04);
-	border-left: 4px solid var(--color-purple);
-	padding: 1.5rem 2rem;
-	border-radius: var(--radius-md);
-	margin-bottom: var(--space-2xl);
-}
+	.item__name {
+		font-size: var(--t-lg);
+		letter-spacing: -0.02em;
+	}
 
-.aeo-summary-box h3 {
-	font-size: 1.05rem;
-	font-weight: 800;
-	color: var(--color-purple);
-	margin: 0 0 0.5rem;
-}
-
-.aeo-summary-box p {
-	margin: 0;
-	font-size: 0.95rem;
-	line-height: 1.6;
-	color: var(--color-text);
-	font-weight: 600;
-}
-
-.intro-p {
-	font-size: 1.25rem;
-	line-height: 1.6;
-	color: var(--color-text-muted);
-	margin-bottom: 2.5rem;
-	font-weight: 500;
-}
-
-.subsystems-list {
-	display: flex;
-	flex-direction: column;
-	gap: 2rem;
-}
-
-.subsystem-card {
-	background: var(--color-bg-alt);
-	border: 1px solid var(--color-border);
-	padding: 2rem;
-	border-radius: var(--radius-lg);
-}
-
-.subsystem-card h3 {
-	font-size: 1.3rem;
-	font-weight: 800;
-	margin: 0 0 0.5rem;
-	color: var(--color-purple);
-}
-
-.subsystem-card p {
-	margin: 0;
-	font-size: 1.05rem;
-	line-height: 1.6;
-	color: var(--color-text);
-	font-weight: 500;
-}
+	.item__desc {
+		font-size: var(--t-sm);
+		line-height: 1.6;
+		color: var(--c-ink-mid);
+	}
 </style>

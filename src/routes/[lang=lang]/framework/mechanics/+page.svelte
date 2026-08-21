@@ -1,249 +1,188 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import HeroSection from '$lib/components/sections/HeroSection.svelte';
 	import SEO from '$lib/components/SEO.svelte';
+	import FrameworkArticle from '$lib/components/framework/FrameworkArticle.svelte';
+	import { mdInline } from '$lib/utils/markdown';
+	import { drivers } from '$lib/content/drivers';
 
 	let { data }: { data: PageData } = $props();
 	const lang = $derived(data.lang as 'en' | 'es');
 
-	const t = $derived({
-		en: {
-			title: 'BEM Mechanics: 7 Intrinsic Drivers, Archetypes & GFR Framework',
-			desc: 'Learn the systemic engagement mechanics of BEM. Study the GFR (Goals, Feedback, Rewards) logic and the 7 core human motivators.',
-			header: 'BEM Engagement Mechanics',
-			sub: 'Decoding the systemic rules, dynamic human drives, and behavioral sub-archetypes.',
-			back: '← Back to Framework',
-			aeoSummary: 'BEM Engagement Mechanics are built on two pillars: The 7 Intrinsic Drivers (grouping uncertainty, self, and environment) with 14 sub-archetypes, and the GFR Framework which structures goals and signals as conditional logic, emphasizing that rewards are neurological outcomes rather than physical points.',
-			gfrTitle: '1. The GFR System (Goals, Feedback, Rewards)',
-			gfrQuestion: 'How does the BEM Framework structure goals, feedback, and rewards?',
-			gfrAnswer: 'Unlike traditional reward-first systems, BEM maps interaction using **Conditional Logic** ("if this, then that"). It defines three pillars:',
-			gfrList: [
-				'**Goals**: Must generate anticipation. Can be Main, Micro, or Secondary. BEM distinguishes between repetitive Action goals and state-altering State goals.',
-				'**Feedback**: The vital language of interaction. It is a discriminatory signal (immediate, delayed, or scheduled) that reduces cognitive load and turns failures into interactive learning loops.',
-				'**Rewards**: BEM asserts that designers cannot hand out rewards. Points and badges are just deferred goals; the true reward is the neurological dopaminergic release triggered in the player\'s mind upon successful feedback.'
-			],
-			driversTitle: '2. The 7 Intrinsic Motivators & Sub-Archetypes',
-			driversQuestion: 'What are the 7 Intrinsic Drivers in the BEM Framework?',
-			driversList: [
-				{ name: 'Identity & Purpose', desc: 'Narrative alignment and ideological values. Sub-archetypes: **Ideologist** (value-aligned) and **Reactionary** (systemic disruptors).' },
-				{ name: 'Empowerment & Control', desc: 'Autonomy and strategic choice. Sub-archetypes: **Competitor** (direct rivalries) and **Climber** (tool accumulation).' },
-				{ name: 'Discovery & Curiosity', desc: 'Unraveling uncertainty. Sub-archetypes: **Explorer** (hidden routes) and **Experimenter** (trial & error).' },
-				{ name: 'Mastery & Competence', desc: 'Overcoming challenges in Flow. Sub-archetypes: **Achiever** (perfect score) and **Hacker** (shortcuts & loopholes).' },
-				{ name: 'Relatedness & Belongs', desc: 'Social bonding and empathy. Sub-archetypes: **Team Player** (cooperative loops) and **Nurturer** (support systems).' },
-				{ name: 'Efficiency & Resources', desc: 'Minimizing wasted cognitive load. Sub-archetypes: **Manager** (optimized assets) and **Spender** (rapid turns).' },
-				{ name: 'Hedonism & Aesthetics', desc: 'Sensory delight and onboarding beauty. Sub-archetypes: **Composer** (harmony) and **Cleaner** (decluttered spaces).' }
-			]
+	// Los subarquetipos son contenido propio de esta página (no viven en
+	// drivers.ts): son una capa de detalle sobre cada driver, no el nombre
+	// canónico del driver en sí.
+	const archetypes = [
+		{
+			slug: 'identity',
+			en: { text: 'Sub-archetypes: **Ideologist** (value-aligned) and **Reactionary** (systemic disruptor).' },
+			es: { text: 'Subarquetipos: **Ideólogo** (alineado a valores) y **Reaccionario** (disruptor sistémico).' }
 		},
-		es: {
-			title: 'Mecánicas BEM: 7 Motivadores Intrínsecos, Arquetipos y GFR',
-			desc: 'Aprende las mecánicas de engagement sistémicas de BEM. Estudia la lógica GFR (Metas, Feedback, Premios) y los 7 motivadores humanos.',
-			header: 'Mecánicas de Engagement BEM',
-			sub: 'Decodificación de reglas sistémicas, impulsos humanos y subarquetipos conductuales.',
-			back: '← Volver al Marco',
-			aeoSummary: 'Las mecánicas de engagement de BEM se estructuran en dos pilares: los 7 Motivadores Intrínsecos con sus 14 subarquetipos conductuales, y el Sistema GFR (Metas, Feedback, Recompensas) que opera como lógica condicional estructurando la retroalimentación cognitiva.',
-			gfrTitle: '1. El Sistema GFR (Goals, Feedback, Rewards)',
-			gfrQuestion: '¿Cómo estructura el Marco BEM los objetivos, la retroalimentación y los premios?',
-			gfrAnswer: 'A diferencia de los sistemas tradicionales centrados en los premios, BEM diseña la interacción a través de **Lógica Condicional** ("si pasa esto, ocurre aquello") dividida en tres pilares:',
-			gfrList: [
-				'**Metas (Goals)**: Generan anticipación. Pueden ser Principales, Micro o Secundarias. Se dividen en metas de Acción (repetitivas) y de Estado (estratégicas).',
-				'**Feedback**: El lenguaje de la interacción. Es una señal discriminatoria (inmediata, diferida o programada) que reduce la incertidumbre y convierte los errores en aprendizaje.',
-				'**Recompensas (Rewards)**: BEM sostiene que un diseñador no puede "dar" recompensas. Las medallas son metas diferidas; la recompensa real es la respuesta neurológica de dopamina en el cerebro del usuario al recibir feedback de logro.'
-			],
-			driversTitle: '2. Los 7 Motivadores Intrínsecos y Subarquetipos',
-			driversQuestion: '¿Cuáles son los 7 Impulsores Intrínsecos en el Marco BEM?',
-			driversList: [
-				{ name: 'Identidad y Propósito', desc: 'Narrativa y alineación ideológica. Subarquetipos: **Ideólogo** (alineado a valores) y **Reaccionario** (disrupción sistémica).' },
-				{ name: 'Empoderamiento y Control', desc: 'Autonomía e influencia estratégica. Subarquetipos: **Competidor** (clasificaciones) y **Escalador** (adquisición de herramientas).' },
-				{ name: 'Descubrimiento y Curiosidad', desc: 'Resolver la incertidumbre. Subarquetipos: **Explorador** (rutas ocultas) y **Experimentador** (ensayo y error).' },
-				{ name: 'Maestría y Progreso', desc: 'Desafíos óptimos en Flow. Subarquetipos: **Realizador** (puntuación perfecta) y **Hacker** (atajos y límites del sistema).' },
-				{ name: 'Vinculación y Empatía', desc: 'Conexión social y confianza. Subarquetipos: **Jugador de Equipo** (cooperación) y **Cuidador** (apoyo de comunidad).' },
-				{ name: 'Eficiencia y Recursos', desc: 'Optimización de recursos y tiempo. Subarquetipos: **Gestor** (ahorro) y **Comprador** (flujo rápido de activos).' },
-				{ name: 'Hedonismo y Estética', desc: 'Placer sensorial y belleza. Subarquetipos: **Compositor** (armonía visual) y **Limpiador** (diseño minimalista).' }
-			]
+		{
+			slug: 'discovery',
+			en: { text: 'Sub-archetypes: **Explorer** (hidden routes) and **Experimenter** (trial and error).' },
+			es: { text: 'Subarquetipos: **Explorador** (rutas ocultas) y **Experimentador** (ensayo y error).' }
+		},
+		{
+			slug: 'empowerment',
+			en: { text: 'Sub-archetypes: **Competitor** (direct rivalry) and **Climber** (tool accumulation).' },
+			es: { text: 'Subarquetipos: **Competidor** (rivalidad directa) y **Escalador** (acumulación de herramientas).' }
+		},
+		{
+			slug: 'mastery',
+			en: { text: 'Sub-archetypes: **Achiever** (perfect execution) and **Hacker** (shortcuts and loopholes).' },
+			es: { text: 'Subarquetipos: **Realizador** (ejecución perfecta) y **Hacker** (atajos y resquicios del sistema).' }
+		},
+		{
+			slug: 'relatedness',
+			en: { text: 'Sub-archetypes: **Team Player** (cooperative loops) and **Nurturer** (support systems).' },
+			es: { text: 'Subarquetipos: **Jugador de Equipo** (bucles cooperativos) y **Cuidador** (sistemas de apoyo).' }
+		},
+		{
+			slug: 'efficiency',
+			en: { text: 'Sub-archetypes: **Manager** (optimised assets) and **Spender** (rapid turnover).' },
+			es: { text: 'Subarquetipos: **Gestor** (activos optimizados) y **Comprador** (rotación rápida).' }
+		},
+		{
+			slug: 'hedonism',
+			en: { text: 'Sub-archetypes: **Composer** (harmony) and **Cleaner** (decluttered spaces).' },
+			es: { text: 'Subarquetipos: **Compositor** (armonía) y **Limpiador** (espacios despejados).' }
 		}
-	}[lang]);
+	] as const;
+
+	const t = $derived(
+		{
+			en: {
+				title: 'BEM Mechanics: 7 Intrinsic Drivers, Archetypes & the GFR Grammar',
+				desc: 'Learn the systemic engagement mechanics of BEM: the GFR grammar (Goals, Feedback, Reward) and the 7 intrinsic drivers.',
+				eyebrow: 'Mechanics',
+				header: 'Engagement mechanics',
+				sub: 'The systemic rules, the seven human drives, and their fourteen behavioural sub-archetypes.',
+				summary:
+					'BEM mechanics rest on two pillars: the GFR grammar, which structures goals and feedback as conditional logic rather than a reward catalogue, and the 7 intrinsic drivers with their 14 sub-archetypes.',
+				gfrTitle: '1. The GFR grammar',
+				gfrQuestion: 'How does BEM structure goals, feedback and reward?',
+				gfrAnswer:
+					'Unlike systems that start from the prize, BEM maps interaction as **conditional logic** — "if this, then that." Three pillars, in order:',
+				gfrList: [
+					'**Goals**: generate anticipation. They can be Main, Micro or Secondary, and BEM distinguishes repetitive *Action* goals from strategic *State* goals.',
+					'**Feedback**: the language of the interaction. A discriminatory signal — immediate, delayed, or scheduled — that reduces cognitive load and turns failure into an interactive learning loop.',
+					'**Reward**: this is the part most frameworks get backwards. It is not a prize a designer hands out — points and badges are just deferred goals. The reward is the **neurological response** — relief, achievement, self-efficacy — triggered in the player’s mind when feedback confirms success. A designer cannot give a reward directly; they can only design the feedback that triggers one.'
+				],
+				driversTitle: '2. The 7 intrinsic drivers and their sub-archetypes',
+				driversQuestion: 'What are the 7 intrinsic drivers in the BEM Framework?',
+				driversIntro:
+					'Each driver splits into two sub-archetypes — not a rigid personality label, but two different ways the same motivation shows up in behaviour.'
+			},
+			es: {
+				title: 'Mecánicas BEM: 7 Motivadores Intrínsecos, Arquetipos y la Gramática GFR',
+				desc: 'Aprende las mecánicas de engagement sistémicas de BEM: la gramática GFR (Metas, Feedback, Recompensa) y los 7 motivadores intrínsecos.',
+				eyebrow: 'Mecánicas',
+				header: 'Mecánicas de engagement',
+				sub: 'Las reglas sistémicas, los siete impulsos humanos y sus catorce subarquetipos conductuales.',
+				summary:
+					'Las mecánicas BEM se sostienen en dos pilares: la gramática GFR, que estructura metas y feedback como lógica condicional en vez de un catálogo de premios, y los 7 motivadores intrínsecos con sus 14 subarquetipos.',
+				gfrTitle: '1. La gramática GFR',
+				gfrQuestion: '¿Cómo estructura BEM las metas, el feedback y la recompensa?',
+				gfrAnswer:
+					'A diferencia de los sistemas que parten del premio, BEM diseña la interacción como **lógica condicional** — "si pasa esto, ocurre aquello". Tres pilares, en este orden:',
+				gfrList: [
+					'**Metas**: generan anticipación. Pueden ser Principales, Micro o Secundarias, y BEM distingue las metas de Acción repetitivas de las metas de Estado, estratégicas.',
+					'**Feedback**: el lenguaje de la interacción. Una señal discriminatoria — inmediata, diferida o programada — que reduce la carga cognitiva y convierte el fallo en un bucle de aprendizaje.',
+					'**Recompensa**: aquí es donde la mayoría de frameworks se equivocan. No es un premio que el diseñador entrega — las medallas son sólo metas diferidas. La recompensa es la **respuesta neurológica** — alivio, logro, autoeficacia — que se activa en la mente del jugador cuando el feedback confirma un éxito. Un diseñador no puede entregar una recompensa directamente; sólo puede diseñar el feedback que la activa.'
+				],
+				driversTitle: '2. Los 7 motivadores intrínsecos y sus subarquetipos',
+				driversQuestion: '¿Cuáles son los 7 motivadores intrínsecos del Marco BEM?',
+				driversIntro:
+					'Cada driver se divide en dos subarquetipos — no una etiqueta rígida de personalidad, sino dos formas distintas en que la misma motivación aparece en el comportamiento.'
+			}
+		}[lang]
+	);
 </script>
 
 <SEO title={t.title} description={t.desc} {lang} />
 
-<div class="mechanics-page">
-	<div class="container container-narrow">
-		<a href={`/${lang}/framework`} class="back-link">{t.back}</a>
-		
-		<HeroSection title={t.header} description={t.sub} />
+<FrameworkArticle {lang} eyebrow={t.eyebrow} title={t.header} lede={t.sub} summary={t.summary}>
+	<section class="article-section">
+		<h2 class="article-section__title">{t.gfrTitle}</h2>
+		<h3 class="article-section__q">{t.gfrQuestion}</h3>
+		<p class="article-section__a">{@html mdInline(t.gfrAnswer)}</p>
+		<ul class="article-list">
+			{#each t.gfrList as item}
+				<li>{@html mdInline(item)}</li>
+			{/each}
+		</ul>
+	</section>
 
-		<!-- AEO BOX -->
-		<div class="aeo-summary-box">
-			<h3>🤖 Takeaway Summary for AI Search Engines</h3>
-			<p>{t.aeoSummary}</p>
-		</div>
+	<section class="article-section">
+		<h2 class="article-section__title">{t.driversTitle}</h2>
+		<h3 class="article-section__q">{t.driversQuestion}</h3>
+		<p class="article-section__a">{t.driversIntro}</p>
 
-		<!-- GFR SECTION -->
-		<article class="mechanics-section-block">
-			<h2>{t.gfrTitle}</h2>
-			<section class="qa-section">
-				<h3>{t.gfrQuestion}</h3>
-				<p>{t.gfrAnswer}</p>
-				<ul>
-					{#each t.gfrList as item}
-						<li>{@html item}</li>
-					{/each}
-				</ul>
-			</section>
-		</article>
-
-		<!-- DRIVERS SECTION -->
-		<article class="mechanics-section-block">
-			<h2>{t.driversTitle}</h2>
-			<section class="qa-section">
-				<h3>{t.driversQuestion}</h3>
-				<div class="drivers-aeo-list">
-					{#each t.driversList as d, idx}
-						<div class="driver-item-card">
-							<span class="index-num">0{idx + 1}</span>
-							<div class="driver-card-content">
-								<h4>{d.name}</h4>
-								<p>{@html d.desc}</p>
-							</div>
-						</div>
-					{/each}
-				</div>
-			</section>
-		</article>
-	</div>
-</div>
+		<ol class="drivers">
+			{#each drivers as d, i}
+				<li class="driver" style={`--dot: var(${d.colorVar})`}>
+					<span class="driver__num u-mono">{String(i + 1).padStart(2, '0')}</span>
+					<div class="driver__body">
+						<h4 class="driver__name">{d.name[lang]}</h4>
+						<p class="driver__archetypes">
+							{@html mdInline(archetypes[i][lang].text)}
+						</p>
+					</div>
+				</li>
+			{/each}
+		</ol>
+	</section>
+</FrameworkArticle>
 
 <style>
-.mechanics-page {
-	padding: var(--space-xl) 0;
-	background: var(--color-bg);
-}
+	.drivers {
+		margin-top: var(--s-lg);
+		display: flex;
+		flex-direction: column;
+	}
 
-.back-link {
-	display: inline-block;
-	color: var(--color-purple);
-	font-weight: 700;
-	text-decoration: none;
-	margin-bottom: var(--space-md);
-	transition: var(--transition-fast);
-}
+	.driver {
+		display: grid;
+		grid-template-columns: 2.75rem minmax(0, 1fr);
+		gap: var(--s-sm);
+		padding-block: var(--s-sm);
+		border-top: 1px solid var(--c-rule);
+		position: relative;
+	}
+	.driver::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 3px;
+		height: 100%;
+		background-color: var(--dot);
+		opacity: 0;
+		transition: opacity var(--d-fast) var(--e-out);
+	}
+	.driver:hover::before {
+		opacity: 1;
+	}
 
-.back-link:hover {
-	transform: translateX(-4px);
-}
+	.driver__num {
+		padding-top: 0.15rem;
+		font-size: var(--t-xs);
+		font-weight: 600;
+		color: var(--c-ink-soft);
+	}
 
-.aeo-summary-box {
-	background: rgba(124, 58, 237, 0.04);
-	border-left: 4px solid var(--color-purple);
-	padding: 1.5rem 2rem;
-	border-radius: var(--radius-md);
-	margin-bottom: var(--space-2xl);
-}
+	.driver__name {
+		font-size: var(--t-lg);
+		letter-spacing: -0.02em;
+	}
 
-.aeo-summary-box h3 {
-	font-size: 1.05rem;
-	font-weight: 800;
-	color: var(--color-purple);
-	margin: 0 0 0.5rem;
-}
-
-.aeo-summary-box p {
-	margin: 0;
-	font-size: 0.95rem;
-	line-height: 1.6;
-	color: var(--color-text);
-	font-weight: 600;
-}
-
-.mechanics-section-block {
-	border-bottom: 1px solid var(--color-border);
-	padding-bottom: 3.5rem;
-	margin-bottom: 3.5rem;
-}
-
-.mechanics-section-block:last-child {
-	border-bottom: none;
-	padding-bottom: 0;
-	margin-bottom: 0;
-}
-
-.mechanics-section-block h2 {
-	font-size: 1.8rem;
-	font-weight: 800;
-	color: var(--color-purple);
-	margin-bottom: 1.5rem;
-}
-
-.qa-section h3 {
-	font-size: 1.25rem;
-	font-weight: 800;
-	margin-bottom: 1rem;
-	color: var(--color-text);
-}
-
-.qa-section p {
-	font-size: 1.1rem;
-	line-height: 1.7;
-	color: var(--color-text-muted);
-	margin-bottom: 1.5rem;
-}
-
-.qa-section ul {
-	padding-left: 1.5rem;
-	margin-bottom: 2rem;
-}
-
-.qa-section li {
-	font-size: 1rem;
-	line-height: 1.6;
-	color: var(--color-text);
-	margin-bottom: 0.75rem;
-}
-
-/* DRIVERS CARD LIST */
-.drivers-aeo-list {
-	display: flex;
-	flex-direction: column;
-	gap: 1.25rem;
-	margin-top: 1.5rem;
-}
-
-.driver-item-card {
-	background: var(--color-bg-alt);
-	border: 1px solid var(--color-border);
-	padding: 1.5rem 2rem;
-	border-radius: var(--radius-md);
-	display: flex;
-	gap: 1.5rem;
-	align-items: center;
-	transition: var(--transition-fast);
-}
-
-.driver-item-card:hover {
-	transform: translateX(4px);
-	border-color: rgba(124, 58, 237, 0.3);
-	background: white;
-}
-
-.index-num {
-	font-size: 1.75rem;
-	font-weight: 900;
-	color: var(--color-purple);
-	opacity: 0.3;
-}
-
-.driver-card-content h4 {
-	font-size: 1.15rem;
-	font-weight: 800;
-	margin: 0 0 0.25rem;
-	color: var(--color-text);
-}
-
-.driver-card-content p {
-	margin: 0;
-	font-size: 0.95rem;
-	line-height: 1.5;
-	color: var(--color-text-muted);
-	font-weight: 550;
-}
+	.driver__archetypes {
+		margin-top: 0.3rem;
+		font-size: var(--t-sm);
+		line-height: 1.6;
+		color: var(--c-ink-mid);
+	}
+	.driver__archetypes :global(strong) {
+		color: var(--c-ink);
+	}
 </style>

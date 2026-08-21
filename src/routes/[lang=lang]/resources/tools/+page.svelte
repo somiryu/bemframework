@@ -39,7 +39,7 @@
 				ds: 'Discovery & Curiosity',
 				ma: 'Mastery & Progress',
 				re: 'Relatedness & Empathy',
-				ef: 'Efficiency & Speed',
+				ef: 'Efficiency & Productivity',
 				he: 'Hedonism & Aesthetics'
 			},
 			drivers: [
@@ -48,7 +48,7 @@
 				{ id: 'ds', label: 'Discovery & Curiosity', desc: 'Curiosity triggers, sandbox exploration, and tactical surprise.', color: 'var(--color-green)', value: dsValue, set: (v: number) => dsValue = v },
 				{ id: 'ma', label: 'Mastery & Progress', desc: 'Skill progression curves, optimal Flow, and obstacles.', color: 'var(--color-orange)', value: maValue, set: (v: number) => maValue = v },
 				{ id: 're', label: 'Relatedness & Empathy', desc: 'Social trust vectors, team cooperation, and community loops.', color: 'var(--color-orange)', value: reValue, set: (v: number) => reValue = v },
-				{ id: 'ef', label: 'Efficiency & Optimization', desc: 'Farming loops, rapid feedback pacing, and progress indicators.', color: 'var(--color-red)', value: efValue, set: (v: number) => efValue = v },
+				{ id: 'ef', label: 'Efficiency & Productivity', desc: 'Farming loops, rapid feedback pacing, and progress indicators.', color: 'var(--color-red)', value: efValue, set: (v: number) => efValue = v },
 				{ id: 'he', label: 'Hedonism & Aesthetics', desc: 'Sensory comfort, visual elegance, and interactive pleasure.', color: 'var(--color-red)', value: heValue, set: (v: number) => heValue = v }
 			]
 		},
@@ -67,8 +67,8 @@
 				em: 'Empoderamiento y Control',
 				ds: 'Descubrimiento y Curiosidad',
 				ma: 'Maestría y Progreso',
-				re: 'Vinculación y Empatía',
-				ef: 'Eficiencia y Velocidad',
+				re: 'Relacionamiento y Empatía',
+				ef: 'Eficiencia y Productividad',
 				he: 'Hedonismo y Estética'
 			},
 			drivers: [
@@ -76,8 +76,8 @@
 				{ id: 'em', label: 'Empoderamiento y Control', desc: 'Autonomía, arquitectura de decisiones y agencia del usuario.', color: 'var(--color-green)', value: emValue, set: (v: number) => emValue = v },
 				{ id: 'ds', label: 'Descubrimiento y Curiosidad', desc: 'Disparadores de curiosidad, exploración libre y azar táctico.', color: 'var(--color-green)', value: dsValue, set: (v: number) => dsValue = v },
 				{ id: 'ma', label: 'Maestría y Progreso', desc: 'Curvas de habilidad, zonas de Flow óptimo y obstáculos.', color: 'var(--color-orange)', value: maValue, set: (v: number) => maValue = v },
-				{ id: 're', label: 'Vinculación y Empatía', desc: 'Vectores de confianza social, cooperación y comunidad.', color: 'var(--color-orange)', value: reValue, set: (v: number) => reValue = v },
-				{ id: 'ef', label: 'Eficiencia y Optimización', desc: 'Bucles de acumulación (farming), ritmo de feedback y velocidad.', color: 'var(--color-red)', value: efValue, set: (v: number) => efValue = v },
+				{ id: 're', label: 'Relacionamiento y Empatía', desc: 'Vectores de confianza social, cooperación y comunidad.', color: 'var(--color-orange)', value: reValue, set: (v: number) => reValue = v },
+				{ id: 'ef', label: 'Eficiencia y Productividad', desc: 'Bucles de acumulación (farming), ritmo de feedback y velocidad.', color: 'var(--color-red)', value: efValue, set: (v: number) => efValue = v },
 				{ id: 'he', label: 'Hedonismo y Estética', desc: 'Placer sensorial, elegancia visual y deleite interactivo.', color: 'var(--color-red)', value: heValue, set: (v: number) => heValue = v }
 			]
 		}

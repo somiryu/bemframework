@@ -311,3 +311,128 @@ select {
 .u-arrow:hover::after {
 	transform: translateX(0.25em);
 }
+
+/* -------------------------------------------------------------------------
+   Artículo largo
+   Patrón compartido por /framework y páginas de referencia similares:
+   enlace de vuelta, resumen destacado, secciones tituladas, listas.
+   ------------------------------------------------------------------------- */
+
+.article-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	font-family: var(--f-display);
+	font-size: var(--t-sm);
+	font-weight: 600;
+	color: var(--c-ink-mid);
+	transition: color var(--d-fast) var(--e-out);
+}
+.article-back::before {
+	content: '←';
+	transition: transform var(--d-fast) var(--e-out);
+}
+.article-back:hover {
+	color: var(--c-ember);
+}
+.article-back:hover::before {
+	transform: translateX(-0.2em);
+}
+
+/* Resumen destacado: la respuesta corta antes del desarrollo largo. */
+.article-summary {
+	padding: var(--s-md);
+	background-color: var(--c-system-wash);
+	border-left: 3px solid var(--c-system);
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+}
+.article-summary p {
+	font-size: var(--t-base);
+	line-height: 1.65;
+	color: var(--c-ink);
+	max-width: 62ch;
+}
+
+.article-section {
+	padding-top: var(--s-xl);
+	border-top: 1px solid var(--c-rule);
+}
+.article-section + .article-section {
+	margin-top: var(--s-xl);
+}
+
+.article-section__title {
+	font-size: var(--t-2xl);
+	max-width: 20ch;
+}
+
+.article-section__q {
+	margin-top: var(--s-md);
+	font-size: var(--t-lg);
+	letter-spacing: -0.018em;
+	max-width: 32ch;
+}
+
+.article-section__a {
+	margin-top: var(--s-sm);
+	font-size: var(--t-md);
+	line-height: 1.75;
+	color: var(--c-ink-mid);
+	max-width: var(--w-text);
+}
+.article-section__a strong {
+	color: var(--c-ink);
+}
+
+.article-list {
+	margin-top: var(--s-md);
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-sm);
+	max-width: var(--w-text);
+}
+.article-list li {
+	position: relative;
+	padding-left: 1.4rem;
+	font-size: var(--t-base);
+	line-height: 1.65;
+	color: var(--c-ink-mid);
+}
+.article-list li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0.62em;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background-color: var(--c-ember);
+}
+.article-list li strong {
+	color: var(--c-ink);
+}
+
+/* Tarjetas de elemento simple: título + descripción, sin jerarquía extra */
+.article-cards {
+	margin-top: var(--s-md);
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-sm);
+}
+.article-card {
+	padding: var(--s-md);
+	background-color: var(--c-paper-alt);
+	border-left: 3px solid var(--c-ember);
+}
+.article-card__title {
+	font-size: var(--t-lg);
+	letter-spacing: -0.02em;
+}
+.article-card__desc {
+	margin-top: 0.4rem;
+	font-size: var(--t-base);
+	line-height: 1.65;
+	color: var(--c-ink-mid);
+}

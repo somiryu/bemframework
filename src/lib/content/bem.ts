@@ -235,9 +235,9 @@ export const bemContent = {
 				{ slug: 'discovery', title: 'Descubrimiento y Creatividad', color: 'green', description: 'Alimentado por la curiosidad ante la incertidumbre, invita a explorar lo desconocido, experimentar y resolver misterios.' },
 				{ slug: 'empowerment', title: 'Empoderamiento y Control', color: 'green', description: 'Centrado en la autonomía externa y la influencia, apela a la necesidad de ejercer dominio sobre el sistema y ganar certeza frente al entorno.' },
 				{ slug: 'mastery', title: 'Maestría y Progreso', color: 'orange', description: 'Enfocado en el desarrollo de habilidades y superación de retos mediante dificultad equilibrada (Flow) y sensación de competencia.' },
-				{ slug: 'relatedness', title: 'Vinculación y Empatía', color: 'orange', description: 'Basado en la necesidad de pertenencia y conexión social, fomenta la confianza, la cooperación y el trabajo en equipo.' },
+				{ slug: 'relatedness', title: 'Relacionamiento y Empatía', color: 'orange', description: 'Basado en la necesidad de pertenencia y conexión social, fomenta la confianza, la cooperación y el trabajo en equipo.' },
 				{ slug: 'efficiency', title: 'Eficiencia y Productividad', color: 'red', description: 'Impulsado por la gestión de recursos y optimización para ahorrar tiempo, minimizar el esfuerzo y maximizar resultados.' },
-				{ slug: 'hedonism', title: 'Hedonismo y Placer Estético', color: 'red', description: 'Se centra en la experiencia emocional y sensorial, impulsando a buscar la belleza, la comodidad y el asombro.' }
+				{ slug: 'hedonism', title: 'Hedonismo y Estética', color: 'red', description: 'Se centra en la experiencia emocional y sensorial, impulsando a buscar la belleza, la comodidad y el asombro.' }
 			]
 		},
 

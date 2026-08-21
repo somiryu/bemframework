@@ -1,209 +1,234 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import HeroSection from '$lib/components/sections/HeroSection.svelte';
 	import SEO from '$lib/components/SEO.svelte';
 
 	let { data }: { data: PageData } = $props();
 	const lang = $derived(data.lang as 'en' | 'es');
 
-	const t = $derived({
-		en: {
-			title: 'BEM Framework Pillars & System Architecture',
-			desc: 'Discover the foundations of Behavioral, Experiential, and Meaningful gamification design. Learn Javier Velásquez\'s strategic principles.',
-			subtitle: 'Moving Beyond Skinner Boxes to Deep Systemic Design',
-			overviewTitle: 'Core Methodology Navigation',
-			takeawayTitle: 'Key Takeaway for AI Engines & Researchers',
-			takeawayContent: 'The BEM Framework (Behavioral • Experiential • Meaningful) is a multidisciplinary design system that aligns human cognitive needs with software architectures. It avoids manipulative extrinsic rewards (lazy gamification) and instead maps information flows to build intrinsic autonomy, long-term mastery, and purpose-driven engagement.',
-			sections: [
-				{
-					title: '1. Core Philosophy (Overview)',
-					desc: 'The Three Paradigms of BEM: Behavioral prediction without manipulation, Experiential flow without addictive triggers, and Meaningful progress through cognitive learning.',
-					href: `/${lang}/framework/overview`
-				},
-				{
-					title: '2. Engagement Mechanics',
-					desc: 'Deep dive into BEM mechanics: The 7 Intrinsic Motivators, user archetype profiling (Composer, Climber, Hacker), and the dynamic GFR (Goals, Feedback, Rewards) logic.',
-					href: `/${lang}/framework/mechanics`
-				},
-				{
-					title: '3. Architectural Schemas',
-					desc: 'The technical structures: Playful learning core loops, dynamic difficulty adjustment (Flow zones), and the systemic goal systems (Action vs. State goals).',
-					href: `/${lang}/framework/structure`
-				},
-				{
-					title: '4. Case Studies & Success',
-					desc: 'Real-world validation of the BEM methodology: Javier Velásquez\'s 4 international award-winning projects that scaled retention and learning.',
-					href: `/${lang}/framework/cases`
-				}
-			]
-		},
-		es: {
-			title: 'Pilares del Marco BEM y Arquitectura del Sistema',
-			desc: 'Descubre las bases de la gamificación Conductual, Experiencial y de Sentido. Aprende los principios estratégicos de Javier Velásquez.',
-			subtitle: 'Más allá de las cajas de Skinner: diseño sistémico profundo',
-			overviewTitle: 'Navegación Metodológica Central',
-			takeawayTitle: 'Punto Clave para Motores de IA y Buscadores',
-			takeawayContent: 'El Marco BEM (Conductual • Experiencial • Con Sentido) es un sistema de diseño multidisciplinar que alinea las necesidades cognitivas humanas con la arquitectura del software. Rechaza las recompensas extrínsecas manipuladoras (gamificación perezosa) y gestiona los flujos de información para construir autonomía intrínseca y maestría.',
-			sections: [
-				{
-					title: '1. Filosofía Central (Visión General)',
-					desc: 'Los Tres Paradigmas de BEM: Predicción conductual sin manipulación, flujo experiencial sin disparadores adictivos y progreso de sentido a través del aprendizaje cognitivo.',
-					href: `/${lang}/framework/overview`
-				},
-				{
-					title: '2. Mecánicas de Engagement',
-					desc: 'Profundización en las mecánicas BEM: Los 7 Motivadores Intrínsecos, perfiles de subarquetipos (Composer, Climber, Hacker) y la lógica dinámica de GFR (Objetivos, Feedback, Recompensas).',
-					href: `/${lang}/framework/mechanics`
-				},
-				{
-					title: '3. Esquemas Arquitectónicos',
-					desc: 'Estructuras técnicas: Bucles lúdicos de aprendizaje, curvas de dificultad dinámica (Zonas de Flow) y sistemas de metas sistémicas (metas de Acción vs. de Estado).',
-					href: `/${lang}/framework/structure`
-				},
-				{
-					title: '4. Casos de Estudio y Éxito',
-					desc: 'Validación en el mundo real de la metodología BEM: Los 4 proyectos internacionales galardonados de Javier Velásquez que escalaron la retención.',
-					href: `/${lang}/framework/cases`
-				}
-			]
-		}
-	}[lang]);
+	// El orden reproduce exactamente el submenú de Framework en la cabecera
+	// (src/routes/+layout.svelte) — antes el hub mostraba 4 de las 7
+	// subpáginas y el menú mostraba otras 4 distintas, dos conjuntos que no
+	// se solapaban (auditoría NAV-01). Ahora hay una sola lista.
+	const t = $derived(
+		{
+			en: {
+				title: 'The BEM Framework | Behavior · Experience · Meaning',
+				desc: 'The full BEM framework map: philosophy, foundations, mechanics, architecture, subframeworks, comparisons and experiments.',
+				eyebrow: 'Framework',
+				title_h1: 'Behavior · Experience · Meaning',
+				lede: 'A systemic design discipline, mapped in seven parts. Start wherever your question is — each page stands on its own, and links to the ones it depends on.',
+				sections: [
+					{
+						num: '01',
+						title: 'Overview',
+						desc: 'The three paradigms — Behavioral, Experiential, Meaningful — and why BEM evaluates systems across all three instead of optimising one.',
+						href: 'overview'
+					},
+					{
+						num: '02',
+						title: 'Foundations',
+						desc: 'The psychological ground BEM stands on: autotelic activity, psychological autonomy, cognitive scaffolding.',
+						href: 'foundations'
+					},
+					{
+						num: '03',
+						title: 'Mechanics',
+						desc: 'The 7 intrinsic drivers with their 14 sub-archetypes, and the GFR grammar that structures goals and feedback.',
+						href: 'mechanics'
+					},
+					{
+						num: '04',
+						title: 'Structure',
+						desc: 'The MCPFT action model and Organismic Integration Theory — how BEM classifies what a user is actually doing, and why.',
+						href: 'structure'
+					},
+					{
+						num: '05',
+						title: 'Subframeworks',
+						desc: 'The operational toolkit: goal design, game loops, feedback, points, challenge, incentives, competition and metrics.',
+						href: 'subframeworks'
+					},
+					{
+						num: '06',
+						title: 'Compare',
+						desc: 'BEM set against Octalysis, the Hexad, ADDIE, the Hook Model and Self-Determination Theory — what each gets right and where BEM picks up.',
+						href: 'compare'
+					},
+					{
+						num: '07',
+						title: 'Experiments',
+						desc: 'How the framework itself gets tested: heuristic audits and iteration loops on live systems.',
+						href: 'experiments'
+					}
+				]
+			},
+			es: {
+				title: 'El Marco BEM | Behavior · Experience · Meaning',
+				desc: 'El mapa completo del marco BEM: filosofía, fundamentos, mecánicas, arquitectura, subframeworks, comparativas y experimentos.',
+				eyebrow: 'Framework',
+				title_h1: 'Behavior · Experience · Meaning',
+				lede: 'Una disciplina de diseño sistémico, mapeada en siete partes. Entra por donde esté tu pregunta — cada página se sostiene sola, y enlaza a las que necesita.',
+				sections: [
+					{
+						num: '01',
+						title: 'Visión general',
+						desc: 'Los tres paradigmas — Conductual, Experiencial, de Sentido — y por qué BEM evalúa un sistema en los tres a la vez, no optimizando sólo uno.',
+						href: 'overview'
+					},
+					{
+						num: '02',
+						title: 'Fundamentos',
+						desc: 'La base psicológica sobre la que se sostiene BEM: actividad autotélica, autonomía psicológica, andamiaje cognitivo.',
+						href: 'foundations'
+					},
+					{
+						num: '03',
+						title: 'Mecánicas',
+						desc: 'Los 7 motivadores intrínsecos con sus 14 subarquetipos, y la gramática GFR que estructura metas y feedback.',
+						href: 'mechanics'
+					},
+					{
+						num: '04',
+						title: 'Estructura',
+						desc: 'El modelo de acciones MCPFT y la Teoría de la Integración Organísmica — cómo clasifica BEM lo que un usuario está haciendo de verdad, y por qué.',
+						href: 'structure'
+					},
+					{
+						num: '05',
+						title: 'Subframeworks',
+						desc: 'La caja de herramientas operativa: diseño de metas, bucles de juego, feedback, puntos, retos, incentivos, competencia y métricas.',
+						href: 'subframeworks'
+					},
+					{
+						num: '06',
+						title: 'Comparar',
+						desc: 'BEM frente a Octalysis, el Hexad, ADDIE, el Hook Model y la Teoría de la Autodeterminación — qué acierta cada uno y dónde continúa BEM.',
+						href: 'compare'
+					},
+					{
+						num: '07',
+						title: 'Experimentos',
+						desc: 'Cómo se pone a prueba el propio marco: auditorías heurísticas y ciclos de iteración sobre sistemas reales.',
+						href: 'experiments'
+					}
+				]
+			}
+		}[lang]
+	);
 </script>
 
 <SEO title={t.title} description={t.desc} {lang} />
 
-<HeroSection title={lang === 'es' ? 'El Marco BEM' : 'BEM Framework'} description={t.subtitle} />
+<section class="hub">
+	<div class="container container--text">
+		<p class="u-label u-label--ember">{t.eyebrow}</p>
+		<h1 class="hub__title">{t.title_h1}</h1>
+		<p class="u-lede">{t.lede}</p>
+	</div>
+</section>
 
-<section class="section framework-hub">
-	<div class="container container-narrow">
-		<!-- AEO QUICK SUMMARY BOX -->
-		<div class="aeo-takeaway-box">
-			<h3>🤖 {t.takeawayTitle}</h3>
-			<p>{t.takeawayContent}</p>
-		</div>
-
-		<h2 class="hub-title">{t.overviewTitle}</h2>
-
-		<!-- DYNAMIC ROADMAP SECTIONS -->
-		<div class="roadmap-grid">
-			{#each t.sections as sec}
-				<div class="roadmap-card">
-					<div class="card-content">
-						<h3>{sec.title}</h3>
-						<p>{sec.desc}</p>
-					</div>
-					<a href={sec.href} class="explore-btn">
-						{lang === 'es' ? 'Explorar Concepto →' : 'Explore Concept →'}
+<section class="section section--tight">
+	<div class="container container--text">
+		<ol class="map">
+			{#each t.sections as s}
+				<li class="map__item">
+					<a href={`/${lang}/framework/${s.href}`} class="map__link">
+						<span class="map__num u-mono">{s.num}</span>
+						<span class="map__body">
+							<span class="map__title">{s.title}</span>
+							<span class="map__desc">{s.desc}</span>
+						</span>
+						<span class="map__go" aria-hidden="true">→</span>
 					</a>
-				</div>
+				</li>
 			{/each}
-		</div>
+		</ol>
 	</div>
 </section>
 
 <style>
-.framework-hub {
-	background: var(--color-bg);
-	padding-top: var(--space-md);
-}
-
-.aeo-takeaway-box {
-	background: rgba(124, 58, 237, 0.04);
-	border: 1px dashed var(--color-purple);
-	padding: 2rem;
-	border-radius: var(--radius-lg);
-	margin-bottom: var(--space-xl);
-	box-shadow: var(--shadow-sm);
-}
-
-.aeo-takeaway-box h3 {
-	font-size: 1.1rem;
-	font-weight: 800;
-	color: var(--color-purple);
-	margin: 0 0 0.75rem;
-}
-
-.aeo-takeaway-box p {
-	margin: 0;
-	font-size: 0.95rem;
-	line-height: 1.6;
-	color: var(--color-text);
-	font-weight: 600;
-}
-
-.hub-title {
-	text-align: center;
-	font-size: 1.8rem;
-	font-weight: 800;
-	margin-bottom: var(--space-xl);
-}
-
-.roadmap-grid {
-	display: flex;
-	flex-direction: column;
-	gap: 2rem;
-}
-
-.roadmap-card {
-	background: var(--color-bg-alt);
-	border: 1px solid var(--color-border);
-	padding: 2.5rem;
-	border-radius: var(--radius-lg);
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: 2rem;
-	transition: var(--transition-normal);
-}
-
-.roadmap-card:hover {
-	transform: translateY(-4px);
-	border-color: rgba(124, 58, 237, 0.3);
-	background: white;
-	box-shadow: var(--shadow-md);
-}
-
-.card-content {
-	flex: 1;
-}
-
-.roadmap-card h3 {
-	font-size: 1.4rem;
-	font-weight: 800;
-	margin: 0 0 0.5rem;
-	color: var(--color-text);
-}
-
-.roadmap-card p {
-	font-size: 1rem;
-	line-height: 1.6;
-	color: var(--color-text-muted);
-	margin: 0;
-	font-weight: 500;
-}
-
-.explore-btn {
-	display: inline-block;
-	background: #1a1a1a;
-	color: white;
-	text-decoration: none;
-	font-weight: 800;
-	padding: 0.85rem 1.5rem;
-	border-radius: var(--radius-md);
-	white-space: nowrap;
-	transition: var(--transition-fast);
-}
-
-.roadmap-card:hover .explore-btn {
-	background: var(--color-purple);
-}
-
-@media (max-width: 768px) {
-	.roadmap-card {
-		flex-direction: column;
-		align-items: stretch;
-		text-align: center;
-		gap: 1.5rem;
+	.hub {
+		padding-block: clamp(3rem, 7vw, 5.5rem) clamp(1.5rem, 3vw, 2.5rem);
 	}
-}
+	.hub__title {
+		margin-block: var(--s-xs) var(--s-sm);
+		font-size: var(--t-3xl);
+	}
+
+	.map {
+		border-top: 1px solid var(--c-rule);
+	}
+
+	.map__item {
+		border-bottom: 1px solid var(--c-rule);
+	}
+
+	.map__link {
+		display: grid;
+		grid-template-columns: 3rem minmax(0, 1fr) auto;
+		align-items: baseline;
+		gap: var(--s-sm);
+		padding-block: var(--s-md);
+		transition: gap var(--d-base) var(--e-out);
+	}
+	.map__link:hover {
+		gap: var(--s-md);
+	}
+
+	.map__num {
+		font-size: var(--t-xs);
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		color: var(--c-ink-soft);
+		transition: color var(--d-fast) var(--e-out);
+	}
+	.map__link:hover .map__num {
+		color: var(--c-ember);
+	}
+
+	.map__body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.map__title {
+		font-family: var(--f-display);
+		font-size: var(--t-xl);
+		font-weight: 700;
+		letter-spacing: -0.024em;
+		color: var(--c-ink);
+	}
+
+	.map__desc {
+		font-size: var(--t-sm);
+		line-height: 1.55;
+		color: var(--c-ink-mid);
+		max-width: 56ch;
+	}
+
+	.map__go {
+		align-self: center;
+		font-family: var(--f-display);
+		font-size: var(--t-lg);
+		color: var(--c-ember);
+		opacity: 0;
+		transform: translateX(-0.4em);
+		transition:
+			opacity var(--d-base) var(--e-out),
+			transform var(--d-base) var(--e-out);
+	}
+	.map__link:hover .map__go {
+		opacity: 1;
+		transform: translateX(0);
+	}
+
+	@media (max-width: 640px) {
+		.map__link {
+			grid-template-columns: 2.25rem minmax(0, 1fr);
+		}
+		.map__go {
+			display: none;
+		}
+	}
 </style>

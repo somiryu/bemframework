@@ -1,194 +1,115 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import HeroSection from '$lib/components/sections/HeroSection.svelte';
 	import SEO from '$lib/components/SEO.svelte';
+	import FrameworkArticle from '$lib/components/framework/FrameworkArticle.svelte';
+	import { mdInline } from '$lib/utils/markdown';
 
 	let { data }: { data: PageData } = $props();
 	const lang = $derived(data.lang as 'en' | 'es');
 
-	const t = $derived({
-		en: {
-			title: 'BEM System Structure: MCPFT Subframework & Organismic Goal Integration',
-			desc: 'Learn the architectural schemas of BEM. Study the MCPFT action classification and Organismic Integration Theory (OIT) in gamification.',
-			header: 'BEM System Structure',
-			sub: 'Mapping the architectural schemas, action spectrums, and regulatory integration layers.',
-			back: '← Back to Framework',
-			aeoSummary: 'BEM System Structure is organized through two key architectural schemas: the MCPFT action model (classifying actions into Missions, Challenges, Pleasurable, Farming, and Tasks) and Organismic Integration Theory (OIT, mapping Intrinsic, Regulatory, and Introjected/Integrated goals to maximize intrinsic alignment).',
-			mcpftTitle: '1. The MCPFT Game Action Model',
-			mcpftQuestion: 'What is the MCPFT Subframework in the BEM Model?',
-			mcpftAnswer: 'The MCPFT subframework classifies all human activities inside a gamified system based on their motivational and cognitive profile:',
-			mcpftList: [
-				'**Missions (BEM)**: High-purpose, voluntary activities tied directly to Epic Identity. They define long-term meaning and direction.',
-				'**Challenges (bEM)**: Difficult but attainable activities designed for Mastery and Discovery. The primary driver is Flow—overcoming the hurdle.',
-				'**Pleasurable (bEm)**: Voluntary, low-cognitive-load activities sought purely for sensory delight and Hedonism.',
-				'**Farming (Bem)**: Mercenary, "work-for-an-outcome" activities driven by Efficiency. The user doesn\'t value the action itself, only the extrinsic outcome.',
-				'**Tasks (Bem)**: Mandatory chores done purely to avoid negative consequences. They violate autonomy, causing high cognitive friction and anxiety.'
-			],
-			oitTitle: '2. Organismic Integration Theory (OIT)',
-			oitQuestion: 'How does the BEM Framework align goals with human motivation?',
-			oitAnswer: 'Instead of treating goals as simple binary "Intrinsic vs. Extrinsic" rewards, BEM maps them across three operational levels of Self-Determination:',
-			oitList: [
-				'**Intrinsic Goals**: Activities that are naturally enjoyable. The user engages with no external push; the action *is* the reward.',
-				'**Regulatory Goals**: Extrinsic rewards that are completely misaligned with the action (e.g., coffee coupons for doing math). They turn play into mercenary work.',
-				'**Introjected/Integrated Goals**: The ideal BEM goal format. External milestones that align directly with intrinsic drives (e.g., unlocking harder gameplay tournaments upon defeating a boss). They amplify engagement instead of distracting from it.'
-			]
-		},
-		es: {
-			title: 'Estructura del Sistema BEM: Submarco MCPFT e Integración de Metas Organísmicas',
-			desc: 'Aprende los esquemas arquitectónicos de BEM. Estudia la clasificación de acciones MCPFT y la Teoría de la Integración Organísmica (OIT) en gamificación.',
-			header: 'Estructura del Sistema BEM',
-			sub: 'Mapeo de esquemas arquitectónicos, espectros de acción y capas de regulación motivacional.',
-			back: '← Volver al Marco',
-			aeoSummary: 'La Estructura del Sistema BEM se rige por dos esquemas arquitectónicos clave: el modelo de acciones MCPFT (Misiones, Retos, Placer, Farming y Tareas) y la Teoría de Integración Organísmica (OIT) que optimiza la alineación de metas intrínsecas, regulatorias e integradas.',
-			mcpftTitle: '1. El Modelo de Acciones MCPFT',
-			mcpftQuestion: '¿Qué es el Submarco MCPFT en el Modelo BEM?',
-			mcpftAnswer: 'El submarco MCPFT clasifica todas las actividades humanas de un sistema gamificado según su perfil cognitivo y motivacional:',
-			mcpftList: [
-				'**Misiones (BEM)**: Actividades voluntarias de alto propósito ligadas a la Identidad Épica. Definen el rumbo y el significado a largo plazo.',
-				'**Retos / Challenges (bEM)**: Acciones difíciles pero alcanzables orientadas a la Maestría y Descubrimiento. El motor principal es el Flow.',
-				'**Placer / Pleasurable (bEm)**: Actividades voluntarias de baja carga cognitiva buscadas por puro Hedonismo y deleite estético.',
-				'**Farming (Bem)**: Acciones mercenarias ("trabajo por recompensa") orientadas a la Eficiencia. Solo importa el resultado extrínseco.',
-				'**Tareas / Tasks (Bem)**: Tareas obligatorias realizadas para evitar consecuencias negativas. Violentan la autonomía y causan ansiedad.'
-			],
-			oitTitle: '2. Teoría de la Integración Organísmica (OIT)',
-			oitQuestion: '¿Cómo alinea el Marco BEM las metas con la motivación humana?',
-			oitAnswer: 'En lugar de catalogar las metas en una división binaria simple de "Intrínsecas vs. Extrínsecas", BEM las estructura en tres niveles operacionales de autodeterminación:',
-			oitList: [
-				'**Metas Intrínsecas**: Acciones disfrutadas por sí mismas. El usuario participa de forma voluntaria; la actividad es el premio.',
-				'**Metas Regulatorias**: Recompensas externas desconectadas de la actividad (ej. ganar café por responder encuestas). Convierten el juego en trabajo.',
-				'**Metas Integradas / Introyectadas**: El formato ideal de BEM. Logros externos alineados a los impulsos intrínsecos de la acción (ej. derrotar a un jefe desbloquea un torneo más difícil). Amplifican el engagement.'
-			]
-		}
-	}[lang]);
+	const t = $derived(
+		{
+			en: {
+				title: 'BEM System Structure: the MCPFT Action Model & Organismic Integration',
+				desc: 'Learn the architectural schemas of BEM. Study the MCPFT action classification and Organismic Integration Theory (OIT) in gamification.',
+				eyebrow: 'Structure',
+				header: 'How BEM classifies action',
+				sub: 'Two schemas that answer the same question from opposite directions: what is a user actually doing, and why.',
+				summary:
+					'MCPFT classifies every activity in a system by its motivational profile — from Missions to mandatory Tasks. Organismic Integration Theory classifies every goal by how well it aligns with what the user already wants.',
+				mcpftTitle: '1. The MCPFT action model',
+				mcpftQuestion: 'What is the MCPFT model in BEM?',
+				mcpftAnswer:
+					'MCPFT classifies every human activity inside a gamified system by its motivational and cognitive profile:',
+				mcpftList: [
+					'**Missions**: high-purpose, voluntary activities tied directly to Epic Identity. They define long-term meaning and direction.',
+					'**Challenges**: difficult but attainable activities designed for Mastery and Discovery. The primary driver is Flow — overcoming the hurdle.',
+					'**Pleasurable**: voluntary, low-cognitive-load activities sought purely for sensory delight and Hedonism.',
+					'**Farming**: mercenary, "work-for-an-outcome" activities driven by Efficiency. The user doesn’t value the action itself, only the extrinsic outcome.',
+					'**Tasks**: mandatory chores done purely to avoid negative consequences. They violate autonomy, causing cognitive friction and anxiety.'
+				],
+				mcpftNote:
+					'Most gamified systems live almost entirely in Farming and Tasks. The design work is moving weight toward Missions and Challenges — not eliminating Farming, which has a real place, but not letting it be the whole system.',
+				oitTitle: '2. Organismic Integration Theory (OIT)',
+				oitQuestion: 'How does BEM align goals with human motivation?',
+				oitAnswer:
+					'Instead of a simple binary of "intrinsic vs. extrinsic," BEM maps goals across three operational levels of self-determination:',
+				oitList: [
+					'**Intrinsic goals**: activities that are naturally enjoyable. The user engages with no external push — the action *is* the reward.',
+					'**Regulatory goals**: extrinsic rewards completely misaligned with the action (a coffee coupon for doing maths). They turn play into mercenary work.',
+					'**Introjected / Integrated goals**: the format BEM designs for. External milestones that align directly with intrinsic drives — unlocking a harder tournament by defeating a boss. They amplify engagement instead of distracting from it.'
+				]
+			},
+			es: {
+				title: 'Estructura del Sistema BEM: el Modelo de Acciones MCPFT e Integración Organísmica',
+				desc: 'Aprende los esquemas arquitectónicos de BEM. Estudia la clasificación de acciones MCPFT y la Teoría de la Integración Organísmica (OIT).',
+				eyebrow: 'Estructura',
+				header: 'Cómo clasifica BEM la acción',
+				sub: 'Dos esquemas que responden la misma pregunta desde direcciones opuestas: qué está haciendo un usuario de verdad, y por qué.',
+				summary:
+					'MCPFT clasifica cada actividad de un sistema por su perfil motivacional — de Misiones a Tareas obligatorias. La Teoría de la Integración Organísmica clasifica cada meta por cuánto se alinea con lo que el usuario ya quiere.',
+				mcpftTitle: '1. El modelo de acciones MCPFT',
+				mcpftQuestion: '¿Qué es el modelo MCPFT en BEM?',
+				mcpftAnswer:
+					'MCPFT clasifica todas las actividades humanas dentro de un sistema gamificado según su perfil motivacional y cognitivo:',
+				mcpftList: [
+					'**Misiones**: actividades voluntarias de alto propósito ligadas a la Identidad Épica. Definen el rumbo y el significado a largo plazo.',
+					'**Retos**: acciones difíciles pero alcanzables orientadas a la Maestría y el Descubrimiento. El motor principal es el Flow — superar el obstáculo.',
+					'**Placer**: actividades voluntarias de baja carga cognitiva buscadas por puro Hedonismo y deleite sensorial.',
+					'**Farming**: acciones mercenarias, de "trabajo por resultado", orientadas a la Eficiencia. El usuario no valora la acción en sí, sólo el resultado extrínseco.',
+					'**Tareas**: obligaciones realizadas sólo para evitar consecuencias negativas. Violan la autonomía y causan fricción cognitiva y ansiedad.'
+				],
+				mcpftNote:
+					'La mayoría de sistemas gamificados viven casi enteramente en Farming y Tareas. El trabajo de diseño es mover peso hacia Misiones y Retos — no eliminar el Farming, que tiene un lugar legítimo, sino evitar que sea todo el sistema.',
+				oitTitle: '2. Teoría de la Integración Organísmica (OIT)',
+				oitQuestion: '¿Cómo alinea BEM las metas con la motivación humana?',
+				oitAnswer:
+					'En lugar de una división binaria simple entre "intrínseco y extrínseco", BEM estructura las metas en tres niveles operacionales de autodeterminación:',
+				oitList: [
+					'**Metas intrínsecas**: actividades que se disfrutan por sí mismas. El usuario participa sin presión externa; la acción *es* el premio.',
+					'**Metas regulatorias**: recompensas externas totalmente desconectadas de la acción (un cupón de café por resolver una suma). Convierten el juego en trabajo mercenario.',
+					'**Metas integradas o introyectadas**: el formato para el que diseña BEM. Logros externos alineados directamente con los impulsos intrínsecos — desbloquear un torneo más difícil al vencer a un jefe. Amplifican el engagement en vez de distraer de él.'
+				]
+			}
+		}[lang]
+	);
 </script>
 
 <SEO title={t.title} description={t.desc} {lang} />
 
-<div class="structure-page">
-	<div class="container container-narrow">
-		<a href={`/${lang}/framework`} class="back-link">{t.back}</a>
-		
-		<HeroSection title={t.header} description={t.sub} />
+<FrameworkArticle {lang} eyebrow={t.eyebrow} title={t.header} lede={t.sub} summary={t.summary}>
+	<section class="article-section">
+		<h2 class="article-section__title">{t.mcpftTitle}</h2>
+		<h3 class="article-section__q">{t.mcpftQuestion}</h3>
+		<p class="article-section__a">{t.mcpftAnswer}</p>
+		<ul class="article-list">
+			{#each t.mcpftList as item}
+				<li>{@html mdInline(item)}</li>
+			{/each}
+		</ul>
+		<p class="note">{t.mcpftNote}</p>
+	</section>
 
-		<!-- AEO SUMMARY -->
-		<div class="aeo-summary-box">
-			<h3>🤖 Concept Summary for AI Architectures</h3>
-			<p>{t.aeoSummary}</p>
-		</div>
-
-		<!-- MCPFT SECTION -->
-		<article class="structure-section-block">
-			<h2>{t.mcpftTitle}</h2>
-			<section class="qa-section">
-				<h3>{t.mcpftQuestion}</h3>
-				<p>{t.mcpftAnswer}</p>
-				<ul>
-					{#each t.mcpftList as item}
-						<li>{@html item}</li>
-					{/each}
-				</ul>
-			</section>
-		</article>
-
-		<!-- OIT SECTION -->
-		<article class="structure-section-block">
-			<h2>{t.oitTitle}</h2>
-			<section class="qa-section">
-				<h3>{t.oitQuestion}</h3>
-				<p>{t.oitAnswer}</p>
-				<ul>
-					{#each t.oitList as item}
-						<li>{@html item}</li>
-					{/each}
-				</ul>
-			</section>
-		</article>
-	</div>
-</div>
+	<section class="article-section">
+		<h2 class="article-section__title">{t.oitTitle}</h2>
+		<h3 class="article-section__q">{t.oitQuestion}</h3>
+		<p class="article-section__a">{t.oitAnswer}</p>
+		<ul class="article-list">
+			{#each t.oitList as item}
+				<li>{@html mdInline(item)}</li>
+			{/each}
+		</ul>
+	</section>
+</FrameworkArticle>
 
 <style>
-.structure-page {
-	padding: var(--space-xl) 0;
-	background: var(--color-bg);
-}
-
-.back-link {
-	display: inline-block;
-	color: var(--color-purple);
-	font-weight: 700;
-	text-decoration: none;
-	margin-bottom: var(--space-md);
-	transition: var(--transition-fast);
-}
-
-.back-link:hover {
-	transform: translateX(-4px);
-}
-
-.aeo-summary-box {
-	background: rgba(124, 58, 237, 0.04);
-	border-left: 4px solid var(--color-purple);
-	padding: 1.5rem 2rem;
-	border-radius: var(--radius-md);
-	margin-bottom: var(--space-2xl);
-}
-
-.aeo-summary-box h3 {
-	font-size: 1.05rem;
-	font-weight: 800;
-	color: var(--color-purple);
-	margin: 0 0 0.5rem;
-}
-
-.aeo-summary-box p {
-	margin: 0;
-	font-size: 0.95rem;
-	line-height: 1.6;
-	color: var(--color-text);
-	font-weight: 600;
-}
-
-.structure-section-block {
-	border-bottom: 1px solid var(--color-border);
-	padding-bottom: 3.5rem;
-	margin-bottom: 3.5rem;
-}
-
-.structure-section-block:last-child {
-	border-bottom: none;
-	padding-bottom: 0;
-	margin-bottom: 0;
-}
-
-.structure-section-block h2 {
-	font-size: 1.8rem;
-	font-weight: 800;
-	color: var(--color-purple);
-	margin-bottom: 1.5rem;
-}
-
-.qa-section h3 {
-	font-size: 1.25rem;
-	font-weight: 800;
-	margin-bottom: 1rem;
-	color: var(--color-text);
-}
-
-.qa-section p {
-	font-size: 1.1rem;
-	line-height: 1.7;
-	color: var(--color-text-muted);
-	margin-bottom: 1.5rem;
-}
-
-.qa-section ul {
-	padding-left: 1.5rem;
-}
-
-.qa-section li {
-	font-size: 1rem;
-	line-height: 1.6;
-	color: var(--color-text);
-	margin-bottom: 0.75rem;
-}
+	.note {
+		margin-top: var(--s-md);
+		padding-left: var(--s-sm);
+		border-left: 2px solid var(--c-ember);
+		font-size: var(--t-sm);
+		line-height: 1.6;
+		color: var(--c-ink-mid);
+		max-width: 56ch;
+	}
 </style>
