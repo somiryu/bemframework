@@ -81,7 +81,8 @@ export const landing = {
 			title: 'Cuatro formas de entrar',
 			lede: 'Según en qué punto esté tu proyecto. Casi siempre empezamos por una conversación de diagnóstico para saber cuál corresponde.',
 			forWhomLabel: 'Cuándo',
-			deliverableLabel: 'Entregable'
+			deliverableLabel: 'Entregable',
+			linkText: 'Ver los cinco modelos de contratación'
 		},
 
 		domains: {
@@ -98,7 +99,8 @@ export const landing = {
 			challengeLabel: 'El encargo',
 			approachLabel: 'La solución',
 			insightLabel: 'Lo que aprendimos',
-			statusLabel: 'Estado'
+			statusLabel: 'Estado',
+			linkText: 'Leer los casos completos'
 		},
 
 		conversion: {
@@ -182,7 +184,8 @@ export const landing = {
 			title: 'Four ways in',
 			lede: 'Depending on where your project stands. We almost always start with a diagnosis conversation to find out which one applies.',
 			forWhomLabel: 'When',
-			deliverableLabel: 'Deliverable'
+			deliverableLabel: 'Deliverable',
+			linkText: 'See the five engagement models'
 		},
 
 		domains: {
@@ -199,7 +202,8 @@ export const landing = {
 			challengeLabel: 'The brief',
 			approachLabel: 'The solution',
 			insightLabel: 'What we learned',
-			statusLabel: 'Status'
+			statusLabel: 'Status',
+			linkText: 'Read the full cases'
 		},
 
 		conversion: {

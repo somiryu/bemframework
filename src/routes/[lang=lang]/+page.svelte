@@ -3,15 +3,8 @@
 	import SEO from '$lib/components/SEO.svelte';
 	import EngagementCurve from '$lib/components/home/EngagementCurve.svelte';
 	import { landing } from '$lib/content/landing';
-	import {
-		services,
-		domains,
-		cases,
-		clients,
-		clientLabel,
-		CREDENTIALS,
-		type Lang
-	} from '$lib/content/site';
+	import { services, domains, clients, clientLabel, CREDENTIALS, type Lang } from '$lib/content/site';
+	import { cases } from '$lib/content/cases';
 
 	let { data }: { data: PageData } = $props();
 	const lang = $derived(data.lang as Lang);
@@ -29,7 +22,7 @@
 			<p class="hero__lede">{t.hero.lede}</p>
 			<div class="hero__actions">
 				<a href={`/${lang}/contact`} class="btn btn--primary btn--lg">{t.hero.ctaPrimary}</a>
-				<a href="#servicios" class="btn btn--secondary btn--lg">{t.hero.ctaSecondary}</a>
+				<a href={`/${lang}/services`} class="btn btn--secondary btn--lg">{t.hero.ctaSecondary}</a>
 			</div>
 		</div>
 
@@ -152,6 +145,10 @@
 				</article>
 			{/each}
 		</div>
+
+			<p class="section__out">
+				<a href={`/${lang}/services`} class="u-arrow">{t.services.linkText}</a>
+			</p>
 	</div>
 </section>
 
@@ -220,6 +217,10 @@
 				</article>
 			{/each}
 		</div>
+
+			<p class="section__out">
+				<a href={`/${lang}/cases`} class="u-arrow">{t.cases.linkText}</a>
+			</p>
 	</div>
 </section>
 
@@ -470,7 +471,8 @@
 		color: var(--c-ink-mid);
 	}
 
-	.method__link {
+	.method__link,
+	.section__out {
 		margin-top: var(--s-lg);
 	}
 

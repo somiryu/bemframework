@@ -7,16 +7,13 @@
    1. Nada de cifras de resultado sin fuente verificable. Si no se puede
       sustentar, no se publica. (Los porcentajes que había antes en
       /framework/cases eran inventados — ver auditoría INF-03.)
-   2. Los casos provienen de bem-mcp/bem-brain/wiki_brain/14_case_studies/
-      y conservan su estado real de proyecto.
-   3. Los dominios son la taxonomía canónica de
+   2. Los dominios son la taxonomía canónica de
       09_metodologias/categorias_dominio_gamificacion.md — no inventar
       categorías ad hoc.
-   4. Los servicios provienen de la biografía profesional de Javier
+   3. Los servicios provienen de la biografía profesional de Javier
       (docs/javier_velasquez.md).
 
-   ⚠️ Los nombres de cliente requieren autorización antes de publicarse.
-   Ver CLIENTS_REQUIRE_APPROVAL más abajo.
+   Los casos de estudio en detalle viven en content/cases.ts.
    ========================================================================= */
 
 export type Lang = 'en' | 'es';
@@ -36,11 +33,12 @@ export const CREDENTIALS = {
 
 /**
  * Clientes nombrados en la biografía profesional de Javier.
- * Pendiente de confirmar autorización de uso de marca antes de publicar.
- * Mientras `approved` sea false, la web muestra la versión descriptiva
- * ("un banco líder en Colombia") en lugar del nombre.
+ * Javier confirmó la autorización de uso de marca el 2026-08-20, así que
+ * la web muestra los nombres reales. Si alguno la retirara, basta con
+ * volver a poner este flag en true para que se muestre el descriptor
+ * anónimo ("Banco líder en Colombia") sin tocar ninguna página.
  */
-export const CLIENTS_REQUIRE_APPROVAL = true;
+export const CLIENTS_REQUIRE_APPROVAL = false;
 
 export const clients = [
 	{
@@ -232,92 +230,6 @@ export const domains = {
 			slug: 'webinars',
 			name: 'Webinar and Virtual Class',
 			desc: 'Synchronous online sessions that hold attention without depending on charisma.'
-		}
-	]
-} as const;
-
-/* -------------------------------------------------------------------------
-   Casos reales
-   Fuente: bem-mcp/bem-brain/wiki_brain/14_case_studies/
-   El campo `status` es deliberado: dice la verdad sobre hasta dónde llegó
-   cada proyecto. Es más creíble que una métrica inflada.
-   ------------------------------------------------------------------------- */
-
-export const cases = {
-	es: [
-		{
-			slug: 'arg-congreso-b2b',
-			domain: 'Eventos',
-			title: 'Un juego de realidad alternativa dentro de un congreso ajeno',
-			challenge:
-				'Posicionar a una escuela de negocios ante decanos y directores de programa, con un único bloque oficial de 3 horas dentro de un congreso de 3 días — y sin competir con la agenda del anfitrión.',
-			approach:
-				'Una capa de misterio e investigación corriendo en paralelo al congreso. Siete roles, cada uno anclado a un driver distinto, para que perfiles de directivo muy diferentes encontraran su propia vía de entrada a la misma narrativa.',
-			insight:
-				'Cuando el tiempo oficial de contacto es mínimo, extender el bucle motivacional a los momentos no oficiales — pausas, pasillos — sostiene el enganche sin invadir la agenda de nadie.',
-			status: 'Diseñado y ejecutado. Dos iteraciones documentadas.'
-		},
-		{
-			slug: 'evento-corporativo-narrativo',
-			domain: 'Eventos',
-			title: 'Convertir un evento de compliance en una expedición',
-			challenge:
-				'Un evento interno de varios días en una multinacional de bebidas, con formato tradicional de conferencias y fatiga evidente, que debía generar compromiso real con el legado y los valores de la compañía.',
-			approach:
-				'Una expedición arqueológica narrativa: cuatro Órdenes atadas a valores corporativos y drivers distintos, pasaporte físico con coleccionables, y cinco capítulos que cierran en una ceremonia colectiva.',
-			insight:
-				'Un solo esquema narrativo fuerte con cuatro roles por driver permite que quien busca conexión humana y quien busca dominar la historia de marca se enganchen sin fragmentar el evento en actividades paralelas.',
-			status: 'Diseño completo documentado como GDD. Ejecutado en el evento real.'
-		},
-		{
-			slug: 'afiliados-conciertos',
-			domain: 'Marketing / Demanda',
-			title: 'Un plan de afiliados que no depende de la comisión',
-			challenge:
-				'Una plataforma de venta de boletos necesitaba un plan de afiliados para influenciadores sin caer en el modelo de comisión por venta, que ya estaba generando fatiga y desgastando la confianza de sus audiencias.',
-			approach:
-				'Los siete drivers mapeados a subarquetipos de afiliado, cada uno con metas y feedback propios: desde paneles limpios para el perfil estético hasta misiones de impacto social para quien se mueve por causa antes que por comisión.',
-			insight:
-				'El mismo comportamiento visible puede nacer de motivaciones opuestas. Descomponer al afiliado “genérico” por driver cambió por completo qué tipo de feedback resultaba efectivo con cada uno.',
-			status: 'Brief de diseño completo con matriz driver por driver. Implementación del cliente pendiente.'
-		}
-	],
-	en: [
-		{
-			slug: 'arg-congreso-b2b',
-			domain: 'Events',
-			title: 'An alternate reality game inside someone else’s conference',
-			challenge:
-				'Position a business school in front of deans and programme directors, with a single official 3-hour slot inside a 3-day conference — without competing against the host’s agenda.',
-			approach:
-				'A layer of mystery and investigation running parallel to the conference. Seven roles, each anchored to a different driver, so very different executive profiles could find their own way into the same narrative.',
-			insight:
-				'When official contact time is minimal, extending the motivational loop into unofficial moments — breaks, hallways — sustains engagement without invading anyone’s agenda.',
-			status: 'Designed and executed. Two documented iterations.'
-		},
-		{
-			slug: 'evento-corporativo-narrativo',
-			domain: 'Events',
-			title: 'Turning a compliance event into an expedition',
-			challenge:
-				'A multi-day internal event at a beverage multinational, in traditional conference format with visible fatigue, that had to generate genuine commitment to the company’s legacy and values.',
-			approach:
-				'A narrative archaeological expedition: four Orders tied to corporate values and distinct drivers, a physical passport with collectibles, and five chapters closing in a collective ceremony.',
-			insight:
-				'One strong narrative frame with four driver-bound roles let the person seeking human connection and the person seeking to master the brand story both engage, without splitting the event into disconnected parallel activities.',
-			status: 'Full design documented as a GDD. Executed at the real event.'
-		},
-		{
-			slug: 'afiliados-conciertos',
-			domain: 'Marketing / Demand',
-			title: 'An affiliate plan that does not depend on commission',
-			challenge:
-				'A concert ticketing platform needed an affiliate plan for influencers without falling into the commission-per-sale model, which was already causing fatigue and eroding their audiences’ trust.',
-			approach:
-				'The seven drivers mapped to affiliate sub-archetypes, each with its own goals and feedback: from clean dashboards for the aesthetic profile to social-impact missions for those moved by cause before commission.',
-			insight:
-				'The same visible behaviour can come from opposite motivations. Breaking the “generic” affiliate down by driver completely changed what kind of feedback worked with each one.',
-			status: 'Complete design brief with a driver-by-driver matrix. Client implementation pending.'
 		}
 	]
 } as const;

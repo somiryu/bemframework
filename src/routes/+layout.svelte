@@ -25,8 +25,8 @@
 	   portada: qué hago → prueba de que funciona → por qué funciona → quién soy.
 	   Contacto se separa como acción, no como enlace más. */
 	const navLinks = $derived([
-		{ label: lang === 'en' ? 'Services' : 'Servicios', href: `/${lang}#servicios` },
-		{ label: lang === 'en' ? 'Cases' : 'Casos', href: `/${lang}#casos` },
+		{ label: lang === 'en' ? 'Services' : 'Servicios', href: `/${lang}/services` },
+		{ label: lang === 'en' ? 'Cases' : 'Casos', href: `/${lang}/cases` },
 		{
 			label: 'Framework',
 			href: `/${lang}/framework`,
@@ -48,8 +48,8 @@
 		{
 			title: lang === 'en' ? 'Work with me' : 'Trabajar juntos',
 			links: [
-				{ label: lang === 'en' ? 'Services' : 'Servicios', href: `/${lang}#servicios` },
-				{ label: lang === 'en' ? 'Cases' : 'Casos', href: `/${lang}#casos` },
+				{ label: lang === 'en' ? 'Services' : 'Servicios', href: `/${lang}/services` },
+				{ label: lang === 'en' ? 'Cases' : 'Casos', href: `/${lang}/cases` },
 				{ label: lang === 'en' ? 'Contact' : 'Contacto', href: `/${lang}/contact` }
 			]
 		},
