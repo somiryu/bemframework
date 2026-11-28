@@ -363,10 +363,6 @@
 			>
 			<h3>{cs.title}</h3>
 			{@render mentorSay(cs.setup, cs.exp.mentor)}
-			<details class="card" open>
-				<summary>Ficha del caso</summary>
-				{#each cs.ficha as f, i (i)}<div class="fic"><b>{f[0]}</b>{f[1]}</div>{/each}
-			</details>
 			{#if d.hint}<div class="card hint">
 					{@render mentorSay(`Pista: ${d.hint}`, myMentor)}
 				</div>{/if}
@@ -612,6 +608,12 @@
 					<p class="sm">
 						<b class="paper">Para el próximo caso:</b> <span class="muted">{cs.next}</span>
 					</p>
+					{#if cs.ficha?.length}
+						<details class="card">
+							<summary>Repasa los conceptos del caso</summary>
+							{#each cs.ficha as f, i (i)}<div class="fic"><b>{f[0]}</b>{f[1]}</div>{/each}
+						</details>
+					{/if}
 					<div class="card">
 						<span class="eyebrow">XP de esta ronda</span>
 						{#each d.lines as l, i (i)}<div class="ln">

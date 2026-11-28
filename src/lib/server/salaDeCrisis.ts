@@ -720,10 +720,13 @@ function publicCase(cs: NonNullable<ReturnType<typeof caseFor>>, withAnswer: boo
 		total: cs.exp.cases.length,
 		title: cs.title,
 		setup: cs.setup,
-		ficha: cs.ficha,
 		q: cs.q,
 		options: cs.options.map((o) => o.t),
-		...(withAnswer ? { correct: cs.correct, explain: cs.explain, next: cs.next } : {})
+		// La ficha con definiciones solo llega con la respuesta: mostrada durante el
+		// caso, hacía que la respuesta se dedujera por coincidencia de palabras.
+		...(withAnswer
+			? { correct: cs.correct, explain: cs.explain, next: cs.next, ficha: cs.ficha }
+			: {})
 	};
 }
 

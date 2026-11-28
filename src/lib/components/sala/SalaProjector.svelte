@@ -404,14 +404,6 @@
 							</div>
 						</div>
 						<div class="row grow" style="gap:1.6cqw">
-							<div class="col" style="flex:0 0 34%; gap:.6cqw">
-								<span class="eyebrow">Ficha del caso</span>
-								<div class="ficha">
-									{#each cs.ficha as f, i (i)}<div class="rise" style="--d:{0.3 + i * 0.1}s">
-											<b>{f[0]}</b>{f[1]}
-										</div>{/each}
-								</div>
-							</div>
 							<div class="grow col" style="gap:.7cqw">
 								<b style="font-size:1.15em">{cs.q}</b>
 								<div class="optgrid">
@@ -1269,21 +1261,6 @@
 		font-size: 0.42em;
 		white-space: nowrap;
 		animation: sala-stamp 0.55s ease 0.2s both;
-	}
-	.ficha {
-		display: grid;
-		gap: 0.7cqw;
-	}
-	.ficha div {
-		border-left: 2px solid var(--brass);
-		padding: 0.15em 0 0.15em 0.7em;
-		font-size: 0.85em;
-		color: var(--muted);
-	}
-	.ficha b {
-		color: var(--paper);
-		font-weight: 600;
-		display: block;
 	}
 	.optgrid {
 		display: grid;
