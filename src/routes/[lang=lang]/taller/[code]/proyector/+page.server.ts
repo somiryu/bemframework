@@ -4,7 +4,7 @@ import { getSession, getHostRole, normalizeCode } from '$lib/server/taller';
 import { WORKSHOP_ID as SALA_ID } from '$lib/content/talleres/salaDeCrisis';
 import { buildHostView, normalizeSalaState } from '$lib/server/salaDeCrisis';
 import { qrSvg, salaJoinUrl } from '$lib/server/qr';
-import { WORKSHOP_ID as PE_ID } from '$lib/content/talleres/puertoEco';
+import { WORKSHOP_ID as PE_ID, CLOSING as PE_CLOSING } from '$lib/content/talleres/puertoEco';
 import { buildProjectorView, normalizePEState } from '$lib/server/puertoEco';
 
 // Pantalla del proyector: solo lectura, para quien controla la sala.
@@ -25,6 +25,7 @@ export const load: PageServerLoad = async ({ params, cookies, url }) => {
 			? await buildProjectorView(session, normalizePEState(session.state))
 			: await buildHostView(session, normalizeSalaState(session.state)),
 		joinUrl,
-		qr: await qrSvg(joinUrl)
+		qr: await qrSvg(joinUrl),
+		contactQr: isPE ? await qrSvg(PE_CLOSING.contact.url) : ''
 	};
 };

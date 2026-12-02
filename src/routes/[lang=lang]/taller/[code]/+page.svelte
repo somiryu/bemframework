@@ -110,6 +110,10 @@
 						value={form?.email ?? ''}
 						required
 					/>
+					<label class="optin">
+						<input type="checkbox" name="optin" value="1" checked={form?.optin ?? false} />
+						<span>¿Quieres recibir información de Gamificación BEM?</span>
+					</label>
 					{#if form?.error}<p class="serr" role="alert">{form.error}</p>{/if}
 					<button class="scta" type="submit" disabled={joining}
 						>{joining ? 'Entrando…' : 'Entrar a la sala'}</button
@@ -185,6 +189,21 @@
 		flex-direction: column;
 		gap: 10px;
 		margin-top: 6px;
+	}
+	.optin {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		font-size: 15px;
+		line-height: 1.4;
+		cursor: pointer;
+	}
+	.optin input {
+		width: 20px;
+		height: 20px;
+		margin: 1px 0 0;
+		flex: none;
+		accent-color: var(--brass);
 	}
 	.sfield {
 		width: 100%;

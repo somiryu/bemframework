@@ -624,7 +624,12 @@ async function buildView(
 		if (me) view.mine = { text: current.find((r: any) => r.participant_id === me.id)?.text ?? null };
 	}
 	if (stage === 'closingWall' || stage === 'end') {
-		view.closing = { prompt: CLOSING.prompt, bridge: CLOSING.bridge, canvasNote: CLOSING.canvasNote };
+		view.closing = {
+			prompt: CLOSING.prompt,
+			bridge: CLOSING.bridge,
+			canvasNote: CLOSING.canvasNote,
+			contact: CLOSING.contact
+		};
 		if (audience !== 'player') {
 			const rows = await slideRows(session.code, SLOT_CLOSING);
 			// Anónimo: los textos salen sin quién los escribió.
@@ -684,6 +689,7 @@ export async function peCsv(session: TallerSession) {
 	}
 	for (let n = 0; n <= CASES.length; n++) slots.push({ slot: slotMenu(n), kind: 'menu' });
 	slots.push({ slot: SLOT_CLOSING, kind: 'muro' });
+	slots.push({ slot: 'optin', kind: 'info BEM' });
 
 	const perSlot = await Promise.all(slots.map((s) => slideRows(code, s.slot)));
 
@@ -706,6 +712,7 @@ export async function peCsv(session: TallerSession) {
 				answer = s.c.options[r.choice]?.label ?? '';
 			if (s.kind === 'chequeo' && Number.isInteger(r.choice)) answer = HYPER_CHECK.options[r.choice] ?? '';
 			if (s.kind === 'menu' && Number.isInteger(r.choice)) answer = String(r.choice);
+			if (s.kind === 'info BEM') answer = 'Sí';
 			lines.push(
 				[
 					emailOf.get(r.participant_id),

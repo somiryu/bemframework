@@ -10,7 +10,7 @@ import {
 import { WORKSHOP_ID as SALA_ID } from '$lib/content/talleres/salaDeCrisis';
 import { buildHostView, normalizeSalaState } from '$lib/server/salaDeCrisis';
 import { qrSvg, salaJoinUrl } from '$lib/server/qr';
-import { WORKSHOP_ID as PE_ID } from '$lib/content/talleres/puertoEco';
+import { WORKSHOP_ID as PE_ID, CLOSING as PE_CLOSING } from '$lib/content/talleres/puertoEco';
 import { buildHostView as buildPEHostView, normalizePEState } from '$lib/server/puertoEco';
 
 export const load: PageServerLoad = async ({ params, cookies, url }) => {
@@ -52,7 +52,8 @@ export const load: PageServerLoad = async ({ params, cookies, url }) => {
 		salaView: isSala ? await buildHostView(session, normalizeSalaState(session.state)) : null,
 		joinUrl,
 		peView: isPE ? await buildPEHostView(session, normalizePEState(session.state)) : null,
-		qr: isSala || isPE ? await qrSvg(joinUrl) : ''
+		qr: isSala || isPE ? await qrSvg(joinUrl) : '',
+		contactQr: isPE ? await qrSvg(PE_CLOSING.contact.url) : ''
 	};
 };
 

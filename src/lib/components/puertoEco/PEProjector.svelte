@@ -15,7 +15,12 @@
 	// pantalla escala sola (el proyector la encaja en 16:9; el facilitador la ve en miniatura).
 	// Una idea por lámina: el caso, la apuesta, el resultado y lo que significa van en láminas
 	// distintas para que cada una respire.
-	let { view, qrSvg, joinUrl }: { view: any; qrSvg: string; joinUrl: string } = $props();
+	let {
+		view,
+		qrSvg,
+		joinUrl,
+		contactQr = ''
+	}: { view: any; qrSvg: string; joinUrl: string; contactQr?: string } = $props();
 	const c = $derived(view.case);
 	const stage = $derived(view.stage);
 
@@ -230,7 +235,19 @@
 				{#each view.wall ?? [] as t, i}<blockquote class="flipin" style="--d:{i * 0.12}s">{t}</blockquote>{/each}
 			</div>
 			<p class="lead bridge">{view.closing.bridge}</p>
-			<p class="muted">{view.closing.canvasNote}</p>
+			<div class="contact rise">
+				<p class="muted">{view.closing.canvasNote}</p>
+				{#if contactQr && view.closing.contact}
+					<div class="contact-card">
+						<div class="qr small">{@html contactQr}</div>
+						<div>
+							<span class="eyebrow">{view.closing.contact.title}</span>
+							<p class="cname">{view.closing.contact.name}</p>
+							<p class="clink">{view.closing.contact.label}</p>
+						</div>
+					</div>
+				{/if}
+			</div>
 		{/if}
 	</section>
 </div>
@@ -485,6 +502,36 @@
 		border-left: 3px solid var(--brass);
 		border-radius: 0 0.5cqw 0.5cqw 0;
 		font-size: 0.95em;
+	}
+	.contact {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 3cqw;
+	}
+	.contact > p {
+		flex: 1;
+		min-width: 0;
+	}
+	.contact-card {
+		display: flex;
+		align-items: center;
+		gap: 1.4cqw;
+		flex: none;
+	}
+	.qr.small {
+		width: 13cqw;
+		padding: 0.6cqw;
+	}
+	.cname {
+		font-family: var(--f-display);
+		font-size: 1.3em;
+		margin: 0.2em 0 0;
+	}
+	.clink {
+		font-family: var(--f-mono);
+		color: var(--brass-hi);
+		margin: 0;
 	}
 	.bridge {
 		border-top: 1px solid var(--line);

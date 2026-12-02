@@ -38,7 +38,7 @@
 <div class="sala screen">
 	<div class="fit">
 		{#if data.isPE}
-			<PEProjector view={live.view} qrSvg={data.qr} joinUrl={data.joinUrl} />
+			<PEProjector view={live.view} qrSvg={data.qr} joinUrl={data.joinUrl} contactQr={data.contactQr} />
 		{:else}
 			<SalaProjector view={live.view} qrSvg={data.qr} joinUrl={data.joinUrl} />
 		{/if}

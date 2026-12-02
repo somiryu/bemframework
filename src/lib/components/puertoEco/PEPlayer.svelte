@@ -311,11 +311,21 @@
 			<section class="card center">
 				<h2>Mira la pantalla</h2>
 				<p class="muted">{view.closing.canvasNote}</p>
+				{#if view.closing.contact}
+					<a class="cta link" href={view.closing.contact.url} target="_blank" rel="noopener"
+						>{view.closing.contact.title}: {view.closing.contact.name} en LinkedIn</a
+					>
+				{/if}
 			</section>
 		{:else if view.stage === 'end'}
 			<section class="card center">
 				<h2>Gracias por jugar en la Mesa</h2>
 				<p class="muted">{view.closing.canvasNote}</p>
+				{#if view.closing.contact}
+					<a class="cta link" href={view.closing.contact.url} target="_blank" rel="noopener"
+						>{view.closing.contact.title}: {view.closing.contact.name} en LinkedIn</a
+					>
+				{/if}
 			</section>
 		{:else}
 			<section class="card center"><p class="muted">Esperando al facilitador…</p></section>
@@ -500,6 +510,12 @@
 		color: #1a1405;
 		font-weight: 600;
 		font-size: 16px;
+	}
+	.cta.link {
+		display: block;
+		text-decoration: none;
+		text-align: center;
+		margin-top: 8px;
 	}
 	.cta:disabled {
 		opacity: 0.45;

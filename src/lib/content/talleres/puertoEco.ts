@@ -113,7 +113,13 @@ export const CLOSING = {
 	prompt: 'Una práctica que ya hacemos y que vamos a gamificar es…',
 	bridge:
 		'No se trata de hacer un juego más. Se trata de que algo que ustedes ya publican le pida al lector decidir, le muestre las consecuencias y le permita equivocarse sin vergüenza.',
-	canvasNote: 'Tomen foto de su canvas. Los bloques sin sello son el punto de partida del próximo taller.'
+	canvasNote: 'Tomen foto de su canvas. Los bloques sin sello son el punto de partida del próximo taller.',
+	contact: {
+		title: 'Sigamos la conversación',
+		name: 'Javier Velásquez',
+		label: 'linkedin.com/in/javier-velasquez-game',
+		url: 'https://www.linkedin.com/in/javier-velasquez-game/'
+	}
 };
 
 // ─── Casos ──────────────────────────────────────────────────────────────────

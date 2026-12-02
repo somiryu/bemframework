@@ -204,3 +204,13 @@ ALTER TABLE public.taller_responses ENABLE ROW LEVEL SECURITY;
 -- CSV, no /admin). NULL = no co-facilitator. Regenerating or revoking it
 -- invalidates the previous one immediately.
 ALTER TABLE public.taller_sessions ADD COLUMN IF NOT EXISTS host_code TEXT;
+CREATE TABLE IF NOT EXISTS public.newsletter_subscribers (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    email TEXT NOT NULL UNIQUE,
+    origin TEXT,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
+);
+
+-- Solo el servidor (service role) lee y escribe.
+ALTER TABLE public.newsletter_subscribers ENABLE ROW LEVEL SECURITY;
+

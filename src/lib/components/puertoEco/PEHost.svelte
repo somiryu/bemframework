@@ -12,7 +12,8 @@
 		role,
 		initialHostCode = null,
 		qrSvg,
-		joinUrl
+		joinUrl,
+		contactQr = ''
 	}: {
 		code: string;
 		initialView: any;
@@ -20,6 +21,7 @@
 		initialHostCode?: string | null;
 		qrSvg: string;
 		joinUrl: string;
+		contactQr?: string;
 	} = $props();
 
 	// svelte-ignore state_referenced_locally
@@ -196,7 +198,7 @@
 	{/if}
 
 	<div class="grid">
-		<PEProjector {view} {qrSvg} {joinUrl} />
+		<PEProjector {view} {qrSvg} {joinUrl} {contactQr} />
 
 		<aside class="side">
 			{#if view.facilitatorNotes?.length}

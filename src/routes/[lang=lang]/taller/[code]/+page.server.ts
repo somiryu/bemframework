@@ -6,9 +6,11 @@ import {
 	joinSession,
 	buildLiveView,
 	normalizeCode,
-	isValidEmail
+	isValidEmail,
+	saveAnswer
 } from '$lib/server/taller';
 import { db } from '$lib/server/db';
+import { addSubscriber } from '$lib/server/subscribers';
 import { WORKSHOP_ID as SALA_ID } from '$lib/content/talleres/salaDeCrisis';
 import { getSalaParticipant } from '$lib/server/salaDeCrisisApi';
 import { buildPlayerView, normalizeSalaState } from '$lib/server/salaDeCrisis';
@@ -84,19 +86,31 @@ export const actions: Actions = {
 		const email = ((form.get('email') as string) || '').trim().toLowerCase();
 
 		const alias = ((form.get('alias') as string) || '').trim().replace(/\s+/g, ' ').slice(0, 24);
+		// Casilla opcional del login: solo se suscribe a quien la marca.
+		const optin = form.get('optin') === '1';
 
-		if (!isValidEmail(email)) return fail(400, { error: 'Escribe un email válido.', email, alias });
+		if (!isValidEmail(email)) return fail(400, { error: 'Escribe un email válido.', email, alias, optin });
 
 		const session = await getSession(code);
-		if (!session) return fail(404, { error: 'Esta sala ya no existe.', email, alias });
+		if (!session) return fail(404, { error: 'Esta sala ya no existe.', email, alias, optin });
 
 		const isSala = session.workshop === SALA_ID;
 		if (isSala && alias.length < 2)
-			return fail(400, { error: 'Escribe tu nombre de cadete (mínimo 2 letras).', email, alias });
+			return fail(400, { error: 'Escribe tu nombre de cadete (mínimo 2 letras).', email, alias, optin });
 
 		const id = await joinSession(cookies, code, email);
-		if (!id) return fail(500, { error: 'No pudimos registrarte. Intenta de nuevo.', email, alias });
+		if (!id) return fail(500, { error: 'No pudimos registrarte. Intenta de nuevo.', email, alias, optin });
 		if (isSala) await db.from('taller_participants').update({ alias }).eq('id', id);
+		// Consentimiento de la casilla del login. Va a `newsletter_subscribers`, que no
+		// depende de la sala (reiniciarla no lo borra), y además al CSV de la sala.
+		if (optin) {
+			const sub = await addSubscriber(email, `taller:${code}`).catch((err) => {
+				console.error('taller optin:', err);
+				return null;
+			});
+			if (!sub?.success) console.error('taller optin: no se guardó', email);
+			await saveAnswer(code, id, 'optin', { choice: 1, scale: null, text: null });
+		}
 
 		throw redirect(303, `/${params.lang}/taller/${code}`);
 	}

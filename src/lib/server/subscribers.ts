@@ -96,7 +96,10 @@ export async function getSubscribers(): Promise<Subscriber[]> {
  * Adds a new email address to the newsletter subscriber list.
  * Saves to Supabase if configured, and always backs up to local JSON database.
  */
-export async function addSubscriber(email: string): Promise<{ success: boolean; message: string; subscriber?: Subscriber }> {
+export async function addSubscriber(
+	email: string,
+	origin = 'newsletter'
+): Promise<{ success: boolean; message: string; subscriber?: Subscriber }> {
 	const sanitizedEmail = email.trim().toLowerCase();
 	
 	if (!sanitizedEmail || !sanitizedEmail.includes('@')) {
@@ -128,7 +131,7 @@ export async function addSubscriber(email: string): Promise<{ success: boolean; 
 		// Insert new row
 		const { data: inserted, error: insertError } = await db
 			.from('newsletter_subscribers')
-			.insert([{ email: sanitizedEmail }])
+			.insert([{ email: sanitizedEmail, origin }])
 			.select()
 			.single();
 
@@ -145,7 +148,13 @@ export async function addSubscriber(email: string): Promise<{ success: boolean; 
 		console.error('Subscriber saving exception:', err);
 	}
 
-	// 2. Always backup or fall back to local storage
+	// Ya quedó en la base de datos: no se toca el JSON local (en Netlify el disco
+	// es de solo lectura y no persiste).
+	if (savedInSupabase) {
+		return { success: true, message: 'Successfully subscribed (Supabase)', subscriber: newSubscriber };
+	}
+
+	// 2. Fall back to local storage
 	const localSubs = getLocalSubscribers();
 	const existsLocally = localSubs.some(sub => sub.email.toLowerCase() === sanitizedEmail);
 

@@ -40,6 +40,7 @@
 			initialHostCode={data.hostCode}
 			qrSvg={data.qr}
 			joinUrl={data.joinUrl}
+			contactQr={data.contactQr}
 		/>
 	</div>
 {:else if data.role && data.view}
