@@ -7,13 +7,15 @@ import { qrSvg, salaJoinUrl } from '$lib/server/qr';
 import { WORKSHOP_ID as PE_ID, CLOSING as PE_CLOSING } from '$lib/content/talleres/puertoEco';
 import { buildProjectorView, normalizePEState } from '$lib/server/puertoEco';
 
-// Pantalla del proyector: solo lectura, para quien controla la sala.
+// Pantalla del proyector: solo lectura. La de «La Mesa de Puerto Eco» es pública (se
+// abre sin sesión en cualquier computador); la de Sala de Crisis pide ser facilitador
+// porque usa la vista del facilitador.
 export const load: PageServerLoad = async ({ params, cookies, url }) => {
 	const code = normalizeCode(params.code);
 	const session = await getSession(code);
 	if (!session) throw redirect(303, `/${params.lang}/taller`);
 	const isPE = session.workshop === PE_ID;
-	if ((session.workshop !== SALA_ID && !isPE) || !(await getHostRole(cookies, session))) {
+	if (!isPE && (session.workshop !== SALA_ID || !(await getHostRole(cookies, session)))) {
 		throw redirect(303, `/${params.lang}/taller/${code}/facilitador`);
 	}
 	const joinUrl = salaJoinUrl(url.origin, code);

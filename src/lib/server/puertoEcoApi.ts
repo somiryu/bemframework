@@ -42,12 +42,11 @@ export async function peGET(
 	as: 'host' | 'projector' | null = null
 ) {
 	const state = normalizePEState(session.state);
-	if (as && (await getHostRole(cookies, session))) {
-		return json(
-			as === 'projector'
-				? await buildProjectorView(session, state)
-				: await buildHostView(session, state)
-		);
+	// La vista del proyector es pública: es lo mismo que ve toda la sala en la pantalla
+	// (sin guion, sin roster, sin correos). Así se abre en cualquier computador sin sesión.
+	if (as === 'projector') return json(await buildProjectorView(session, state));
+	if (as === 'host' && (await getHostRole(cookies, session))) {
+		return json(await buildHostView(session, state));
 	}
 	const me = await getPEParticipant(cookies, session.code);
 	if (me) return json(await buildPlayerView(session, state, me));
