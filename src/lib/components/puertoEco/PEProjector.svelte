@@ -55,7 +55,7 @@
 		if (!root || !body) return;
 		let s = START[stage] ?? 1;
 		root.style.setProperty('--s', String(s));
-		while (s > 0.5 && body.scrollHeight > body.clientHeight + 1) {
+		while (s > 0.5 && (body.scrollHeight > body.clientHeight + 1 || body.scrollWidth > body.clientWidth + 1)) {
 			s = Math.round((s - 0.04) * 100) / 100;
 			root.style.setProperty('--s', String(s));
 		}
@@ -89,10 +89,10 @@
 		{#if stage === 'lobby'}
 			<div class="row grow center">
 				<div class="qr glow">{@html qrSvg}</div>
-				<div class="col">
+				<div class="col lobby-text">
 					<h1 class="rise">La Mesa de Puerto Eco</h1>
 					<p class="muted big rise" style="--d:.15s">Escanea el código o entra en</p>
-					<p class="url rise" style="--d:.3s">{joinUrl}</p>
+					<p class="url rise" style="--d:.3s">{joinUrl.replace(/^https?:\/\//, '')}</p>
 					<p class="people rise" style="--d:.45s">
 						<b><CountUp value={view.participantCount} duration={500} /></b>
 						{view.participantCount === 1 ? 'persona' : 'personas'} en la sala
@@ -323,6 +323,9 @@
 		flex: 1;
 		min-width: 0;
 	}
+	.lobby-text {
+		min-width: 0;
+	}
 	.qr {
 		width: 22cqw;
 		flex: none;
@@ -336,6 +339,8 @@
 		height: auto;
 	}
 	.url {
+		max-width: 100%;
+		overflow-wrap: anywhere;
 		font-family: var(--f-mono);
 		font-size: 1.5em;
 		color: var(--brass-hi);
