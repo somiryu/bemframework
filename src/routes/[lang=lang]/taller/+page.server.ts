@@ -9,6 +9,11 @@ import {
 } from '$lib/content/talleres/salaDeCrisis';
 import { initialState, normalizeSalaState } from '$lib/server/salaDeCrisis';
 import {
+	WORKSHOP_ID as PE_ID,
+	WORKSHOP_TITLE as PE_TITLE
+} from '$lib/content/talleres/puertoEco';
+import { initialState as peInitialState, normalizePEState } from '$lib/server/puertoEco';
+import {
 	getHostEmail,
 	getSession,
 	normalizeCode,
@@ -30,7 +35,9 @@ export const load: PageServerLoad = async ({ cookies, url }) => {
 		sessions = (data || []).map((s: any) =>
 			s.workshop === SALA_ID
 				? { ...s, state: normalizeSalaState(s.state) }
-				: { ...s, state: normalizeState(s.state) }
+				: s.workshop === PE_ID
+					? { ...s, state: normalizePEState(s.state) }
+					: { ...s, state: normalizeState(s.state) }
 		);
 	}
 
@@ -94,10 +101,11 @@ export const actions: Actions = {
 		if (!hostEmail) return fail(403, { createError: 'Solo el facilitador puede crear salas.' });
 
 		const form = await request.formData();
-		const workshop = form.get('workshop') === SALA_ID ? SALA_ID : WORKSHOP_ID;
+		const picked = form.get('workshop');
+		const workshop = picked === SALA_ID ? SALA_ID : picked === PE_ID ? PE_ID : WORKSHOP_ID;
 		const title =
 			((form.get('title') as string) || '').trim() ||
-			(workshop === SALA_ID ? SALA_TITLE : WORKSHOP_TITLE);
+			(workshop === SALA_ID ? SALA_TITLE : workshop === PE_ID ? PE_TITLE : WORKSHOP_TITLE);
 		let code = normalizeCode((form.get('code') as string) || '');
 
 		if (code) {
@@ -117,7 +125,12 @@ export const actions: Actions = {
 			code,
 			workshop,
 			title,
-			state: workshop === SALA_ID ? initialState() : { step: 0, phase: 'vote' },
+			state:
+				workshop === SALA_ID
+					? initialState()
+					: workshop === PE_ID
+						? peInitialState()
+						: { step: 0, phase: 'vote' },
 			created_by: hostEmail
 		});
 		if (error) return fail(500, { createError: `No se pudo crear la sala: ${error.message}` });

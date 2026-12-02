@@ -7,6 +7,10 @@
 		WORKSHOP_ID as SALA_ID,
 		WORKSHOP_TITLE as SALA_TITLE
 	} from '$lib/content/talleres/salaDeCrisis';
+	import {
+		WORKSHOP_ID as PE_ID,
+		WORKSHOP_TITLE as PE_TITLE
+	} from '$lib/content/talleres/puertoEco';
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
@@ -30,7 +34,25 @@
 		close: 'Cierre'
 	};
 
+	const PE_STAGES: Record<string, string> = {
+		lobby: 'Entrada',
+		ficha: 'Ficha',
+		table: 'Mesa',
+		bet: 'Apuesta',
+		answer: 'Respuesta',
+		reveal: 'Revelación',
+		hyper: 'Chequeo',
+		hyperReveal: 'Chequeo · resultado',
+		cta: 'Llamado a la acción',
+		menu: 'Menú',
+		menuVote: 'Votación del menú',
+		closing: 'Cierre',
+		closingWall: 'Muro',
+		end: 'Fin'
+	};
+
 	function roomLabel(s: any) {
+		if (s.workshop === PE_ID) return `${PE_TITLE} · ${PE_STAGES[s.state.stage] ?? ''}`;
 		if (s.workshop === SALA_ID) {
 			const round = ['vote', 'case', 'mirror', 'reveal'].includes(s.state.stage)
 				? `Ronda ${s.state.round + 1} · `
@@ -105,6 +127,7 @@
 						<select name="workshop" class="tl-input">
 							<option value="quien-tiene-la-cabeza">{WORKSHOP_TITLE}</option>
 							<option value={SALA_ID}>{SALA_TITLE}</option>
+							<option value={PE_ID}>{PE_TITLE}</option>
 						</select>
 					</label>
 					<div class="grid2">
@@ -139,7 +162,7 @@
 								</div>
 								<div class="links">
 									<a class="tl-btn" href="/{lang}/taller/{s.code}/facilitador">Controles</a>
-									{#if s.workshop === SALA_ID}<a
+									{#if s.workshop === SALA_ID || s.workshop === PE_ID}<a
 											class="tl-btn ghost"
 											href="/{lang}/taller/{s.code}/proyector"
 											target="_blank"

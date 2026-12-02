@@ -4,20 +4,26 @@ import { getSession, getHostRole, normalizeCode } from '$lib/server/taller';
 import { WORKSHOP_ID as SALA_ID } from '$lib/content/talleres/salaDeCrisis';
 import { buildHostView, normalizeSalaState } from '$lib/server/salaDeCrisis';
 import { qrSvg, salaJoinUrl } from '$lib/server/qr';
+import { WORKSHOP_ID as PE_ID } from '$lib/content/talleres/puertoEco';
+import { buildProjectorView, normalizePEState } from '$lib/server/puertoEco';
 
 // Pantalla del proyector: solo lectura, para quien controla la sala.
 export const load: PageServerLoad = async ({ params, cookies, url }) => {
 	const code = normalizeCode(params.code);
 	const session = await getSession(code);
 	if (!session) throw redirect(303, `/${params.lang}/taller`);
-	if (session.workshop !== SALA_ID || !(await getHostRole(cookies, session))) {
+	const isPE = session.workshop === PE_ID;
+	if ((session.workshop !== SALA_ID && !isPE) || !(await getHostRole(cookies, session))) {
 		throw redirect(303, `/${params.lang}/taller/${code}/facilitador`);
 	}
 	const joinUrl = salaJoinUrl(url.origin, code);
 	return {
 		code,
 		title: session.title,
-		view: await buildHostView(session, normalizeSalaState(session.state)),
+		isPE,
+		view: isPE
+			? await buildProjectorView(session, normalizePEState(session.state))
+			: await buildHostView(session, normalizeSalaState(session.state)),
 		joinUrl,
 		qr: await qrSvg(joinUrl)
 	};

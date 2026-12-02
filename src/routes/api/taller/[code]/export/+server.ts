@@ -5,6 +5,8 @@ import { CASES, Q1, SLIDES } from '$lib/content/talleres/quienTieneLaCabeza';
 import { getSession, getHostEmail, normalizeCode, slideRows } from '$lib/server/taller';
 import { WORKSHOP_ID as SALA_ID } from '$lib/content/talleres/salaDeCrisis';
 import { salaCsv } from '$lib/server/salaDeCrisis';
+import { WORKSHOP_ID as PE_ID } from '$lib/content/talleres/puertoEco';
+import { peCsv } from '$lib/server/puertoEco';
 
 // Facilitator-only CSV with every answer — the raw material for the
 // «recetario» that goes out after the webinar.
@@ -21,6 +23,15 @@ export const GET: RequestHandler = async ({ params, cookies }) => {
 			headers: {
 				'content-type': 'text/csv; charset=utf-8',
 				'content-disposition': `attachment; filename="sala-de-crisis-${code}.csv"`
+			}
+		});
+	}
+
+	if (session.workshop === PE_ID) {
+		return new Response('\uFEFF' + (await peCsv(session)), {
+			headers: {
+				'content-type': 'text/csv; charset=utf-8',
+				'content-disposition': `attachment; filename="puerto-eco-${code}.csv"`
 			}
 		});
 	}

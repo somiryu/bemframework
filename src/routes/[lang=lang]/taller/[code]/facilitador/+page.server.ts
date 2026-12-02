@@ -10,6 +10,8 @@ import {
 import { WORKSHOP_ID as SALA_ID } from '$lib/content/talleres/salaDeCrisis';
 import { buildHostView, normalizeSalaState } from '$lib/server/salaDeCrisis';
 import { qrSvg, salaJoinUrl } from '$lib/server/qr';
+import { WORKSHOP_ID as PE_ID } from '$lib/content/talleres/puertoEco';
+import { buildHostView as buildPEHostView, normalizePEState } from '$lib/server/puertoEco';
 
 export const load: PageServerLoad = async ({ params, cookies, url }) => {
 	const code = normalizeCode(params.code);
@@ -21,6 +23,7 @@ export const load: PageServerLoad = async ({ params, cookies, url }) => {
 	// Not a facilitator yet: offer the co-facilitator code form (the main
 	// facilitator signs in from /taller instead).
 	const isSala = session.workshop === SALA_ID;
+	const isPE = session.workshop === PE_ID;
 	if (!role)
 		return {
 			code,
@@ -29,7 +32,9 @@ export const load: PageServerLoad = async ({ params, cookies, url }) => {
 			hostCode: null,
 			view: null,
 			salaView: null,
+			peView: null,
 			isSala,
+			isPE,
 			joinUrl: '',
 			qr: ''
 		};
@@ -40,12 +45,14 @@ export const load: PageServerLoad = async ({ params, cookies, url }) => {
 		title: session.title,
 		role,
 		isSala,
+		isPE,
 		// Only the main facilitator ever sees the code itself.
 		hostCode: role === 'admin' ? session.host_code : null,
-		view: isSala ? null : await buildLiveView(session, null),
+		view: isSala || isPE ? null : await buildLiveView(session, null),
 		salaView: isSala ? await buildHostView(session, normalizeSalaState(session.state)) : null,
 		joinUrl,
-		qr: isSala ? await qrSvg(joinUrl) : ''
+		peView: isPE ? await buildPEHostView(session, normalizePEState(session.state)) : null,
+		qr: isSala || isPE ? await qrSvg(joinUrl) : ''
 	};
 };
 

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import SalaProjector from '$lib/components/sala/SalaProjector.svelte';
+	import PEProjector from '$lib/components/puertoEco/PEProjector.svelte';
 	import SalaFonts from '$lib/components/sala/SalaFonts.svelte';
 	import { createTallerLive } from '$lib/utils/tallerLive.svelte';
 	import '$lib/components/sala/sala.css';
@@ -9,7 +10,7 @@
 	let { data }: { data: PageData } = $props();
 
 	// svelte-ignore state_referenced_locally
-	const live = createTallerLive<any>(data.code, data.view, 'host');
+	const live = createTallerLive<any>(data.code, data.view, data.isPE ? 'projector' : 'host');
 	onMount(() => live.start());
 
 	let fs = $state(false);
@@ -36,7 +37,11 @@
 <SalaFonts />
 <div class="sala screen">
 	<div class="fit">
-		<SalaProjector view={live.view} qrSvg={data.qr} joinUrl={data.joinUrl} />
+		{#if data.isPE}
+			<PEProjector view={live.view} qrSvg={data.qr} joinUrl={data.joinUrl} />
+		{:else}
+			<SalaProjector view={live.view} qrSvg={data.qr} joinUrl={data.joinUrl} />
+		{/if}
 	</div>
 	{#if !fs}<button class="fsbtn" type="button" onclick={fullscreen}>Pantalla completa</button>{/if}
 </div>

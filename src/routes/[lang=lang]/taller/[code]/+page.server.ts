@@ -12,6 +12,12 @@ import { db } from '$lib/server/db';
 import { WORKSHOP_ID as SALA_ID } from '$lib/content/talleres/salaDeCrisis';
 import { getSalaParticipant } from '$lib/server/salaDeCrisisApi';
 import { buildPlayerView, normalizeSalaState } from '$lib/server/salaDeCrisis';
+import { WORKSHOP_ID as PE_ID } from '$lib/content/talleres/puertoEco';
+import { getPEParticipant } from '$lib/server/puertoEcoApi';
+import {
+	buildPlayerView as buildPEPlayerView,
+	normalizePEState
+} from '$lib/server/puertoEco';
 
 export const load: PageServerLoad = async ({ params, cookies }) => {
 	const code = normalizeCode(params.code);
@@ -19,6 +25,19 @@ export const load: PageServerLoad = async ({ params, cookies }) => {
 
 	const session = await getSession(code);
 	if (!session) throw redirect(303, `/${params.lang}/taller?sala=${encodeURIComponent(code)}`);
+
+	if (session.workshop === PE_ID) {
+		const me = await getPEParticipant(cookies, code);
+		return {
+			workshop: 'puerto-eco' as const,
+			code,
+			title: session.title,
+			email: me?.email ?? null,
+			view: null,
+			salaView: null,
+			peView: me ? await buildPEPlayerView(session, normalizePEState(session.state), me) : null
+		};
+	}
 
 	if (session.workshop === SALA_ID) {
 		const me = await getSalaParticipant(cookies, code);
@@ -28,7 +47,8 @@ export const load: PageServerLoad = async ({ params, cookies }) => {
 			title: session.title,
 			email: me?.email ?? null,
 			view: null,
-			salaView: me ? await buildPlayerView(session, normalizeSalaState(session.state), me) : null
+			salaView: me ? await buildPlayerView(session, normalizeSalaState(session.state), me) : null,
+			peView: null
 		};
 	}
 
@@ -40,7 +60,8 @@ export const load: PageServerLoad = async ({ params, cookies }) => {
 			title: session.title,
 			email: null,
 			view: null,
-			salaView: null
+			salaView: null,
+			peView: null
 		};
 	}
 
@@ -50,7 +71,8 @@ export const load: PageServerLoad = async ({ params, cookies }) => {
 		title: session.title,
 		email: participant.email as string,
 		view: await buildLiveView(session, participant.id),
-		salaView: null
+		salaView: null,
+		peView: null
 	};
 };
 

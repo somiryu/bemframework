@@ -13,7 +13,7 @@ import { supabase } from '$lib/supabase';
 // every participant refetch; a participant's `answer` ping only wakes the
 // facilitator, who needs the live response counter.
 
-type Role = 'host' | 'participant';
+type Role = 'host' | 'participant' | 'projector';
 
 export function createTallerLive<T extends { state: { step: number; phase: string } }>(
 	code: string,
@@ -29,7 +29,7 @@ export function createTallerLive<T extends { state: { step: number; phase: strin
 	const realtime = !!supabase;
 	// Host needs a snappy counter; participants only need slide changes, which
 	// normally arrive by ping — polling is just the safety net.
-	const pollMs = role === 'host' ? 3000 : realtime ? 10000 : 3000;
+	const pollMs = role !== 'participant' ? 3000 : realtime ? 10000 : 3000;
 
 	// Every request is numbered when it's sent, and a response only lands if
 	// nothing newer has landed first. Without this, a poll that left before the
@@ -59,7 +59,7 @@ export function createTallerLive<T extends { state: { step: number; phase: strin
 		try {
 			// ?as=host: quien controla la sala ve la vista del facilitador aunque en ese
 			// mismo navegador también haya entrado como participante.
-			const res = await fetch(`/api/taller/${code}${role === 'host' ? '?as=host' : ''}`, {
+			const res = await fetch(`/api/taller/${code}${role === 'participant' ? '' : `?as=${role}`}`, {
 				cache: 'no-store'
 			});
 			if (res.ok) {
@@ -90,7 +90,7 @@ export function createTallerLive<T extends { state: { step: number; phase: strin
 				pingTimer = null;
 				refresh();
 			},
-			role === 'host' ? 0 : Math.random() * 800
+			role !== 'participant' ? 0 : Math.random() * 800
 		);
 	}
 
@@ -123,7 +123,7 @@ export function createTallerLive<T extends { state: { step: number; phase: strin
 		// answers with the full live view.
 		apply(seq, await res.json());
 		error = null;
-		ping(body.type === 'answer' ? 'answer' : 'state');
+		ping(['answer', 'bet', 'hyper', 'menu', 'closing'].includes(String(body.type)) ? 'answer' : 'state');
 		return true;
 	}
 
@@ -135,7 +135,7 @@ export function createTallerLive<T extends { state: { step: number; phase: strin
 		if (supabase) {
 			channel = supabase.channel(`taller_${code}`);
 			channel.on('broadcast', { event: 'state' }, refreshSoon);
-			if (role === 'host') channel.on('broadcast', { event: 'answer' }, refreshSoon);
+			if (role !== 'participant') channel.on('broadcast', { event: 'answer' }, refreshSoon);
 			channel.subscribe();
 		}
 		timer = setInterval(refresh, pollMs);

@@ -6,6 +6,7 @@
 	import SalaHost from '$lib/components/sala/SalaHost.svelte';
 	import SalaFonts from '$lib/components/sala/SalaFonts.svelte';
 	import '$lib/components/sala/sala.css';
+	import PEHost from '$lib/components/puertoEco/PEHost.svelte';
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
@@ -23,6 +24,18 @@
 		<SalaHost
 			code={data.code}
 			initialView={data.salaView}
+			role={data.role}
+			initialHostCode={data.hostCode}
+			qrSvg={data.qr}
+			joinUrl={data.joinUrl}
+		/>
+	</div>
+{:else if data.role && data.isPE && data.peView}
+	<SalaFonts />
+	<div class="sala">
+		<PEHost
+			code={data.code}
+			initialView={data.peView}
 			role={data.role}
 			initialHostCode={data.hostCode}
 			qrSvg={data.qr}

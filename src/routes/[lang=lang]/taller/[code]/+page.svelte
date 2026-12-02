@@ -6,6 +6,7 @@
 	import SalaFonts from '$lib/components/sala/SalaFonts.svelte';
 	import Portrait from '$lib/components/sala/Portrait.svelte';
 	import '$lib/components/sala/sala.css';
+	import PEPlayer from '$lib/components/puertoEco/PEPlayer.svelte';
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
@@ -71,6 +72,51 @@
 					<p class="faint small">
 						El email solo sirve para guardar tus respuestas durante la sesión. En pantalla se ve tu
 						nombre de cadete, nunca tu email.
+					</p>
+				</form>
+			</div>
+		{/if}
+	</div>
+{:else if data.workshop === 'puerto-eco'}
+	<SalaFonts />
+	<div class="sala">
+		{#if data.peView}
+			<PEPlayer code={data.code} initialView={data.peView} />
+		{:else}
+			<div class="sjoin">
+				<span class="eyebrow">Sala {data.code}</span>
+				<h1>{data.title}</h1>
+				<p class="muted">Para entrar solo necesitamos tu email. No hay contraseña.</p>
+				<form
+					method="POST"
+					action="?/join"
+					use:enhance={() => {
+						joining = true;
+						return async ({ update }) => {
+							await update();
+							joining = false;
+						};
+					}}
+				>
+					<label for="pemail" class="eyebrow faint">Tu email</label>
+					<input
+						id="pemail"
+						name="email"
+						type="email"
+						class="sfield"
+						autocomplete="email"
+						inputmode="email"
+						placeholder="nombre@correo.com"
+						value={form?.email ?? ''}
+						required
+					/>
+					{#if form?.error}<p class="serr" role="alert">{form.error}</p>{/if}
+					<button class="scta" type="submit" disabled={joining}
+						>{joining ? 'Entrando…' : 'Entrar a la sala'}</button
+					>
+					<p class="faint small">
+						Lo usamos para guardar tus respuestas durante el taller. Lo que se ve en pantalla es
+						anónimo: nunca tu email.
 					</p>
 				</form>
 			</div>
