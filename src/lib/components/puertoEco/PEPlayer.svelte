@@ -2,6 +2,7 @@
 	import { onMount, tick, untrack } from 'svelte';
 	import { createTallerLive } from '$lib/utils/tallerLive.svelte';
 	import PEScreen from './PEScreen.svelte';
+	import PEAccordion from './PEAccordion.svelte';
 	import PEReveal from './PEReveal.svelte';
 	import PETimer from './PETimer.svelte';
 	import PEGuide from './PEGuide.svelte';
@@ -116,6 +117,18 @@
 				<p class="muted">Espera: el facilitador abrirá la ficha de Puerto Eco en unos minutos.</p>
 				<p class="faint small">{view.participantCount} {view.participantCount === 1 ? 'persona' : 'personas'} en la sala</p>
 			</section>
+		{:else if view.stage === 'intro' && view.intro}
+			{#key view.intro.slide.id}
+				<section class="card">
+					<span class="eyebrow">{view.intro.slide.section} · {view.intro.index + 1} de {view.intro.total}</span>
+					<h1>{view.intro.slide.title}</h1>
+					{#if view.intro.slide.lead}<p class="muted">{view.intro.slide.lead}</p>{/if}
+					<div class="accs">
+						{#each view.intro.slide.items as item (item.id)}<PEAccordion {item} />{/each}
+					</div>
+					{#if view.intro.slide.footnote}<p class="faint small">{view.intro.slide.footnote}</p>{/if}
+				</section>
+			{/key}
 		{:else if view.stage === 'ficha'}
 			<section class="card">
 				<span class="eyebrow">Ficha del mundo</span>
@@ -405,6 +418,10 @@
 	}
 	.small {
 		font-size: 13px;
+	}
+	.accs {
+		display: grid;
+		gap: 8px;
 	}
 	.sliders {
 		display: grid;

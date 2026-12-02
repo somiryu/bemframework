@@ -39,6 +39,7 @@
 	// Los textos de los casos son largos a propósito y no se recortan: si el contenido no
 	// cabe en la pantalla 16:9, se reduce la tipografía hasta que quepa.
 	const START: Record<string, number> = {
+		intro: 1.6,
 		ficha: 1.7,
 		case: 1.4,
 		table: 1.4,
@@ -58,12 +59,27 @@
 	let body: HTMLElement;
 	function fit() {
 		if (!root || !body) return;
+		// Las entradas animadas (`rise`, `popin`…) desplazan los elementos mientras corren, y
+		// ese desplazamiento cuenta como desborde. Se mide con las animaciones en su estado
+		// final y luego se devuelven a donde iban, sin reiniciarlas.
+		const anims = typeof root.getAnimations === 'function' ? root.getAnimations({ subtree: true }) : [];
+		const times = anims.map((a) => a.currentTime);
+		for (const a of anims) {
+			try {
+				a.finish();
+			} catch {
+				// Animaciones infinitas no se pueden terminar: no desplazan el contenido.
+			}
+		}
 		let s = START[stage] ?? 1;
 		root.style.setProperty('--s', String(s));
 		while (s > 0.5 && (body.scrollHeight > body.clientHeight + 1 || body.scrollWidth > body.clientWidth + 1)) {
 			s = Math.round((s - 0.04) * 100) / 100;
 			root.style.setProperty('--s', String(s));
 		}
+		anims.forEach((a, i) => {
+			if (times[i] !== null) a.currentTime = times[i];
+		});
 	}
 	$effect(() => {
 		// Reajusta cada vez que cambia la vista (etapa, respuestas, revelación…).
@@ -114,6 +130,30 @@
 					</div>
 				</div>
 			</div>
+		{:else if stage === 'intro' && view.intro}
+			{#key view.intro.slide.id}
+				{@const sl = view.intro.slide}
+				<div class="col intro-head">
+					<span class="eyebrow rise">{sl.section} · {view.intro.index + 1} de {view.intro.total}</span>
+					<h1 class="rise" style="--d:.1s">{sl.title}</h1>
+					{#if sl.lead}<p class="lead rise" style="--d:.2s">{sl.lead}</p>{/if}
+				</div>
+				<div class="icards n{sl.items.length}">
+					{#each sl.items as it, i (it.id)}
+						<div class="icard rise" style="--d:{0.35 + i * 0.12}s">
+							<span class="it">{it.title}</span>
+							<span class="is">{it.summary}</span>
+							{#if it.children?.length}
+								<span class="games">{it.children.map((g: any) => g.title).join(' · ')}</span>
+							{/if}
+						</div>
+					{/each}
+				</div>
+				<div class="intro-foot rise" style="--d:.9s">
+					<span class="phone">Exploren los detalles en su celular</span>
+					{#if sl.footnote}<span class="fnote">{sl.footnote}</span>{/if}
+				</div>
+			{/key}
 		{:else if stage === 'ficha'}
 			<div class="row grow">
 				<div class="col main">
@@ -399,6 +439,64 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.3em;
+	}
+	.intro-head {
+		gap: 0.8cqw;
+	}
+	.icards {
+		/* No se encoge por debajo de su contenido: si no cabe, el autoajuste baja la letra. */
+		flex: 1 0 auto;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.6cqw;
+		align-content: center;
+	}
+	.icards.n4 {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.icard {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45em;
+		background: var(--panel);
+		border: 1px solid var(--line);
+		border-top: 2px solid var(--brass);
+		border-radius: 0.8cqw;
+		padding: 1.4cqw 1.6cqw;
+	}
+	.icard .it {
+		font-family: var(--f-display);
+		font-weight: 600;
+		font-size: 1.2em;
+		line-height: 1.2;
+	}
+	.icard .is {
+		color: var(--muted);
+		line-height: 1.35;
+	}
+	.icard .games {
+		font-family: var(--f-mono);
+		font-size: 0.72em;
+		color: var(--brass-hi);
+		line-height: 1.5;
+	}
+	.intro-foot {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 3cqw;
+	}
+	.intro-foot .phone {
+		flex: none;
+		color: var(--brass-hi);
+		font-family: var(--f-mono);
+		font-size: 0.8em;
+		letter-spacing: 0.04em;
+	}
+	.intro-foot .fnote {
+		color: var(--faint);
+		font-size: 0.7em;
+		text-align: right;
 	}
 	.points {
 		margin: 0;

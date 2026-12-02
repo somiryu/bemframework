@@ -122,6 +122,327 @@ export const CLOSING = {
 	}
 };
 
+// ─── Pantallas de entrada (Contexto e Investigación) ─────────────────────────
+// Van entre el lobby y la ficha. Especificación: docs/taller_puerto_eco_intro_spec.md.
+// Reglas: nada de evidencia de efectividad (es la revelación de E3 y E5), nada sobre
+// The Guardian ni Community Notes (E1 y E4) y nada que haga dudar de los estudios
+// (el Expediente 0 viene justo después). Los textos se copian tal cual de la spec.
+
+export interface IntroItem {
+	id: string;
+	/** Encabezado del acordeón. */
+	title: string;
+	/** Una línea, visible con el acordeón cerrado. */
+	summary: string;
+	/** Al abrir. */
+	body?: ScreenBlock[];
+	/** «Para mirar como diseñador»: una línea al abrir. */
+	lens?: string;
+	/** Acordeones anidados (los juegos dentro de un rol). */
+	children?: IntroItem[];
+	/** Línea pequeña: autor, año, formato. */
+	meta?: string;
+	/** Solo enlaces verificados. */
+	link?: string;
+}
+
+export interface IntroSlide {
+	id: string;
+	section: 'Contexto' | 'Investigación';
+	title: string;
+	lead?: string;
+	items: IntroItem[];
+	/** Fuente o nota, en letra pequeña. */
+	footnote?: string;
+}
+
+const p = (text: string): ScreenBlock[] => [{ type: 'p', text }];
+
+const FAKE_NEWS_CARDS_META = 'Universidad de Cambridge · 2018 · papel, en grupo';
+
+export const INTRO_SLIDES: IntroSlide[] = [
+	{
+		id: 'tres-ideas',
+		section: 'Contexto',
+		title: 'Tres ideas para esta hora',
+		lead: 'Antes de jugar, tres ideas que van a atravesar todo el taller.',
+		items: [
+			{
+				id: 'no-es-premiar',
+				title: 'Gamificar no es premiar',
+				summary: 'Es diseñar decisiones, feedback y un lugar seguro para equivocarse.',
+				body: p(
+					'Puntos, medallas y rankings son el lenguaje de un sistema, no su propósito. Si un sistema funciona igual sin los puntos, los puntos sobran. Si deja de funcionar al quitarlos, el problema no eran los puntos. Lo que mueve a alguien a seguir es una decisión que le importa, una consecuencia que puede ver y la posibilidad de equivocarse sin quedar expuesto.'
+				)
+			},
+			{
+				id: 'no-es-un-juego',
+				title: 'Gamificar no es hacer un juego',
+				summary: 'Casi siempre es meter mecánicas en algo que ya existe.',
+				body: p(
+					'Una sección, un canal de WhatsApp, un programa de radio o una comunidad de lectores pueden pedirle al público que decida, prediga o colabore, y devolverle algo a cambio. Un juego aparte tiene sentido cuando hay un proyecto que lo sostiene con distribución, recursos y continuidad. Sin eso, se juega una vez y se olvida.'
+				)
+			},
+			{
+				id: 'cerebro-en-contra',
+				title: 'El cerebro juega en contra',
+				summary: 'También el de quien diseña.',
+				body: p(
+					'Tendemos a creer que los demás se comportan como nosotros, que una buena explicación basta para cambiar una conducta y que lo que funcionó una vez funcionará siempre. Hoy van a predecir lo que hace la gente, y van a fallar. Así se descubre cómo funciona un sistema antes de construirlo.'
+				)
+			}
+		]
+	},
+	{
+		id: 'como-se-juega',
+		section: 'Contexto',
+		title: 'Cómo se juega',
+		lead: 'Ustedes son la Mesa de Diseño de Puerto Eco. Cada expediente se juega en cuatro pasos.',
+		items: [
+			{
+				id: 'apostar',
+				title: 'Apostar',
+				summary: 'Antes de elegir, apuesta cómo se van a repartir los demás.',
+				body: p(
+					'En el celular reparten porcentajes entre las opciones: cuánta gente creen que elegirá cada una. A veces la apuesta es sobre esta sala; otras, sobre las personas de un estudio. No tiene que sumar 100.'
+				)
+			},
+			{
+				id: 'elegir',
+				title: 'Elegir',
+				summary: 'Escoge la opción que tomarías como parte de la Mesa.',
+				body: p('El voto es anónimo. Nadie ve qué eligió cada quien, solo el reparto de la sala.')
+			},
+			{
+				id: 'ver-la-realidad',
+				title: 'Ver la realidad',
+				summary: 'Comparamos lo que apostaron con lo que pasó.',
+				body: p(
+					'La pantalla muestra el reparto real junto al de las apuestas. Cada quien ve en su celular, en privado, qué tan cerca quedó. No hay puntajes ni ranking.'
+				)
+			},
+			{
+				id: 'llevarlo',
+				title: 'Llevarlo a su proyecto',
+				summary: 'Su mesa marca una casilla del canvas.',
+				body: p(
+					'Después de cada expediente, la mesa deja Puerto Eco y piensa en su proyecto real. Discuten y marcan una sola casilla del bloque que corresponde. Todas las casillas son válidas: cuál conviene depende de su proyecto.'
+				)
+			}
+		],
+		footnote: 'La sala elige el orden de los expedientes. Terminamos donde alcancemos.'
+	},
+	{
+		id: 'lo-que-ya-existe',
+		section: 'Investigación',
+		title: 'Lo que ya existe',
+		lead: 'Antes de diseñar, la Mesa revisó qué se ha hecho con juegos contra la desinformación.',
+		items: [
+			{
+				id: 'mas-de-50',
+				title: 'Hay más de 50 juegos estudiados',
+				summary: 'Una revisión de 2026 mapeó 54 juegos de alfabetización contra la desinformación.',
+				body: p(
+					'Vienen de universidades, medios, verificadores y gobiernos. Algunos se evaluaron con experimentos y otros no. Muchos son cortos, gratuitos y se juegan en el navegador.'
+				)
+			},
+			{
+				id: 'verificar',
+				title: 'La mayoría pone a verificar',
+				summary: 'Cerca de 4 de cada 10 son juegos de verificación.',
+				body: p(
+					'El 42,6 % de los juegos revisados le pide al jugador distinguir lo verdadero de lo falso o seguir pasos de verificación. El resto se reparte entre historias con decisiones estratégicas, simulaciones de redes sociales, juegos sobre sistemas y poder, e inmersión en un rol.'
+				)
+			},
+			{
+				id: 'en-grupo',
+				title: 'Casi nadie juega en grupo',
+				summary: 'La gran mayoría son de un solo jugador.',
+				body: p(
+					'De los 54 juegos, solo 10 son competitivos entre personas y 3 cooperativos. Jugar en grupo, que es como se mueve la información en una comunidad o en una redacción, es lo menos explorado.'
+				)
+			}
+		],
+		footnote:
+			'Fuente: Abed et al. (2026), The Landscape of Misinformation Literacy Games: A Systematic Mapping Review, arXiv:2609.13162.'
+	},
+	{
+		id: 'cuatro-roles',
+		section: 'Investigación',
+		title: 'Cuatro roles para el jugador',
+		lead: 'Lo que más distingue a estos juegos no es el tema sino el papel que le dan al jugador. Estos cuatro roles son las opciones del bloque 3 de su canvas.',
+		items: [
+			{
+				id: 'crear',
+				title: 'Crear',
+				summary: 'El jugador fabrica el engaño para entender cómo funciona.',
+				body: p(
+					'Se llama inoculación activa: igual que una vacuna expone a una versión debilitada del virus, el juego expone a una versión controlada de las técnicas de manipulación. Para reconocer una trampa, primero hay que aprender a hacerla.'
+				),
+				children: [
+					{
+						id: 'bad-news',
+						title: 'Bad News',
+						meta: 'Universidad de Cambridge y DROG · 2018 · web · unos 15 min',
+						summary: 'De usuario anónimo a magnate de las noticias falsas.',
+						body: p(
+							'Empiezas como un usuario anónimo de redes y terminas dirigiendo un medio de noticias falsas. Ganas seguidores con seis técnicas, cada una con una insignia: suplantar personas, apelar a emociones, polarizar, difundir conspiraciones, desacreditar a quien te critica y trolear. Tienes que crecer sin perder tu medidor de credibilidad.'
+						),
+						lens: 'el medidor de credibilidad obliga a engañar con cuidado, no a lo loco.',
+						link: 'https://www.getbadnews.com'
+					},
+					{
+						id: 'harmony-square',
+						title: 'Harmony Square',
+						meta: 'Universidad de Cambridge · 2020 · web · 4 niveles',
+						summary: 'Saboteas las elecciones de un pueblo tranquilo.',
+						body: p(
+							'Te contratan como «Director de Desinformación» de un pueblo pacífico en época de elecciones. Tu trabajo es dividir a los vecinos con cinco técnicas de manipulación política hasta enfrentarlos. El foco no es la mentira suelta sino la polarización: cómo la desinformación vuelve hostil a un grupo contra otro.'
+						),
+						lens: 'un territorio pequeño y un conflicto local, como Puerto Eco.',
+						link: 'https://harmonysquare.game'
+					},
+					{
+						id: 'go-viral',
+						title: 'Go Viral!',
+						meta: 'Universidad de Cambridge, Gobierno del Reino Unido y OMS · 2020 · web · 5–7 min',
+						summary: 'La versión corta, atada a una crisis: la pandemia.',
+						body: p(
+							'En pocos minutos te pones en los zapatos de quien difunde noticias falsas sobre el COVID-19 y buscas sembrar pánico en redes. Es la misma idea de Bad News, comprimida y enfocada en un tema urgente.'
+						),
+						lens: 'el formato se puede acortar y amarrar a la crisis del momento.'
+					},
+					{
+						id: 'fake-it',
+						title: 'Fake It To Make It',
+						meta: 'Amanda Warner · 2017 · web',
+						summary: 'Ganas dinero con un sitio de noticias falsas.',
+						body: p(
+							'Montas un sitio, copias y republicas noticias, creas cuentas falsas y eliges a qué grupos apuntar para atraer tráfico. Un contador te muestra cuánta atención y cuánto dinero de publicidad llevas. Se inspiró en los jóvenes que se lucraron con noticias falsas durante la elección de Estados Unidos de 2016.'
+						),
+						lens: 'es el único que muestra la economía de la desinformación, no solo sus técnicas.'
+					},
+					{
+						id: 'cranky-uncle',
+						title: 'Cranky Uncle',
+						meta: 'John Cook · app y web',
+						summary: 'Un tío cascarrabias te enseña a negar la ciencia.',
+						body: p(
+							'Una caricatura del negacionista científico hace de mentor y te explica 14 técnicas, desde los falsos expertos hasta escoger solo los datos que convienen. Usa humor y caricaturas. Nació sobre el cambio climático y luego tuvo una versión sobre vacunas.'
+						),
+						lens: 'el humor baja la defensa de quien se siente atacado en sus creencias.',
+						link: 'https://crankyuncle.com'
+					},
+					{
+						id: 'fake-news-game',
+						title: 'El juego de cartas original (Fake News Game)',
+						meta: FAKE_NEWS_CARDS_META,
+						summary: 'El antecedente analógico de Bad News.',
+						body: p(
+							'En grupos, los participantes escribían una noticia engañosa sobre un tema polémico, cada uno desde el papel de un tipo distinto de productor de desinformación. Se probó en un colegio público antes de existir la versión web.'
+						),
+						lens: 'la inoculación también funciona con papel, lápiz y conversación.'
+					}
+				]
+			},
+			{
+				id: 'investigar',
+				title: 'Investigar',
+				summary: 'El jugador verifica: distingue lo real de lo falso.',
+				body: p(
+					'Es el rol más común. Bien diseñado, enseña un procedimiento; mal diseñado, se vuelve un examen de verdadero o falso.'
+				),
+				children: [
+					{
+						id: 'sala-de-escape',
+						title: 'Sala de escape de Chequeado',
+						meta: 'Chequeado (Argentina) · web',
+						summary: 'Primer día en una redacción de verificación.',
+						body: p(
+							'Uno de los chequeadores más reconocidos no está y a ti, recién llegado, te ponen a prueba con tu primer chequeo. Cada acertijo es un paso del método de ocho pasos que usa Chequeado para desmentir desinformación viral. Fue pensado para estudiantes de periodismo y comunicadores.'
+						),
+						lens: 'convierte un método de la redacción en acertijos, sin inventar contenido nuevo.',
+						link: 'https://chequeado.com/saladeescape'
+					},
+					{
+						id: 'factitious',
+						title: 'Factitious',
+						meta: 'American University Game Lab · 2017 · web',
+						summary: 'Deslizas como en Tinder: real o falso.',
+						body: p(
+							'Lees fragmentos de noticias y deslizas a la derecha si crees que son reales y a la izquierda si crees que son falsas. Después de cada una, el juego te dice si acertaste y te muestra pistas: si la nota cita fuentes que se pueden revisar o si trae citas directas.'
+						),
+						lens: 'el feedback explica por qué, no solo si acertaste.'
+					},
+					{
+						id: 'fakey',
+						title: 'Fakey',
+						meta: 'Universidad de Indiana · web y app',
+						summary: 'Un feed de redes donde compartes, das «me gusta» o verificas.',
+						body: p(
+							'Simula un muro de redes sociales que mezcla noticias de medios reconocidos con contenido engañoso. Ganas puntos cuando compartes o das «me gusta» a fuentes confiables y cuando verificas las dudosas.'
+						),
+						lens: 'suma puntos en ambos sentidos: por confiar en lo confiable y por dudar de lo dudoso.',
+						link: 'https://fakey.osome.iu.edu'
+					}
+				]
+			},
+			{
+				id: 'decidir',
+				title: 'Decidir',
+				summary: 'El jugador decide bajo presión y ve las consecuencias.',
+				body: p(
+					'No se trata de encontrar la respuesta correcta sino de elegir entre dos cosas valiosas que chocan, como ser rápido y ser preciso.'
+				),
+				children: [
+					{
+						id: 'ireporter',
+						title: 'BBC iReporter',
+						meta: 'BBC y Aardman · 2018 · web · para jóvenes de 11 a 18 años',
+						summary: 'Tu primer día como periodista, en medio de una noticia de última hora.',
+						body: p(
+							'Es un «elige tu propia aventura»: decides qué fuentes, declaraciones, comentarios y fotos merecen confianza, y qué se publica, qué se verifica y qué se descarta. Tres barras te califican todo el tiempo: precisión, impacto y velocidad. Ir rápido sube unas y puede tumbar otras.'
+						),
+						lens: 'las tres barras hacen visible el dilema real de una redacción.'
+					}
+				]
+			},
+			{
+				id: 'colaborar',
+				title: 'Colaborar',
+				summary: 'El jugador trabaja con otros y decide en grupo.',
+				body: p(
+					'Es el rol menos explorado en los juegos y, a la vez, el más parecido a cómo trabajan una redacción o una comunidad de verificación.'
+				),
+				children: [
+					{
+						id: 'verso-al-mazo',
+						title: 'Verso al Mazo',
+						meta: 'Chequeado, dentro del proyecto Reverso · juego de mesa',
+						summary: 'Un juego de mesa que usaron cientos de periodistas en Argentina.',
+						body: p(
+							'Lo jugaron más de 300 periodistas de todo el país. Con él aprendieron a usar herramientas digitales para verificar imágenes y a reconocer los tipos más comunes de desinformación electoral.'
+						),
+						lens: 'fue pensado para periodistas y se juega en grupo, como su taller.'
+					},
+					{
+						id: 'fake-news-game-grupo',
+						title: 'El juego de cartas original (Fake News Game)',
+						meta: FAKE_NEWS_CARDS_META,
+						summary: 'También aparece en «Crear»: se jugaba en equipo.',
+						body: p(
+							'Los participantes escribían juntos la noticia engañosa, cada uno con un papel distinto, y discutían cómo hacerla creíble.'
+						),
+						lens: 'un mismo juego puede combinar roles.'
+					}
+				]
+			}
+		],
+		footnote:
+			'Los roles se basan en la clasificación de Abed et al. (2026). Los enlaces llevan a los juegos que siguen disponibles.'
+	}
+];
+
 // ─── Casos ──────────────────────────────────────────────────────────────────
 
 export const CASES: PECase[] = [

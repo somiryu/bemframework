@@ -35,6 +35,7 @@
 
 	const STAGE: Record<string, string> = {
 		lobby: 'Entrada',
+		intro: 'Contexto',
 		ficha: 'Ficha de Puerto Eco',
 		case: 'El caso',
 		table: 'Discusión en mesa',
@@ -54,7 +55,9 @@
 	const nextLabel = $derived.by(() => {
 		switch (view.stage) {
 			case 'lobby':
-				return 'Abrir la ficha';
+				return 'Abrir el contexto';
+			case 'intro':
+				return view.intro && view.intro.index < view.intro.total - 1 ? 'Siguiente pantalla' : 'Abrir la ficha';
 			case 'ficha':
 				return 'Abrir el Expediente 0';
 			case 'case':
@@ -146,7 +149,11 @@
 		<div class="left">
 			<span class="brand">La Mesa de Puerto Eco</span>
 			<span class="pill">Sala <b>{code}</b></span>
-			<span class="pill">{STAGE[view.stage]}</span>
+			<span class="pill"
+				>{view.stage === 'intro' && view.intro
+					? `${view.intro.slide.section} · ${view.intro.index + 1} de ${view.intro.total}`
+					: STAGE[view.stage]}</span
+			>
 			<span class="pill"><b>{view.participantCount}</b> personas</span>
 			{#if view.stage === 'bet'}
 				<span class="pill"><b>{view.betCount}</b> apuestas</span>

@@ -36,6 +36,7 @@
 
 	const PE_STAGES: Record<string, string> = {
 		lobby: 'Entrada',
+		intro: 'Contexto',
 		ficha: 'Ficha',
 		table: 'Mesa',
 		bet: 'Apuesta',

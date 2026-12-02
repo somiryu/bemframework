@@ -18,12 +18,14 @@ import {
 	ELECTIVE_CASES,
 	FIXED_CASES,
 	HYPER_CHECK,
+	INTRO_SLIDES,
 	PUERTO_ECO_FICHA,
 	type PECase
 } from '$lib/content/talleres/puertoEco';
 
 export const STAGES = [
 	'lobby',
+	'intro', // pantallas de contexto e investigación (introIndex)
 	'ficha',
 	'case', // la sala lee el caso (sin opciones)
 	'table',
@@ -47,6 +49,8 @@ export interface PEState {
 	caseId: string | null;
 	played: string[];
 	menuRound: number;
+	/** Pantalla de entrada en curso (etapa `intro`). */
+	introIndex: number;
 	timer: { endsAt: number } | null;
 	/** Se incrementa en cada cambio de etapa: evita el doble avance (doble clic, dos facilitadores). */
 	seq: number;
@@ -65,7 +69,16 @@ export class PEInputError extends Error {
 }
 
 export function initialState(): PEState {
-	return { stage: 'lobby', caseId: null, played: [], menuRound: 0, timer: null, seq: 0, stageAt: 0 };
+	return {
+		stage: 'lobby',
+		caseId: null,
+		played: [],
+		menuRound: 0,
+		introIndex: 0,
+		timer: null,
+		seq: 0,
+		stageAt: 0
+	};
 }
 
 export function normalizePEState(raw: any): PEState {
@@ -82,6 +95,11 @@ export function normalizePEState(raw: any): PEState {
 			? raw.played.filter((id: unknown) => typeof id === 'string' && CASE_BY_ID.has(id))
 			: [],
 		menuRound: Number.isInteger(raw.menuRound) && raw.menuRound >= 0 ? raw.menuRound : 0,
+		// Salas creadas antes de las pantallas de entrada no traen introIndex.
+		introIndex:
+			Number.isInteger(raw.introIndex) && raw.introIndex >= 0 && raw.introIndex < INTRO_SLIDES.length
+				? raw.introIndex
+				: 0,
 		timer:
 			raw.timer && Number.isFinite(raw.timer.endsAt) ? { endsAt: Number(raw.timer.endsAt) } : null,
 		seq: Number.isInteger(raw.seq) ? raw.seq : 0,
@@ -168,7 +186,8 @@ export function advance(
 	const c = currentCase(state);
 
 	if (action.to === 'final') {
-		if (state.stage === 'lobby') throw new PEInputError(409, 'Abre primero la ficha de Puerto Eco.');
+		if (state.stage === 'lobby' || state.stage === 'intro')
+			throw new PEInputError(409, 'Abre primero la ficha de Puerto Eco.');
 		if (['closing', 'closingWall', 'end'].includes(state.stage)) return state;
 		return enter(state, 'closing', null);
 	}
@@ -189,7 +208,13 @@ export function advance(
 	if (action.to === 'next') {
 		switch (state.stage) {
 			case 'lobby':
-				return enter(state, 'ficha', null);
+				return INTRO_SLIDES.length
+					? enter({ ...state, introIndex: 0 }, 'intro', null)
+					: enter(state, 'ficha', null);
+			case 'intro':
+				return state.introIndex < INTRO_SLIDES.length - 1
+					? enter({ ...state, introIndex: state.introIndex + 1 }, 'intro', null)
+					: enter(state, 'ficha', null);
 			case 'ficha': {
 				const first = nextFixed(state);
 				return first ? enterCase(state, first) : enter(state, 'menu', null);
@@ -236,8 +261,14 @@ export function advance(
 	switch (state.stage) {
 		case 'lobby':
 			return state;
+		case 'intro':
+			return state.introIndex > 0
+				? enter({ ...state, introIndex: state.introIndex - 1 }, 'intro', null)
+				: enter(state, 'lobby', null);
 		case 'ficha':
-			return enter(state, 'lobby', null);
+			return INTRO_SLIDES.length
+				? enter({ ...state, introIndex: INTRO_SLIDES.length - 1 }, 'intro', null)
+				: enter(state, 'lobby', null);
 		case 'case':
 			return c ? beforeCase(state, c) : state;
 		case 'table':
@@ -534,6 +565,13 @@ async function buildView(
 	};
 
 	if (stage === 'ficha') view.ficha = PUERTO_ECO_FICHA;
+	if (stage === 'intro') {
+		view.intro = {
+			index: state.introIndex,
+			total: INTRO_SLIDES.length,
+			slide: INTRO_SLIDES[state.introIndex]
+		};
+	}
 
 	if (c && inCase) view.case = publicCase(c);
 
@@ -652,7 +690,7 @@ async function buildView(
 				answer: stage === 'bet' ? answered.has(p.id) : undefined
 			}));
 		}
-		view.canFinish = !['lobby', 'closing', 'closingWall', 'end'].includes(stage);
+		view.canFinish = !['lobby', 'intro', 'closing', 'closingWall', 'end'].includes(stage);
 	}
 
 	return view;
