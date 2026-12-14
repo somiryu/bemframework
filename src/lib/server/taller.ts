@@ -16,6 +16,7 @@ import { db } from '$lib/server/db';
 import { SLIDES, CASES, type TallerView } from '$lib/content/talleres/quienTieneLaCabeza';
 import { WORKSHOP_ID as SALA_ID } from '$lib/content/talleres/salaDeCrisis';
 import { WORKSHOP_ID as PE_ID } from '$lib/content/talleres/puertoEco';
+import { WORKSHOP_ID as PLAZA_ID } from '$lib/content/talleres/epcPlaza';
 
 export const PARTICIPANT_COOKIE = 'taller_pid';
 export const COHOST_COOKIE = 'taller_cohost';
@@ -68,7 +69,8 @@ export async function getSession(code: string): Promise<TallerSession | null> {
 	if (!data) return null;
 	// «Sala de Crisis» tiene su propio estado (salaDeCrisis.ts normaliza el suyo).
 	// «La Mesa de Puerto Eco» también (puertoEco.ts).
-	if (data.workshop === SALA_ID || data.workshop === PE_ID) return data as TallerSession;
+	if (data.workshop === SALA_ID || data.workshop === PE_ID || data.workshop === PLAZA_ID)
+		return data as TallerSession;
 	return { ...data, state: normalizeState(data.state) };
 }
 

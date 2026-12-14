@@ -12,6 +12,8 @@ import { buildHostView, normalizeSalaState } from '$lib/server/salaDeCrisis';
 import { qrSvg, salaJoinUrl } from '$lib/server/qr';
 import { WORKSHOP_ID as PE_ID, CLOSING as PE_CLOSING } from '$lib/content/talleres/puertoEco';
 import { buildHostView as buildPEHostView, normalizePEState } from '$lib/server/puertoEco';
+import { WORKSHOP_ID as PLAZA_ID, CONTACT as PLAZA_CONTACT } from '$lib/content/talleres/epcPlaza';
+import { buildHostView as buildPlazaHostView, normalizePlazaState } from '$lib/server/epcPlaza';
 
 export const load: PageServerLoad = async ({ params, cookies, url }) => {
 	const code = normalizeCode(params.code);
@@ -24,6 +26,7 @@ export const load: PageServerLoad = async ({ params, cookies, url }) => {
 	// facilitator signs in from /taller instead).
 	const isSala = session.workshop === SALA_ID;
 	const isPE = session.workshop === PE_ID;
+	const isPlaza = session.workshop === PLAZA_ID;
 	if (!role)
 		return {
 			code,
@@ -35,6 +38,8 @@ export const load: PageServerLoad = async ({ params, cookies, url }) => {
 			peView: null,
 			isSala,
 			isPE,
+			isPlaza,
+			plazaView: null,
 			joinUrl: '',
 			qr: ''
 		};
@@ -46,14 +51,20 @@ export const load: PageServerLoad = async ({ params, cookies, url }) => {
 		role,
 		isSala,
 		isPE,
+		isPlaza,
 		// Only the main facilitator ever sees the code itself.
 		hostCode: role === 'admin' ? session.host_code : null,
-		view: isSala || isPE ? null : await buildLiveView(session, null),
+		view: isSala || isPE || isPlaza ? null : await buildLiveView(session, null),
+		plazaView: isPlaza ? await buildPlazaHostView(session, normalizePlazaState(session.state)) : null,
 		salaView: isSala ? await buildHostView(session, normalizeSalaState(session.state)) : null,
 		joinUrl,
 		peView: isPE ? await buildPEHostView(session, normalizePEState(session.state)) : null,
-		qr: isSala || isPE ? await qrSvg(joinUrl) : '',
-		contactQr: isPE ? await qrSvg(PE_CLOSING.contact.url) : ''
+		qr: isSala || isPE || isPlaza ? await qrSvg(joinUrl, isPlaza) : '',
+		contactQr: isPE
+			? await qrSvg(PE_CLOSING.contact.url)
+			: isPlaza
+				? await qrSvg(PLAZA_CONTACT.url, true)
+				: ''
 	};
 };
 

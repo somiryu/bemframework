@@ -7,6 +7,9 @@
 	import SalaFonts from '$lib/components/sala/SalaFonts.svelte';
 	import '$lib/components/sala/sala.css';
 	import PEHost from '$lib/components/puertoEco/PEHost.svelte';
+	import PlazaHost from '$lib/components/plaza/PlazaHost.svelte';
+	import PlazaFonts from '$lib/components/plaza/PlazaFonts.svelte';
+	import '$lib/components/plaza/plaza.css';
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
@@ -30,6 +33,17 @@
 			joinUrl={data.joinUrl}
 		/>
 	</div>
+{:else if data.role && data.isPlaza && data.plazaView}
+	<PlazaFonts />
+	<PlazaHost
+		code={data.code}
+		initialView={data.plazaView}
+		role={data.role}
+		initialHostCode={data.hostCode}
+		qrSvg={data.qr}
+		joinUrl={data.joinUrl}
+		contactQr={data.contactQr}
+	/>
 {:else if data.role && data.isPE && data.peView}
 	<SalaFonts />
 	<div class="sala">

@@ -16,6 +16,8 @@ import { WORKSHOP_ID as SALA_ID } from '$lib/content/talleres/salaDeCrisis';
 import { salaGET, salaPOST } from '$lib/server/salaDeCrisisApi';
 import { WORKSHOP_ID as PE_ID } from '$lib/content/talleres/puertoEco';
 import { peGET, pePOST } from '$lib/server/puertoEcoApi';
+import { WORKSHOP_ID as PLAZA_ID } from '$lib/content/talleres/epcPlaza';
+import { plazaGET, plazaPOST } from '$lib/server/epcPlazaApi';
 
 // Polled by both views (and pinged over Supabase broadcast when available).
 // The response is the whole truth for the current slide — clients never
@@ -32,6 +34,11 @@ export const GET: RequestHandler = async ({ params, cookies, setHeaders, url }) 
 	if (session.workshop === PE_ID) {
 		const as = url.searchParams.get('as');
 		return peGET(session, cookies, as === 'projector' ? 'projector' : as === 'host' ? 'host' : null);
+	}
+
+	if (session.workshop === PLAZA_ID) {
+		const as = url.searchParams.get('as');
+		return plazaGET(session, cookies, as === 'projector' ? 'projector' : as === 'host' ? 'host' : null);
 	}
 
 	const participant = await getParticipant(cookies, code);
@@ -58,6 +65,7 @@ export const POST: RequestHandler = async ({ params, cookies, request }) => {
 
 	if (session.workshop === SALA_ID) return salaPOST(session, cookies, body);
 	if (session.workshop === PE_ID) return pePOST(session, cookies, body);
+	if (session.workshop === PLAZA_ID) return plazaPOST(session, cookies, body);
 
 	if (body?.type === 'answer') {
 		const participant = await getParticipant(cookies, code);

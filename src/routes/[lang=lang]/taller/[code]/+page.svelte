@@ -7,6 +7,9 @@
 	import Portrait from '$lib/components/sala/Portrait.svelte';
 	import '$lib/components/sala/sala.css';
 	import PEPlayer from '$lib/components/puertoEco/PEPlayer.svelte';
+	import PlazaPlayer from '$lib/components/plaza/PlazaPlayer.svelte';
+	import PlazaFonts from '$lib/components/plaza/PlazaFonts.svelte';
+	import '$lib/components/plaza/plaza.css';
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
@@ -18,7 +21,63 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-{#if data.workshop === 'sala'}
+{#if data.workshop === 'epc-plaza'}
+	<PlazaFonts />
+	{#if data.plazaView}
+		<PlazaPlayer code={data.code} initialView={data.plazaView} />
+	{:else}
+		<div class="pz pzjoin">
+			<form
+				method="POST"
+				action="?/join"
+				class="pzcard"
+				use:enhance={() => {
+					joining = true;
+					return async ({ update }) => {
+						await update();
+						joining = false;
+					};
+				}}
+			>
+				<img src="/taller/plaza/bem-logo.png" alt="BEM" class="pzlogo" />
+				<span class="pz-eyebrow">Room {data.code}</span>
+				<h1>Behavior Is a Symptom</h1>
+				<p class="pz-muted">Join with your email. No password, no account.</p>
+				<label for="pzemail" class="pz-eyebrow">Your email</label>
+				<input
+					id="pzemail"
+					name="email"
+					type="email"
+					class="pzfield"
+					autocomplete="email"
+					inputmode="email"
+					placeholder="name@company.com"
+					value={form?.email ?? ''}
+					required
+				/>
+				<label for="pzalias" class="pz-eyebrow">Nickname for the leaderboard (optional)</label>
+				<input
+					id="pzalias"
+					name="alias"
+					class="pzfield"
+					maxlength="24"
+					autocomplete="nickname"
+					placeholder="If empty, we use the first part of your email"
+					value={form?.alias ?? ''}
+				/>
+				<label class="pzoptin">
+					<input type="checkbox" name="optin" value="1" checked={form?.optin ?? false} />
+					<span>I'd like to hear more about gamification and stay in touch with Javier Velásquez (BEM framework).</span>
+				</label>
+				{#if form?.error}<p class="pzerr" role="alert">{form.error}</p>{/if}
+				<button class="pz-btn" type="submit" disabled={joining}>{joining ? 'Joining…' : 'Join the room'}</button>
+				<p class="pz-muted pzsmall">
+					Your email only keeps your answers during the session. The screen shows your nickname, never your email.
+				</p>
+			</form>
+		</div>
+	{/if}
+{:else if data.workshop === 'sala'}
 	<SalaFonts />
 	<div class="sala">
 		{#if data.salaView}
@@ -171,6 +230,70 @@
 {/if}
 
 <style>
+	.pzjoin {
+		min-height: 100dvh;
+		display: grid;
+		place-items: center;
+		padding: 24px 14px;
+		background:
+			radial-gradient(circle at 100% 0, var(--violet-tint), transparent 40%),
+			radial-gradient(circle at 0 100%, var(--green-tint), transparent 35%),
+			var(--bg);
+	}
+	.pzcard {
+		width: 100%;
+		max-width: 440px;
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 18px;
+		box-shadow: var(--shadow);
+		padding: 22px 18px;
+		display: grid;
+		gap: 10px;
+	}
+	.pzlogo {
+		width: 64px;
+	}
+	.pzcard h1 {
+		font-size: 26px;
+	}
+	.pzfield {
+		width: 100%;
+		font: inherit;
+		font-size: 16px;
+		padding: 12px;
+		border-radius: 10px;
+		border: 1.5px solid var(--line);
+		color: var(--ink);
+	}
+	.pzfield:focus {
+		outline: none;
+		border-color: var(--violet);
+	}
+	.pzoptin {
+		display: flex;
+		gap: 10px;
+		align-items: flex-start;
+		font-size: 14px;
+		line-height: 1.4;
+		cursor: pointer;
+	}
+	.pzoptin input {
+		width: 20px;
+		height: 20px;
+		margin: 1px 0 0;
+		flex: none;
+		accent-color: var(--violet);
+	}
+	.pzerr {
+		color: var(--red-ink);
+		background: var(--red-tint);
+		border-radius: 8px;
+		padding: 8px 10px;
+	}
+	.pzsmall {
+		font-size: 12px;
+	}
 	.sjoin {
 		max-width: 460px;
 		margin: 0 auto;

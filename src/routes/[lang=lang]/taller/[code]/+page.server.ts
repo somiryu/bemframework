@@ -20,6 +20,9 @@ import {
 	buildPlayerView as buildPEPlayerView,
 	normalizePEState
 } from '$lib/server/puertoEco';
+import { WORKSHOP_ID as PLAZA_ID } from '$lib/content/talleres/epcPlaza';
+import { getPlazaParticipant } from '$lib/server/epcPlazaApi';
+import { buildPlayerView as buildPlazaPlayerView, normalizePlazaState } from '$lib/server/epcPlaza';
 
 export const load: PageServerLoad = async ({ params, cookies }) => {
 	const code = normalizeCode(params.code);
@@ -27,6 +30,20 @@ export const load: PageServerLoad = async ({ params, cookies }) => {
 
 	const session = await getSession(code);
 	if (!session) throw redirect(303, `/${params.lang}/taller?sala=${encodeURIComponent(code)}`);
+
+	if (session.workshop === PLAZA_ID) {
+		const me = await getPlazaParticipant(cookies, code);
+		return {
+			workshop: 'epc-plaza' as const,
+			code,
+			title: session.title,
+			email: me?.email ?? null,
+			view: null,
+			salaView: null,
+			peView: null,
+			plazaView: me ? await buildPlazaPlayerView(session, normalizePlazaState(session.state), me) : null
+		};
+	}
 
 	if (session.workshop === PE_ID) {
 		const me = await getPEParticipant(cookies, code);
@@ -37,7 +54,8 @@ export const load: PageServerLoad = async ({ params, cookies }) => {
 			email: me?.email ?? null,
 			view: null,
 			salaView: null,
-			peView: me ? await buildPEPlayerView(session, normalizePEState(session.state), me) : null
+			peView: me ? await buildPEPlayerView(session, normalizePEState(session.state), me) : null,
+			plazaView: null
 		};
 	}
 
@@ -50,7 +68,8 @@ export const load: PageServerLoad = async ({ params, cookies }) => {
 			email: me?.email ?? null,
 			view: null,
 			salaView: me ? await buildPlayerView(session, normalizeSalaState(session.state), me) : null,
-			peView: null
+			peView: null,
+			plazaView: null
 		};
 	}
 
@@ -63,7 +82,8 @@ export const load: PageServerLoad = async ({ params, cookies }) => {
 			email: null,
 			view: null,
 			salaView: null,
-			peView: null
+			peView: null,
+			plazaView: null
 		};
 	}
 
@@ -74,7 +94,8 @@ export const load: PageServerLoad = async ({ params, cookies }) => {
 		email: participant.email as string,
 		view: await buildLiveView(session, participant.id),
 		salaView: null,
-		peView: null
+		peView: null,
+		plazaView: null
 	};
 };
 
@@ -89,7 +110,13 @@ export const actions: Actions = {
 		// Casilla opcional del login: solo se suscribe a quien la marca.
 		const optin = form.get('optin') === '1';
 
-		if (!isValidEmail(email)) return fail(400, { error: 'Escribe un email válido.', email, alias, optin });
+		if (!isValidEmail(email))
+			return fail(400, {
+				error: params.lang === 'en' ? 'Enter a valid email.' : 'Escribe un email válido.',
+				email,
+				alias,
+				optin
+			});
 
 		const session = await getSession(code);
 		if (!session) return fail(404, { error: 'Esta sala ya no existe.', email, alias, optin });
@@ -101,6 +128,9 @@ export const actions: Actions = {
 		const id = await joinSession(cookies, code, email);
 		if (!id) return fail(500, { error: 'No pudimos registrarte. Intenta de nuevo.', email, alias, optin });
 		if (isSala) await db.from('taller_participants').update({ alias }).eq('id', id);
+		// EPC: the nickname is optional; without one the leaderboard shows the email's username.
+		if (session.workshop === PLAZA_ID)
+			await db.from('taller_participants').update({ alias: alias || null }).eq('id', id);
 		// Consentimiento de la casilla del login. Va a `newsletter_subscribers`, que no
 		// depende de la sala (reiniciarla no lo borra), y además al CSV de la sala.
 		if (optin) {

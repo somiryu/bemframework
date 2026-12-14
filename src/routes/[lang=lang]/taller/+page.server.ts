@@ -14,6 +14,11 @@ import {
 } from '$lib/content/talleres/puertoEco';
 import { initialState as peInitialState, normalizePEState } from '$lib/server/puertoEco';
 import {
+	WORKSHOP_ID as PLAZA_ID,
+	WORKSHOP_TITLE as PLAZA_TITLE
+} from '$lib/content/talleres/epcPlaza';
+import { initialState as plazaInitialState, normalizePlazaState } from '$lib/server/epcPlaza';
+import {
 	getHostEmail,
 	getSession,
 	normalizeCode,
@@ -37,7 +42,9 @@ export const load: PageServerLoad = async ({ cookies, url }) => {
 				? { ...s, state: normalizeSalaState(s.state) }
 				: s.workshop === PE_ID
 					? { ...s, state: normalizePEState(s.state) }
-					: { ...s, state: normalizeState(s.state) }
+					: s.workshop === PLAZA_ID
+						? { ...s, state: normalizePlazaState(s.state) }
+						: { ...s, state: normalizeState(s.state) }
 		);
 	}
 
@@ -102,10 +109,17 @@ export const actions: Actions = {
 
 		const form = await request.formData();
 		const picked = form.get('workshop');
-		const workshop = picked === SALA_ID ? SALA_ID : picked === PE_ID ? PE_ID : WORKSHOP_ID;
+		const workshop =
+			picked === SALA_ID ? SALA_ID : picked === PE_ID ? PE_ID : picked === PLAZA_ID ? PLAZA_ID : WORKSHOP_ID;
 		const title =
 			((form.get('title') as string) || '').trim() ||
-			(workshop === SALA_ID ? SALA_TITLE : workshop === PE_ID ? PE_TITLE : WORKSHOP_TITLE);
+			(workshop === SALA_ID
+				? SALA_TITLE
+				: workshop === PE_ID
+					? PE_TITLE
+					: workshop === PLAZA_ID
+						? PLAZA_TITLE
+						: WORKSHOP_TITLE);
 		let code = normalizeCode((form.get('code') as string) || '');
 
 		if (code) {
@@ -130,12 +144,14 @@ export const actions: Actions = {
 					? initialState()
 					: workshop === PE_ID
 						? peInitialState()
-						: { step: 0, phase: 'vote' },
+						: workshop === PLAZA_ID
+							? plazaInitialState()
+							: { step: 0, phase: 'vote' },
 			created_by: hostEmail
 		});
 		if (error) return fail(500, { createError: `No se pudo crear la sala: ${error.message}` });
 
-		throw redirect(303, `/${params.lang}/taller/${code}/facilitador`);
+		throw redirect(303, `/${workshop === PLAZA_ID ? 'en' : params.lang}/taller/${code}/facilitador`);
 	},
 
 	hostLogout: async ({ cookies }) => {

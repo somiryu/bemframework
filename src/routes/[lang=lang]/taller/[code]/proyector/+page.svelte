@@ -2,6 +2,9 @@
 	import { onMount } from 'svelte';
 	import SalaProjector from '$lib/components/sala/SalaProjector.svelte';
 	import PEProjector from '$lib/components/puertoEco/PEProjector.svelte';
+	import PlazaProjector from '$lib/components/plaza/PlazaProjector.svelte';
+	import PlazaFonts from '$lib/components/plaza/PlazaFonts.svelte';
+	import '$lib/components/plaza/plaza.css';
 	import SalaFonts from '$lib/components/sala/SalaFonts.svelte';
 	import { createTallerLive } from '$lib/utils/tallerLive.svelte';
 	import '$lib/components/sala/sala.css';
@@ -10,7 +13,11 @@
 	let { data }: { data: PageData } = $props();
 
 	// svelte-ignore state_referenced_locally
-	const live = createTallerLive<any>(data.code, data.view, data.isPE ? 'projector' : 'host');
+	const live = createTallerLive<any>(
+		data.code,
+		data.view,
+		data.isPE || data.isPlaza ? 'projector' : 'host'
+	);
 	onMount(() => live.start());
 
 	let fs = $state(false);
@@ -35,9 +42,12 @@
 </svelte:head>
 
 <SalaFonts />
-<div class="sala screen">
+{#if data.isPlaza}<PlazaFonts />{/if}
+<div class="screen" class:sala={!data.isPlaza} class:plazabg={data.isPlaza}>
 	<div class="fit">
-		{#if data.isPE}
+		{#if data.isPlaza}
+			<PlazaProjector view={live.view} qrSvg={data.qr} joinUrl={data.joinUrl} contactQr={data.contactQr} />
+		{:else if data.isPE}
 			<PEProjector view={live.view} qrSvg={data.qr} joinUrl={data.joinUrl} contactQr={data.contactQr} />
 		{:else}
 			<SalaProjector view={live.view} qrSvg={data.qr} joinUrl={data.joinUrl} />
@@ -59,6 +69,9 @@
 	.fit {
 		width: min(100vw, calc(100vh * 16 / 9));
 		width: min(100vw, calc(100dvh * 16 / 9));
+	}
+	.plazabg {
+		background: #f6f5fa;
 	}
 	.fsbtn {
 		position: fixed;

@@ -7,6 +7,8 @@ import { WORKSHOP_ID as SALA_ID } from '$lib/content/talleres/salaDeCrisis';
 import { salaCsv } from '$lib/server/salaDeCrisis';
 import { WORKSHOP_ID as PE_ID } from '$lib/content/talleres/puertoEco';
 import { peCsv } from '$lib/server/puertoEco';
+import { WORKSHOP_ID as PLAZA_ID } from '$lib/content/talleres/epcPlaza';
+import { plazaCsv } from '$lib/server/epcPlaza';
 
 // Facilitator-only CSV with every answer — the raw material for the
 // «recetario» that goes out after the webinar.
@@ -23,6 +25,15 @@ export const GET: RequestHandler = async ({ params, cookies }) => {
 			headers: {
 				'content-type': 'text/csv; charset=utf-8',
 				'content-disposition': `attachment; filename="sala-de-crisis-${code}.csv"`
+			}
+		});
+	}
+
+	if (session.workshop === PLAZA_ID) {
+		return new Response('\uFEFF' + (await plazaCsv(session)), {
+			headers: {
+				'content-type': 'text/csv; charset=utf-8',
+				'content-disposition': `attachment; filename="behavior-is-a-symptom-${code}.csv"`
 			}
 		});
 	}

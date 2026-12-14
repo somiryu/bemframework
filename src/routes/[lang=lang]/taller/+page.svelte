@@ -11,6 +11,10 @@
 		WORKSHOP_ID as PE_ID,
 		WORKSHOP_TITLE as PE_TITLE
 	} from '$lib/content/talleres/puertoEco';
+	import {
+		WORKSHOP_ID as PLAZA_ID,
+		WORKSHOP_TITLE as PLAZA_TITLE
+	} from '$lib/content/talleres/epcPlaza';
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
@@ -52,7 +56,24 @@
 		end: 'Fin'
 	};
 
+	const PLAZA_STAGES: Record<string, string> = {
+		lobby: 'Entrada',
+		intro: 'Apertura',
+		situation: 'Situación',
+		choose: 'Apuesta y camino',
+		anticipate: 'Anticipa',
+		room: 'La sala y el podio',
+		cloud: 'Nube de palabras',
+		emerged: 'Qué emergió',
+		lens: 'La lente',
+		menu: 'Menú',
+		menuVote: 'Votación del menú',
+		closing: 'Cierre',
+		end: 'Fin'
+	};
+
 	function roomLabel(s: any) {
+		if (s.workshop === PLAZA_ID) return `${PLAZA_TITLE} · ${PLAZA_STAGES[s.state.stage] ?? ''}`;
 		if (s.workshop === PE_ID) return `${PE_TITLE} · ${PE_STAGES[s.state.stage] ?? ''}`;
 		if (s.workshop === SALA_ID) {
 			const round = ['vote', 'case', 'mirror', 'reveal'].includes(s.state.stage)
@@ -129,6 +150,7 @@
 							<option value="quien-tiene-la-cabeza">{WORKSHOP_TITLE}</option>
 							<option value={SALA_ID}>{SALA_TITLE}</option>
 							<option value={PE_ID}>{PE_TITLE}</option>
+							<option value={PLAZA_ID}>{PLAZA_TITLE} · EPC</option>
 						</select>
 					</label>
 					<div class="grid2">
@@ -162,10 +184,13 @@
 									>
 								</div>
 								<div class="links">
-									<a class="tl-btn" href="/{lang}/taller/{s.code}/facilitador">Controles</a>
-									{#if s.workshop === SALA_ID || s.workshop === PE_ID}<a
+									<a
+										class="tl-btn"
+										href="/{s.workshop === PLAZA_ID ? 'en' : lang}/taller/{s.code}/facilitador">Controles</a
+									>
+									{#if s.workshop === SALA_ID || s.workshop === PE_ID || s.workshop === PLAZA_ID}<a
 											class="tl-btn ghost"
-											href="/{lang}/taller/{s.code}/proyector"
+											href="/{s.workshop === PLAZA_ID ? 'en' : lang}/taller/{s.code}/proyector"
 											target="_blank"
 											rel="noopener">Proyector</a
 										>{/if}
