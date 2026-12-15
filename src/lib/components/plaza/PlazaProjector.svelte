@@ -240,7 +240,7 @@
 		{#if !['lobby', 'closing', 'end'].includes(view.stage) || onfullscreen}
 			<footer>
 				{#if !['lobby', 'closing', 'end'].includes(view.stage)}
-					<div class="join">
+					<div class="joinbar">
 						<div class="mini">{@html qrSvg}</div>
 						<span>Join: <b>{shortUrl}</b></span>
 					</div>
@@ -646,8 +646,7 @@
 		font-size: 0.65em;
 		color: var(--grey);
 	}
-	.join {
-		width: auto;
+	.joinbar {
 		display: flex;
 		align-items: center;
 		gap: 0.5em;
