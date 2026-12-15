@@ -647,6 +647,7 @@
 		color: var(--grey);
 	}
 	.join {
+		width: auto;
 		display: flex;
 		align-items: center;
 		gap: 0.5em;
@@ -672,6 +673,7 @@
 	.mini {
 		width: 3.2em;
 		height: 3.2em;
+		flex: none;
 	}
 	.mini :global(svg) {
 		width: 100%;
