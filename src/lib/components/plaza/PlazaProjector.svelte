@@ -356,6 +356,7 @@
 		width: 19em;
 		padding: 1.4em;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 0.5em;
 		justify-items: center;
 		text-align: center;
@@ -375,8 +376,9 @@
 	}
 	.url {
 		font-weight: 700;
-		font-size: 1.2em;
+		font-size: 1.05em;
 		color: var(--violet);
+		overflow-wrap: anywhere;
 	}
 	.join .pz-muted {
 		font-size: 0.75em;
