@@ -123,7 +123,7 @@ export function createTallerLive<T extends { state: { step: number; phase: strin
 		// answers with the full live view.
 		apply(seq, await res.json());
 		error = null;
-		ping(['answer', 'bet', 'hyper', 'menu', 'closing', 'path', 'anticipate'].includes(String(body.type)) ? 'answer' : 'state');
+		ping(['answer', 'bet', 'hyper', 'menu', 'closing', 'path', 'unlock'].includes(String(body.type)) ? 'answer' : 'state');
 		return true;
 	}
 

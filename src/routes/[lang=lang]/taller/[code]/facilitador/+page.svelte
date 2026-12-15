@@ -64,6 +64,35 @@
 		role={data.role}
 		initialHostCode={data.hostCode}
 	/>
+{:else if data.isPlaza}
+	<!-- Co-facilitator gate for the EPC room: BEM look, not the Uniandes slide frame. -->
+	<PlazaFonts />
+	<div class="pz pzgate">
+		<form method="POST" action="?/cohostLogin" class="pz-card" use:enhance>
+			<img src="/taller/plaza/bem-logo.png" alt="BEM" width="56" height="56" />
+			<span class="pz-eyebrow">Sala {data.code} · Facilitador</span>
+			<h1>Behavior Is a Symptom</h1>
+			<p class="pz-muted">
+				Escribe el código de co-facilitador que te dio el facilitador principal.
+			</p>
+			<label for="hostCode" class="pz-eyebrow">Código de co-facilitador</label>
+			<input
+				id="hostCode"
+				name="hostCode"
+				autocomplete="off"
+				autocapitalize="characters"
+				spellcheck="false"
+				placeholder="Ej.: K7M2QX9A"
+				required
+			/>
+			{#if form?.error}<p class="err">{form.error}</p>{/if}
+			<button class="pz-btn" type="submit">Entrar a los controles</button>
+			<p class="pz-muted small">
+				¿Eres el facilitador principal? <a href="/{lang}/taller?facilitador">Entra con tu cuenta</a
+				>.
+			</p>
+		</form>
+	</div>
 {:else}
 	<TallerFrame code={data.code} badge="Facilitador">
 		<div class="tl-stack gate">
@@ -93,6 +122,41 @@
 {/if}
 
 <style>
+	.pzgate {
+		min-height: 100dvh;
+		display: grid;
+		place-items: center;
+		padding: 1.5rem;
+		background: #f6f5fa;
+	}
+	.pzgate form {
+		width: min(26rem, 100%);
+		display: grid;
+		gap: 0.7rem;
+		padding: 1.6rem;
+	}
+	.pzgate h1 {
+		font-size: 1.6rem;
+	}
+	.pzgate input {
+		font: inherit;
+		font-size: 1.2rem;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		padding: 0.7rem 0.9rem;
+		border: 1px solid #e3e0ec;
+		border-radius: 0.7rem;
+	}
+	.pzgate .err {
+		color: #e9434b;
+	}
+	.pzgate .small {
+		font-size: 0.85rem;
+	}
+	.pzgate a {
+		color: #5e4e9d;
+	}
+
 	.gate {
 		max-width: 560px;
 		margin: 0 auto;

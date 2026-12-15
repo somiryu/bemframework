@@ -1,19 +1,24 @@
 <script lang="ts">
 	import Sketch from './Sketch.svelte';
+	import MeterMock from './MeterMock.svelte';
+	import TodayMock from './TodayMock.svelte';
 
 	// The case file's situation: context, what Plaza shows today and the symptoms.
 	let { c, compact = false }: { c: any; compact?: boolean } = $props();
 	const s = $derived(c.situation);
+	const label = (l: string | null) => (l ? l.replace(/^TODAY:\s*/i, 'Today · ') : 'Today');
 </script>
 
 <div class="sit" class:compact>
 	<div class="left">
 		<p class="intro">{s.intro}</p>
-		<Sketch
-			dense
-			lines={s.panel}
-			label={s.panelLabel ? s.panelLabel.replace(/^TODAY:\s*/i, 'Today · ') : 'Today'}
-		/>
+		{#if s.mock?.kind === 'meter'}
+			<MeterMock m={s.mock} label={label(s.panelLabel)} />
+		{:else if s.mock}
+			<TodayMock m={s.mock} label={label(s.panelLabel)} />
+		{:else}
+			<Sketch dense lines={s.panel} label={label(s.panelLabel)} />
+		{/if}
 	</div>
 	<div class="symptoms">
 		<span class="pz-eyebrow">The symptoms</span>
@@ -25,21 +30,6 @@
 		{/each}
 	</div>
 </div>
-{#if c.studies}
-	<div class="studies pz-card">
-		<span class="pz-eyebrow">What the studies say</span>
-		<h3>{c.studies.headline}</h3>
-		<p class="pz-muted src">{c.studies.source}</p>
-		<div class="items">
-			{#each c.studies.items as it (it.title)}
-				<div>
-					<b>{it.title}</b>
-					<p>{it.text}</p>
-				</div>
-			{/each}
-		</div>
-	</div>
-{/if}
 
 <style>
 	.sit {
@@ -84,20 +74,5 @@
 	.sy p {
 		font-size: 0.8em;
 		color: var(--ink);
-	}
-	.studies {
-		margin-top: 1em;
-		padding: 0.9em 1em;
-		display: grid;
-		gap: 0.4em;
-	}
-	.src {
-		font-size: 0.8em;
-	}
-	.items {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(12em, 1fr));
-		gap: 0.6em;
-		font-size: 0.85em;
 	}
 </style>

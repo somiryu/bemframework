@@ -1,6 +1,6 @@
 // Server for «Behavior Is a Symptom» (/taller with workshop = 'epc-plaza'), the EPC
 // talk. Content lives in $lib/content/talleres/epcPlaza.ts; this file holds room
-// state, answers, scores, the leaderboard and the word cloud. Answers go to
+// state, answers, BEM coins and the leaderboard. Answers go to
 // taller_responses through saveAnswer (no migration): the alias uses the optional
 // taller_participants.alias column added for Sala de Crisis.
 //
@@ -11,6 +11,7 @@ import { db } from '$lib/server/db';
 import { saveAnswer, slideRows, type TallerSession } from '$lib/server/taller';
 import {
 	BASE_POINTS,
+	BET_COINS,
 	CASES,
 	CASE_BY_ID,
 	CONTACT,
@@ -19,6 +20,9 @@ import {
 	MENU_CASES,
 	MONDAY,
 	OPENING_CASE,
+	PATH_COINS,
+	START_COINS,
+	UNLOCK_COST,
 	betPoints,
 	type PlazaCase
 } from '$lib/content/talleres/epcPlaza';
@@ -27,10 +31,8 @@ export const STAGES = [
 	'lobby',
 	'intro',
 	'situation',
-	'choose', // bet + path, each player at their own pace
-	'anticipate', // open text
-	'room', // the room's split, points and leaderboard
-	'cloud',
+	'choose', // bet + path (+ unlocks), each player at their own pace
+	'room', // the room's split, coins and leaderboard
 	'emerged',
 	'lens',
 	'menu',
@@ -47,15 +49,12 @@ export interface PlazaState {
 	played: string[];
 	menuRound: number;
 	introIndex: number;
-	/** Words the facilitator hid from the cloud (lowercase). */
-	hidden: string[];
 	timer: { endsAt: number } | null;
 	/** Bumped on every stage change: stops double advances. */
 	seq: number;
 	stageAt: number;
 }
 
-export const MAX_ANTICIPATE = 160;
 export const TIMER_SECONDS = [30, 60, 90, 120, 180];
 
 export class PlazaInputError extends Error {
@@ -73,7 +72,6 @@ export function initialState(): PlazaState {
 		played: [],
 		menuRound: 0,
 		introIndex: 0,
-		hidden: [],
 		timer: null,
 		seq: 0,
 		stageAt: 0
@@ -83,7 +81,11 @@ export function initialState(): PlazaState {
 export function normalizePlazaState(raw: any): PlazaState {
 	const base = initialState();
 	if (!raw || typeof raw !== 'object') return base;
-	const stage: Stage = (STAGES as readonly string[]).includes(raw.stage) ? raw.stage : 'lobby';
+	// Rooms saved before the word cloud was removed: anticipate → choose, cloud → room.
+	const legacy: Record<string, Stage> = { anticipate: 'choose', cloud: 'room' };
+	const stage: Stage = (STAGES as readonly string[]).includes(raw.stage)
+		? raw.stage
+		: (legacy[raw.stage] ?? 'lobby');
 	const caseId = typeof raw.caseId === 'string' && CASE_BY_ID.has(raw.caseId) ? raw.caseId : null;
 	return {
 		stage,
@@ -96,9 +98,6 @@ export function normalizePlazaState(raw: any): PlazaState {
 			Number.isInteger(raw.introIndex) && raw.introIndex >= 0 && raw.introIndex < INTRO.length
 				? raw.introIndex
 				: 0,
-		hidden: Array.isArray(raw.hidden)
-			? raw.hidden.filter((w: unknown) => typeof w === 'string').slice(0, 200)
-			: [],
 		timer:
 			raw.timer && Number.isFinite(raw.timer.endsAt) ? { endsAt: Number(raw.timer.endsAt) } : null,
 		seq: Number.isInteger(raw.seq) ? raw.seq : 0,
@@ -199,16 +198,12 @@ export function advance(
 					: afterCase(state);
 			case 'situation':
 				return enter(state, 'choose');
-			case 'choose':
-				return enter(state, 'anticipate');
-			case 'anticipate': {
+			case 'choose': {
 				if (!c) return state;
 				const played = state.played.includes(c.id) ? state.played : [...state.played, c.id];
 				return enter({ ...state, played }, 'room');
 			}
 			case 'room':
-				return enter(state, 'cloud');
-			case 'cloud':
 				return enter(state, 'emerged');
 			case 'emerged':
 				return enter(state, 'lens');
@@ -245,18 +240,14 @@ export function advance(
 		}
 		case 'choose':
 			return enter(state, 'situation');
-		case 'anticipate':
-			return enter(state, 'choose');
 		case 'room':
-			// Reopening a case un-scores it until it is revealed again.
+			// Reopening a case un-scores the room reading until it is revealed again.
 			return enter(
 				{ ...state, played: state.played.filter((id) => id !== state.caseId) },
-				'anticipate'
+				'choose'
 			);
-		case 'cloud':
-			return enter(state, 'room');
 		case 'emerged':
-			return enter(state, 'cloud');
+			return enter(state, 'room');
 		case 'lens':
 			return enter(state, 'emerged');
 		case 'menu':
@@ -281,15 +272,6 @@ export function setTimer(state: PlazaState, seconds: unknown): PlazaState {
 	return { ...state, timer: { endsAt: Date.now() + seconds * 1000 } };
 }
 
-export function toggleHidden(state: PlazaState, word: unknown, hide: boolean): PlazaState {
-	const w = String(word ?? '')
-		.trim()
-		.toLowerCase();
-	if (!w) throw new PlazaInputError(400, 'Missing word.');
-	const hidden = state.hidden.filter((h) => h !== w);
-	return { ...state, hidden: hide ? [...hidden, w] : hidden };
-}
-
 // ─── Answers ────────────────────────────────────────────────────────────────
 
 export interface PlazaParticipant {
@@ -303,7 +285,7 @@ export const displayName = (p: { email: string; alias?: string | null }) =>
 
 const slotBet = (id: string) => `bet:${id}`;
 const slotPath = (id: string) => `path:${id}`;
-const slotAnticipate = (id: string) => `anticipate:${id}`;
+const slotUnlock = (id: string) => `unlock:${id}`;
 const slotMenu = (n: number) => `menu:${n}`;
 
 /** A saved bet: one integer 0–100 per path, or null when invalid. */
@@ -320,6 +302,20 @@ export function parseBet(text: string | null | undefined, c: PlazaCase): number[
 		return out;
 	} catch {
 		return null;
+	}
+}
+
+/** Paths whose contradiction a player unlocked: sorted path indexes. */
+export function parseUnlocks(text: string | null | undefined, c: PlazaCase): number[] {
+	if (!text) return [];
+	try {
+		const arr = JSON.parse(text);
+		if (!Array.isArray(arr)) return [];
+		return [...new Set(arr)]
+			.filter((i): i is number => Number.isInteger(i) && i >= 0 && i < c.paths.length)
+			.sort((a, b) => a - b);
+	} catch {
+		return [];
 	}
 }
 
@@ -347,6 +343,8 @@ export async function savePlazaAnswer(
 				throw new PlazaInputError(400, 'Each bet must be a whole number from 0 to 100.');
 			values[p.id] = v;
 		}
+		if (Object.values(values).reduce((x, y) => x + y, 0) !== 100)
+			throw new PlazaInputError(400, 'Your bets must add up to 100%.');
 		check(
 			await saveAnswer(code, me.id, slotBet(c.id), {
 				choice: null,
@@ -370,15 +368,24 @@ export async function savePlazaAnswer(
 		return;
 	}
 
-	if (type === 'anticipate') {
-		if (!c || state.stage !== 'anticipate')
-			throw new PlazaInputError(409, 'This question is closed.');
-		const text = String(body.text ?? '')
-			.replace(/\s+/g, ' ')
-			.trim()
-			.slice(0, MAX_ANTICIPATE);
-		if (!text) throw new PlazaInputError(400, 'Write your answer before sending it.');
-		check(await saveAnswer(code, me.id, slotAnticipate(c.id), { choice: null, scale: null, text }));
+	if (type === 'unlock') {
+		if (!c || state.stage !== 'choose')
+			throw new PlazaInputError(409, 'Contradictions open while the vote is open.');
+		const path = Number(body.path);
+		if (!Number.isInteger(path) || path < 0 || path >= c.paths.length)
+			throw new PlazaInputError(400, 'Invalid path.');
+		const rows = await slideRows(code, slotUnlock(c.id));
+		const had = parseUnlocks(rows.find((r: any) => r.participant_id === me.id)?.text, c);
+		if (had.includes(path)) return;
+		if ((await coinsOf(session, state, me)) < UNLOCK_COST)
+			throw new PlazaInputError(409, `You need ${UNLOCK_COST} BEM coins to open a contradiction.`);
+		check(
+			await saveAnswer(code, me.id, slotUnlock(c.id), {
+				choice: null,
+				scale: null,
+				text: JSON.stringify([...had, path].sort((a, b) => a - b))
+			})
+		);
 		return;
 	}
 
@@ -418,26 +425,77 @@ export const pointsFor = (bet: number[], pct: number[]) =>
 
 interface CaseScores {
 	split: Split;
-	/** participant id → points earned on this case. */
+	/** participant id → coins for reading the room on this case (only once revealed). */
 	points: Map<string, number>;
+	/** participant id → BEM coins for taking part: bet, path, minus unlocks. */
+	actions: Map<string, number>;
+	/** How the room bet on each path: bets per 10-point band (0–9 … 90–100) and the mean. */
+	bets: { n: number; deciles: number[][]; mean: number[] };
 }
 
-async function caseScores(code: string, c: PlazaCase): Promise<CaseScores> {
-	const [betRows, pathRows] = await Promise.all([
+/**
+ * One case file. Ranking points (`points`) come only from reading the room and only
+ * once it is revealed; BEM coins (`actions`) are a separate currency.
+ */
+async function caseScores(code: string, c: PlazaCase, revealed: boolean): Promise<CaseScores> {
+	const [betRows, pathRows, unlockRows] = await Promise.all([
 		slideRows(code, slotBet(c.id)),
-		slideRows(code, slotPath(c.id))
+		slideRows(code, slotPath(c.id)),
+		slideRows(code, slotUnlock(c.id))
 	]);
 	const split = computeSplit(c, pathRows);
 	const points = new Map<string, number>();
+	const actions = new Map<string, number>();
+	const add = (id: string, n: number) => actions.set(id, (actions.get(id) ?? 0) + n);
+	const deciles = c.paths.map(() => Array(10).fill(0) as number[]);
+	const sums = c.paths.map(() => 0);
+	let n = 0;
 	for (const r of betRows) {
 		const bet = parseBet(r.text, c);
-		if (bet)
+		if (!bet) continue;
+		n++;
+		bet.forEach((v, i) => {
+			deciles[i][Math.min(9, Math.floor(v / 10))]++;
+			sums[i] += v;
+		});
+		add(r.participant_id, BET_COINS);
+		if (revealed)
 			points.set(
 				r.participant_id,
 				pointsFor(bet, split.pct).reduce((a, b) => a + b, 0)
 			);
 	}
-	return { split, points };
+	for (const r of pathRows) if (Number.isInteger(r.choice)) add(r.participant_id, PATH_COINS);
+	for (const r of unlockRows) add(r.participant_id, -UNLOCK_COST * parseUnlocks(r.text, c).length);
+	return {
+		split,
+		points,
+		actions,
+		bets: { n, deciles, mean: sums.map((t) => (n ? Math.round(t / n) : 0)) }
+	};
+}
+
+/** Case files whose coins count: the ones revealed, plus the one open now. */
+function countedCases(state: PlazaState) {
+	const out = state.played
+		.map((id) => CASE_BY_ID.get(id))
+		.filter(Boolean)
+		.map((c) => ({ c: c as PlazaCase, revealed: true }));
+	const c = currentCase(state);
+	if (c && !state.played.includes(c.id)) out.push({ c, revealed: false });
+	return out;
+}
+
+/** One player's BEM coins right now (the phone's live balance). */
+export async function coinsOf(
+	session: TallerSession,
+	state: PlazaState,
+	me: PlazaParticipant
+): Promise<number> {
+	const per = await Promise.all(
+		countedCases(state).map(({ c, revealed }) => caseScores(session.code, c, revealed))
+	);
+	return per.reduce((sum, cs) => sum + (cs.actions.get(me.id) ?? 0), START_COINS);
 }
 
 export interface Standing {
@@ -475,8 +533,9 @@ export async function leaderboard(
 	const hit = boardCache.get(key);
 	if (hit && Date.now() - hit.at < BOARD_TTL) return hit.value;
 
+	// Ranking points only: reading the room on revealed case files. BEM coins don't count.
 	const played = state.played.map((id) => CASE_BY_ID.get(id)).filter(Boolean) as PlazaCase[];
-	const perCase = await Promise.all(played.map((c) => caseScores(session.code, c)));
+	const perCase = await Promise.all(played.map((c) => caseScores(session.code, c, true)));
 	const last = perCase.length - 1;
 
 	const now = people.map((p) => {
@@ -485,12 +544,7 @@ export async function leaderboard(
 			if (i < last) before += cs.points.get(p.id) ?? 0;
 		});
 		const gained = last >= 0 ? (perCase[last].points.get(p.id) ?? 0) : 0;
-		return {
-			id: p.id,
-			name: displayName(p),
-			before: Math.max(0, before),
-			score: Math.max(0, before + gained)
-		};
+		return { id: p.id, name: displayName(p), before, score: before + gained };
 	});
 	const prevRanks = rankOf(now.map((e) => ({ id: e.id, name: e.name, score: e.before }))).ranks;
 	const { sorted, ranks } = rankOf(now);
@@ -511,34 +565,6 @@ export async function leaderboard(
 	return value;
 }
 
-// ─── Word cloud ─────────────────────────────────────────────────────────────
-
-const STOP = new Set(
-	(
-		'a about above after again against all also am an and any are as at be because been before being below between both but by can could did do does doing down during each else ever every few for from further get gets getting go going gonna got had has have having he her here hers him his how i if in into is it its itself just less like lot lots make makes many may maybe me might more most much must my no nor not now of off on once one only or other our ours out over own people person per really same she should so some still such than that the their them then there these they thing things this those through to too under until up us use used using very want wants was we well were what when where which while who whom why will with would yet you your yours ' +
-		'el la los las un una unos unas de del al y o que en por para con sin se su sus lo le les es son ser mas más muy ya no si sí como pero porque cuando'
-	).split(/\s+/)
-);
-
-export function wordCloud(texts: string[], hidden: string[], max = 40) {
-	const hide = new Set(hidden);
-	const counts = new Map<string, number>();
-	for (const t of texts) {
-		// One vote per word per answer: a long answer that repeats a word doesn't dominate.
-		const seen = new Set<string>();
-		for (const raw of t.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []) {
-			const w = raw.replace(/['’]s$/, '').replace(/['’-]+$/, '');
-			if (w.length < 3 || STOP.has(w) || hide.has(w) || /^\d+$/.test(w)) continue;
-			seen.add(w);
-		}
-		for (const w of seen) counts.set(w, (counts.get(w) ?? 0) + 1);
-	}
-	return [...counts.entries()]
-		.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-		.slice(0, max)
-		.map(([word, n]) => ({ word, n }));
-}
-
 // ─── Views ──────────────────────────────────────────────────────────────────
 
 async function everyone(code: string): Promise<PlazaParticipant[]> {
@@ -550,8 +576,14 @@ async function everyone(code: string): Promise<PlazaParticipant[]> {
 	return (data as PlazaParticipant[]) || [];
 }
 
-/** What a case file shows before anything is revealed. */
-function publicCase(c: PlazaCase) {
+type Audience = 'player' | 'host' | 'projector';
+
+/**
+ * What a case file shows before anything is revealed. The projector gets each path's
+ * name and description; the phone adds why it convinces, and a contradiction only once
+ * that player paid to unlock it; the facilitator sees everything.
+ */
+function publicCase(c: PlazaCase, audience: Audience, unlocked: number[] = []) {
 	return {
 		id: c.id,
 		n: c.n,
@@ -559,25 +591,20 @@ function publicCase(c: PlazaCase) {
 		title: c.title,
 		situation: c.situation,
 		question: c.question,
-		anticipate: c.anticipate,
-		paths: c.paths.map((p) => ({
+		paths: c.paths.map((p, i) => ({
 			id: p.id,
 			name: p.name,
 			mechanic: p.mechanic,
 			text: p.text,
-			why: p.why,
-			contradiction: p.contradiction,
-			sketch: p.sketch
+			...(audience !== 'projector' ? { why: p.why } : {}),
+			...(audience === 'host' || unlocked.includes(i) ? { contradiction: p.contradiction } : {})
 		})),
 		studies: c.studies ?? null
 	};
 }
 
-type Audience = 'player' | 'host' | 'projector';
-
 const SLOT_STAGES: Partial<Record<Stage, (c: PlazaCase | null, s: PlazaState) => string | null>> = {
 	choose: (c) => (c ? slotPath(c.id) : null),
-	anticipate: (c) => (c ? slotAnticipate(c.id) : null),
 	menuVote: (_c, s) => slotMenu(s.menuRound)
 };
 
@@ -591,9 +618,7 @@ async function buildView(
 	const people = await everyone(code);
 	const c = currentCase(state);
 	const stage = state.stage;
-	const inCase =
-		!!c &&
-		['situation', 'choose', 'anticipate', 'room', 'cloud', 'emerged', 'lens'].includes(stage);
+	const inCase = !!c && ['situation', 'choose', 'room', 'emerged', 'lens'].includes(stage);
 
 	const slot = SLOT_STAGES[stage]?.(c, state) ?? null;
 	const current = slot ? await slideRows(code, slot) : [];
@@ -620,31 +645,40 @@ async function buildView(
 
 	if (stage === 'intro')
 		view.intro = { index: state.introIndex, total: INTRO.length, screen: INTRO[state.introIndex] };
-	if (c && inCase) view.case = publicCase(c);
-
 	// The phone's own answers for this case file.
+	let unlocked: number[] = [];
 	if (me && c && inCase) {
-		const [bets, paths, antic] = await Promise.all([
+		const [bets, paths, unlocks] = await Promise.all([
 			stage === 'choose' ? Promise.resolve(betRows) : slideRows(code, slotBet(c.id)),
 			slideRows(code, slotPath(c.id)),
-			slideRows(code, slotAnticipate(c.id))
+			slideRows(code, slotUnlock(c.id))
 		]);
+		unlocked = parseUnlocks(unlocks.find((r: any) => r.participant_id === me.id)?.text, c);
 		view.mine = {
 			bet: parseBet(bets.find((r: any) => r.participant_id === me.id)?.text, c),
 			path: paths.find((r: any) => r.participant_id === me.id)?.choice ?? null,
-			anticipate: antic.find((r: any) => r.participant_id === me.id)?.text ?? null
+			unlocked
 		};
 	}
+	if (c && inCase) view.case = publicCase(c, audience, unlocked);
+	if (me) {
+		view.coins = await coinsOf(session, state, me);
+		// Ranking points on the phone's top bar (cached board: one computation per stage).
+		const board = await leaderboard(session, state, people);
+		view.points = board.find((s) => s.id === me.id)?.score ?? BASE_POINTS;
+	}
 
-	const revealed = !!c && ['room', 'cloud', 'emerged', 'lens'].includes(stage);
+	const revealed = !!c && ['room', 'emerged', 'lens'].includes(stage);
 
 	if (c && revealed) {
-		const cs = await caseScores(code, c);
+		const cs = await caseScores(code, c, true);
 		view.split = cs.split;
+		view.roomBets = cs.bets;
 		if (me && view.mine?.bet) {
 			view.mine.points = pointsFor(view.mine.bet, cs.split.pct);
 			view.mine.casePoints = cs.points.get(me.id) ?? 0;
 		}
+		if (me && view.mine) view.mine.caseCoins = cs.actions.get(me.id) ?? 0;
 	}
 
 	if (stage === 'room' || stage === 'closing' || stage === 'end') {
@@ -658,17 +692,6 @@ async function buildView(
 				const { id, ...rest } = mine;
 				view.myStanding = rest;
 			}
-		}
-	}
-
-	if (c && stage === 'cloud') {
-		const rows = await slideRows(code, slotAnticipate(c.id));
-		const texts = rows.map((r: any) => (r.text || '').trim()).filter(Boolean);
-		view.cloud = { words: wordCloud(texts, state.hidden), answers: texts.length };
-		// Only the facilitator sees the raw answers (anonymous) and the hidden words.
-		if (audience === 'host') {
-			view.cloud.texts = texts;
-			view.cloud.hidden = state.hidden;
 		}
 	}
 
@@ -768,7 +791,7 @@ export async function plazaCsv(session: TallerSession) {
 	for (const c of CASES) {
 		slots.push({ slot: slotBet(c.id), c, kind: 'bet' });
 		slots.push({ slot: slotPath(c.id), c, kind: 'path' });
-		slots.push({ slot: slotAnticipate(c.id), c, kind: 'anticipate' });
+		slots.push({ slot: slotUnlock(c.id), c, kind: 'unlock' });
 	}
 	for (let n = 0; n <= CASES.length; n++) slots.push({ slot: slotMenu(n), kind: 'menu' });
 	slots.push({ slot: 'optin', kind: 'info BEM' });
@@ -806,6 +829,10 @@ export async function plazaCsv(session: TallerSession) {
 			if (s.kind === 'path' && s.c && Number.isInteger(r.choice))
 				answer = `${String.fromCharCode(65 + r.choice)} · ${s.c.paths[r.choice]?.name ?? ''}`;
 			if (s.kind === 'menu' && Number.isInteger(r.choice)) answer = String(r.choice);
+			if (s.kind === 'unlock' && s.c)
+				answer = parseUnlocks(r.text, s.c)
+					.map((i) => String.fromCharCode(65 + i))
+					.join(' ');
 			if (s.kind === 'info BEM') answer = 'Yes';
 			lines.push(
 				[
@@ -818,7 +845,7 @@ export async function plazaCsv(session: TallerSession) {
 					bet?.[2] ?? '',
 					bet?.[3] ?? '',
 					answer,
-					s.kind === 'anticipate' ? (r.text ?? '') : '',
+					'',
 					r.updated_at ? new Date(r.updated_at).toISOString() : ''
 				]
 					.map(cell)

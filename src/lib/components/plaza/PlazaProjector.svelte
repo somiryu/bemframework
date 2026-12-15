@@ -3,10 +3,10 @@
 	import Situation from './Situation.svelte';
 	import PathCard from './PathCard.svelte';
 	import Sketch from './Sketch.svelte';
-	import SplitBars from './SplitBars.svelte';
+	import RoomBets from './RoomBets.svelte';
 	import Board from './Board.svelte';
-	import WordCloud from './WordCloud.svelte';
 	import Emerged from './Emerged.svelte';
+	import Studies from './Studies.svelte';
 	import Lens from './Lens.svelte';
 
 	// Shared screen (16:9). Everything is sized in em off the container width, so the
@@ -15,8 +15,15 @@
 		view,
 		qrSvg,
 		joinUrl,
-		contactQr = ''
-	}: { view: any; qrSvg: string; joinUrl: string; contactQr?: string } = $props();
+		contactQr = '',
+		onfullscreen = null
+	}: {
+		view: any;
+		qrSvg: string;
+		joinUrl: string;
+		contactQr?: string;
+		onfullscreen?: (() => void) | null;
+	} = $props();
 
 	const c = $derived(view.case);
 	const shortUrl = $derived(joinUrl.replace(/^https?:\/\//, ''));
@@ -35,7 +42,7 @@
 				{#if c && view.stage !== 'lobby'}<span class="chip">{c.tag} · {c.title}</span>{/if}
 				{#if view.stage === 'choose'}
 					<span class="chip">{view.betCount} bets · {view.responseCount} paths</span>
-				{:else if ['anticipate', 'menuVote'].includes(view.stage)}
+				{:else if view.stage === 'menuVote'}
 					<span class="chip">{view.responseCount} answers</span>
 				{/if}
 				<span class="chip">{view.participantCount} players</span>
@@ -91,34 +98,22 @@
 					<span class="pz-eyebrow">{c.tag} · Bet how the room splits, then choose a path</span>
 					<h1 class="h">{c.question}</h1>
 					<div class="paths">
-						{#each c.paths as p (p.id)}<PathCard {p} />{/each}
-					</div>
-				</section>
-			{:else if c && view.stage === 'anticipate'}
-				<section>
-					<span class="pz-eyebrow">{c.tag} · Anticipate · open answer</span>
-					<h1 class="h">{c.anticipate.question}</h1>
-					<p class="pz-muted sub">{c.anticipate.hint}</p>
-					<div class="sketches">
 						{#each c.paths as p (p.id)}
-							<div class="pz-path {p.id} sk">
-								<div class="skh">
-									<span class="pz-hex">{p.id.toUpperCase()}</span><b>{p.name}</b>
-								</div>
-								<Sketch lines={p.sketch} path={p.id} />
-							</div>
+							<!-- Name and description only, also in the facilitator's preview. -->
+							<PathCard p={{ ...p, why: null, contradiction: null }} big />
 						{/each}
 					</div>
 				</section>
 			{:else if c && view.stage === 'room' && view.split}
 				<section class="room">
 					<div>
-						<span class="pz-eyebrow">{c.tag} · How the room chose</span>
+						<span class="pz-eyebrow">{c.tag} · How the room voted and bet</span>
 						<h1 class="h">The room's split</h1>
 						<p class="pz-muted sub">
-							No path is better. Points went to whoever read the room best.
+							No path is better. Points go to whoever bet closest to each real share: 30 for an
+							exact bet, down to 20 when off by 36 or more.
 						</p>
-						<SplitBars paths={c.paths} split={view.split} />
+						<RoomBets paths={c.paths} split={view.split} bets={view.roomBets} />
 					</div>
 					<div class="pz-card boardcard">
 						<Board
@@ -126,18 +121,6 @@
 							title="Leaderboard · after {view.played} of {view.total}"
 						/>
 					</div>
-				</section>
-			{:else if c && view.stage === 'cloud' && view.cloud}
-				<section class="cloudsec">
-					<span class="pz-eyebrow">{c.tag} · What the room expects to emerge</span>
-					<h1 class="h">{c.anticipate.question}</h1>
-					<div class="cloudbox pz-card">
-						<WordCloud words={view.cloud.words} />
-					</div>
-					<p class="pz-muted sub">
-						{view.cloud.answers}
-						{view.cloud.answers === 1 ? 'answer' : 'answers'}
-					</p>
 				</section>
 			{:else if c && view.stage === 'emerged' && view.emerged}
 				<section>
@@ -150,6 +133,7 @@
 					<span class="pz-eyebrow">{c.tag} · The game designer's lens</span>
 					<h1 class="h">{view.lens.headline}</h1>
 					<Lens lens={view.lens} />
+					{#if c.studies}<Studies studies={c.studies} />{/if}
 				</section>
 			{:else if view.stage === 'menu' && view.menu}
 				<section>
@@ -252,10 +236,18 @@
 			{/if}
 		</main>
 
-		{#if !['lobby', 'closing', 'end'].includes(view.stage)}
+		<!-- Own bottom strip, so the join QR and the full-screen button never cover content. -->
+		{#if !['lobby', 'closing', 'end'].includes(view.stage) || onfullscreen}
 			<footer>
-				<div class="mini">{@html qrSvg}</div>
-				<span>Join: <b>{shortUrl}</b></span>
+				{#if !['lobby', 'closing', 'end'].includes(view.stage)}
+					<div class="join">
+						<div class="mini">{@html qrSvg}</div>
+						<span>Join: <b>{shortUrl}</b></span>
+					</div>
+				{/if}
+				{#if onfullscreen}
+					<button class="fsbtn" type="button" onclick={onfullscreen}>Pantalla completa</button>
+				{/if}
 			</footer>
 		{/if}
 	</div>
@@ -270,7 +262,7 @@
 		aspect-ratio: 16 / 9;
 		width: 100%;
 		font-size: 1.35cqw;
-		padding: 1.4em 2em 1.2em;
+		padding: 1.4em 2em 0.8em;
 		display: flex;
 		flex-direction: column;
 		gap: 0.9em;
@@ -443,32 +435,15 @@
 	.paths {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.7em;
-		font-size: 0.95em;
+		gap: 1em;
+		font-size: 1.15em;
+		align-content: start;
 	}
-	.sketches {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 0.8em;
-		align-items: start;
-	}
-	.skh {
-		display: flex;
-		align-items: center;
-		gap: 0.5em;
-		margin-bottom: 0.45em;
-		font-size: 0.9em;
-	}
-	.skh .pz-hex {
-		--s: 1.6em;
-		font-size: 0.85em;
-	}
-
 	/* Room */
 	.room {
 		display: grid !important;
-		grid-template-columns: 1.2fr 1fr;
-		gap: 2em !important;
+		grid-template-columns: 1.75fr 1fr;
+		gap: 1.4em !important;
 		align-items: start;
 	}
 	.room > div:first-child {
@@ -478,15 +453,6 @@
 	.boardcard {
 		padding: 1em 1.1em;
 		font-size: 0.9em;
-	}
-
-	/* Cloud */
-	.cloudbox {
-		flex: 1;
-		display: grid;
-		place-items: center;
-		padding: 1.2em 2em;
-		font-size: 1.3em;
 	}
 
 	/* Menu */
@@ -671,18 +637,37 @@
 	}
 
 	footer {
-		position: absolute;
-		left: 2em;
-		bottom: 0.8em;
+		flex: none;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1em;
+		min-height: 3.1em;
+		font-size: 0.65em;
+		color: var(--grey);
+	}
+	.join {
 		display: flex;
 		align-items: center;
 		gap: 0.5em;
-		font-size: 0.65em;
-		color: var(--grey);
 		background: #fff;
 		border: 1px solid var(--line);
 		border-radius: 0.6em;
 		padding: 0.3em 0.6em 0.3em 0.3em;
+	}
+	.fsbtn {
+		margin-left: auto;
+		font: inherit;
+		color: var(--grey);
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 0.6em;
+		padding: 0.5em 0.9em;
+		opacity: 0.6;
+		cursor: pointer;
+	}
+	.fsbtn:hover {
+		opacity: 1;
 	}
 	.mini {
 		width: 3.2em;

@@ -20,7 +20,6 @@ import {
 	PlazaInputError,
 	savePlazaAnswer,
 	setTimer,
-	toggleHidden,
 	type PlazaParticipant,
 	type PlazaState
 } from '$lib/server/epcPlaza';
@@ -73,7 +72,7 @@ async function persist(session: TallerSession, next: PlazaState) {
 export async function plazaPOST(session: TallerSession, cookies: Cookies, body: any) {
 	const state = normalizePlazaState(session.state);
 
-	if (['bet', 'path', 'anticipate', 'menu'].includes(body?.type)) {
+	if (['bet', 'path', 'unlock', 'menu'].includes(body?.type)) {
 		const me = await getPlazaParticipant(cookies, session.code);
 		if (!me) throw error(401, 'Join with your email to answer.');
 		try {
@@ -107,8 +106,6 @@ export async function plazaPOST(session: TallerSession, cookies: Cookies, body: 
 			return await persist(session, next);
 		}
 		if (body?.type === 'timer') return await persist(session, setTimer(state, body.seconds));
-		if (body?.type === 'hideWord')
-			return await persist(session, toggleHidden(state, body.word, body.hide !== false));
 	} catch (e) {
 		fail(e);
 	}

@@ -2,12 +2,12 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import PlazaProjector from './PlazaProjector.svelte';
-	import WordCloud from './WordCloud.svelte';
+
 	import { createTallerLive } from '$lib/utils/tallerLive.svelte';
 
 	// Panel del facilitador (en español, es para Javier): etapas, menú de expedientes,
-	// temporizador, nube de palabras moderable, roster y la vista del proyector en
-	// miniatura. Lo que ve la sala está en inglés.
+	// temporizador, los caminos completos en desplegables, roster y la vista del
+	// proyector en miniatura. Lo que ve la sala está en inglés.
 	let {
 		code,
 		initialView,
@@ -40,9 +40,7 @@
 		intro: 'Apertura',
 		situation: 'La situación',
 		choose: 'Apuesta y camino',
-		anticipate: 'Anticipa (texto)',
 		room: 'La sala, puntos y podio',
-		cloud: 'Nube de palabras',
 		emerged: 'Qué emergió',
 		lens: 'La lente',
 		menu: 'Menú de expedientes',
@@ -62,12 +60,8 @@
 			case 'situation':
 				return 'Abrir apuesta y camino';
 			case 'choose':
-				return 'Cerrar votación y abrir Anticipa';
-			case 'anticipate':
-				return 'Cerrar y revelar la sala';
+				return 'Cerrar votación y revelar la sala';
 			case 'room':
-				return 'Mostrar la nube';
-			case 'cloud':
 				return 'Qué emergió';
 			case 'emerged':
 				return 'La lente';
@@ -105,15 +99,6 @@
 
 	const TIMERS = [30, 60, 90, 120, 180];
 	const label = (s: number) => (s >= 60 ? `${s / 60} min` : `${s} s`);
-
-	async function hideWord(word: string, hide = true) {
-		busy = true;
-		try {
-			await live.post({ type: 'hideWord', word, hide });
-		} finally {
-			busy = false;
-		}
-	}
 
 	// ---- Co-facilitador y reinicio (solo facilitador principal) ----
 	// svelte-ignore state_referenced_locally
@@ -165,7 +150,7 @@
 			{#if view.stage === 'choose'}
 				<span class="pill"><b>{view.betCount}</b> apuestas</span>
 				<span class="pill"><b>{view.responseCount}</b> caminos</span>
-			{:else if ['anticipate', 'menuVote'].includes(view.stage)}
+			{:else if view.stage === 'menuVote'}
 				<span class="pill"><b>{view.responseCount}</b> respuestas</span>
 			{/if}
 		</div>
@@ -253,26 +238,26 @@
 		</section>
 	{/if}
 
-	{#if view.stage === 'cloud' && view.cloud}
+	{#if view.case && ['situation', 'choose', 'room'].includes(view.stage)}
 		<section class="panel">
-			<h3>Nube · clic en una palabra para ocultarla de la pantalla</h3>
-			<WordCloud words={view.cloud.words} onpick={(w) => hideWord(w)} hidden={[]} />
-			{#if view.cloud.hidden?.length}
-				<p class="pz-muted small">
-					Ocultas:
-					{#each view.cloud.hidden as h (h)}<button
-							class="chip"
-							type="button"
-							onclick={() => hideWord(h, false)}>{h} ✕</button
-						>{/each}
-				</p>
-			{/if}
-			<details>
-				<summary>Respuestas completas ({view.cloud.texts?.length ?? 0}, anónimas)</summary>
-				<ul class="texts">
-					{#each view.cloud.texts ?? [] as t, i (i)}<li>{t}</li>{/each}
-				</ul>
-			</details>
+			<h3>Los cuatro caminos · {view.case.tag}</h3>
+			<p class="pz-muted small">
+				El proyector muestra solo nombre y descripción. En el teléfono, cada jugador ve por qué
+				convence y paga 5 BEM coins por abrir una contradicción.
+			</p>
+			<div class="paths">
+				{#each view.case.paths as p (p.id)}
+					<details class="pdet pz-path {p.id}">
+						<summary>
+							<span class="pz-hex">{p.id.toUpperCase()}</span>
+							<span><b>{p.name}</b> <span class="pz-muted">· {p.mechanic}</span></span>
+						</summary>
+						<p>{p.text}</p>
+						<p><b class="why">Por qué convence:</b> {p.why}</p>
+						<p class="contra"><b>La contradicción:</b> {p.contradiction}</p>
+					</details>
+				{/each}
+			</div>
 		</section>
 	{/if}
 
@@ -294,7 +279,8 @@
 					<h3>Podio completo · tras {view.played}</h3>
 					<ol class="full">
 						{#each view.board as r (r.name + r.rank)}<li>
-								{r.rank}. {r.name} · <b>{r.score}</b> <span class="pz-muted">(+{r.delta})</span>
+								{r.rank}. {r.name} · <b>{r.score}</b>
+								<span class="pz-muted">({r.delta > 0 ? '+' : ''}{r.delta})</span>
 							</li>{/each}
 					</ol>
 				</section>
@@ -424,8 +410,7 @@
 	.sep {
 		flex: 1;
 	}
-	.tbtn,
-	.chip {
+	.tbtn {
 		border: 1px solid var(--line);
 		background: var(--bg);
 		border-radius: 8px;
@@ -511,12 +496,6 @@
 	.roster em {
 		font-size: 11px;
 	}
-	.texts {
-		margin: 8px 0 0;
-		padding-left: 18px;
-		display: grid;
-		gap: 4px;
-	}
 	.small {
 		font-size: 12px;
 	}
@@ -550,5 +529,40 @@
 		.grid {
 			grid-template-columns: 1fr;
 		}
+	}
+	.paths {
+		display: grid;
+		gap: 0.4em;
+	}
+	.pdet {
+		border: 1px solid var(--line);
+		border-left: 0.3em solid var(--c);
+		border-radius: 0.6em;
+		padding: 0.45em 0.7em;
+		background: #fff;
+	}
+	.pdet summary {
+		display: flex;
+		align-items: center;
+		gap: 0.6em;
+		cursor: pointer;
+	}
+	.pdet summary .pz-hex {
+		--s: 1.6em;
+		font-size: 0.8em;
+	}
+	.pdet p {
+		margin: 0.45em 0 0;
+	}
+	.pdet .why {
+		color: var(--green-ink);
+	}
+	.pdet .contra {
+		background: var(--ct);
+		border-radius: 0.4em;
+		padding: 0.35em 0.55em;
+	}
+	.pdet .contra b {
+		color: var(--ci);
 	}
 </style>

@@ -1,9 +1,15 @@
 <script lang="ts">
-	// One of the four paths: mechanic, what it does, why it convinces and its contradiction.
-	let { p, open = true, compact = false }: { p: any; open?: boolean; compact?: boolean } = $props();
+	// One of the four paths: mechanic, what it does, and (when the view carries them) why
+	// it convinces and its contradiction. The projector gets only name and description.
+	let {
+		p,
+		open = true,
+		compact = false,
+		big = false
+	}: { p: any; open?: boolean; compact?: boolean; big?: boolean } = $props();
 </script>
 
-<article class="path pz-path {p.id}" class:compact>
+<article class="path pz-path {p.id}" class:compact class:big>
 	<header>
 		<span class="pz-hex">{p.id.toUpperCase()}</span>
 		<div>
@@ -13,8 +19,8 @@
 	</header>
 	{#if open}
 		<p class="text">{p.text}</p>
-		<p class="why"><b>Why it convinces:</b> {p.why}</p>
-		<p class="contra"><b>The contradiction:</b> {p.contradiction}</p>
+		{#if p.why}<p class="why"><b>Why it convinces:</b> {p.why}</p>{/if}
+		{#if p.contradiction}<p class="contra"><b>The contradiction:</b> {p.contradiction}</p>{/if}
 	{/if}
 </article>
 
@@ -55,6 +61,13 @@
 	}
 	.contra b {
 		color: var(--ci);
+	}
+	.big {
+		padding: 1em 1.2em;
+		gap: 0.6em;
+	}
+	.big h3 {
+		font-size: 1.25em;
 	}
 	.compact .text,
 	.compact .why,

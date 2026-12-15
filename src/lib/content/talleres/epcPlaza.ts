@@ -3,14 +3,15 @@
 // bem-outputs/programas_cursos/EPC/02_deck_behavior_is_a_symptom_v4.pptx (v5 adjusts
 // slides 2 and 7 for scoring). Design: 01_research_and_session_design_v3.md.
 //
-// The server (src/lib/server/epcPlaza.ts) only stores room state and answers; scores,
-// splits and the word cloud are computed there.
+// The server (src/lib/server/epcPlaza.ts) only stores room state and answers; scores
+// and splits are computed there.
 //
 // Per case file: read the situation → bet how the room will split across paths A–D and
-// choose a path → anticipate (open text, word cloud) → the room's split, points and
-// leaderboard → word cloud → what emerged (simulated) → the game designer's lens.
-// No path is ever marked as better: points come only from anticipating the room
-// (World 6 model from the Learn course, without the "correct option" bonus).
+// choose a path (a contradiction can be unlocked for BEM coins) → the room's split, coins
+// and leaderboard → what emerged (simulated) → the game designer's lens.
+// No path is ever marked as better. Two separate counters: ranking points, earned only
+// by reading the room (base 25, plus 20–30 per path depending on how close the bet
+// was to the real share), and BEM coins, earned by taking part and spent on contradictions.
 
 export const WORKSHOP_ID = 'epc-plaza';
 export const WORKSHOP_TITLE = 'Behavior Is a Symptom';
@@ -44,6 +45,78 @@ export interface PlazaPath {
 	lens: { title: string; text: string };
 }
 
+/** Weekly meter screen (Momentum): the team's view and the admin's view by area. */
+export interface MeterMock {
+	kind: 'meter';
+	team: string;
+	area: string;
+	period: string;
+	value: number;
+	unit: string;
+	target: number;
+	peers: number;
+	areasLabel: string;
+	areas: { name: string; value: number }[];
+}
+
+/** Year one's dashboards (opening case): one tile per piece, each with its own owner. */
+export interface DashboardsMock {
+	kind: 'dashboards';
+	tiles: { name: string; metric: string; value: string; owner: string }[];
+}
+
+/** A person's profile with presence and response signals (the green dot). */
+export interface ProfileMock {
+	kind: 'profile';
+	initials: string;
+	name: string;
+	role: string;
+	presence: string;
+	badge: string;
+	stat: string;
+	note: string;
+}
+
+/** Pulse: the team streak, the week and one check-in. */
+export interface StreakMock {
+	kind: 'streak';
+	streak: string;
+	days: string[];
+	author: string;
+	tag: string;
+	time: string;
+	lines: { label: string; text: string }[];
+}
+
+/** Flows: an automation's steps and the error at the end. */
+export interface FlowMock {
+	kind: 'flow';
+	steps: { label: string; text: string }[];
+	error: string;
+	retry: string;
+}
+
+/** The 9 p.m. notification, the read receipt and the weekly digest. */
+export interface NightMock {
+	kind: 'night';
+	time: string;
+	app: string;
+	title: string;
+	body: string;
+	receiptLabel: string;
+	receipt: string;
+	digestLabel: string;
+	digest: string;
+}
+
+export type TodayMock =
+	| MeterMock
+	| DashboardsMock
+	| ProfileMock
+	| StreakMock
+	| FlowMock
+	| NightMock;
+
 export interface PlazaCase {
 	id: string;
 	n: number;
@@ -55,6 +128,8 @@ export interface PlazaCase {
 		intro: string;
 		panelLabel: string | null;
 		panel: string[];
+		/** A drawn «today» screen that replaces the generic panel when present. */
+		mock?: TodayMock;
 		symptoms: Figure[];
 	};
 	question: string;
@@ -69,23 +144,40 @@ export interface PlazaCase {
 	studies?: { headline: string; source: string; items: { title: string; text: string }[] };
 }
 
-// ─── Scoring (World 6) ──────────────────────────────────────────────────────
+// ─── Scoring ──────────────────────────────────────────────────────────────
 
-export const BASE_POINTS = 10;
+/** Ranking points: everyone starts with BASE_POINTS and earns only by reading the room. */
+export const BASE_POINTS = 25;
+
+/** BEM coins, a separate currency (not on the leaderboard): everyone starts with START_COINS; each case file pays BET_COINS for a bet
+ * and PATH_COINS for choosing a path; unlocking a contradiction costs UNLOCK_COST. The
+ * balance never goes below zero: without enough coins a contradiction stays locked. */
+export const START_COINS = 5;
+export const BET_COINS = 5;
+export const PATH_COINS = 5;
+export const UNLOCK_COST = 5;
+
+/** Points one path's bet earns: MAX for an exact read, MIN when off by FAR_OFF or more. */
+export const MAX_BET_POINTS = 30;
+export const MIN_BET_POINTS = 20;
+export const FAR_OFF = 36;
 
 /**
- * Points for one path: D = room % − bet %. Over-betting costs 1; landing up to
- * 10 points under the room earns 12 − D; further under earns 1.
+ * Points for one path's bet, by closeness to the real share: from 30 (exact) down to 20
+ * (off by 36 or more), in a straight line, rounded. Missing high or low costs the same.
+ * The floor keeps the race close (big numbers, small relative gaps: the «law of small
+ * numbers»), while the order of who read the room best stays the same.
  */
 export function betPoints(roomPct: number, betPct: number) {
-	const d = roomPct - betPct;
-	if (d < 0) return -1;
-	if (d <= 10) return 12 - d;
-	return 1;
+	const off = Math.min(FAR_OFF, Math.abs(roomPct - betPct));
+	return Math.round(MAX_BET_POINTS - ((MAX_BET_POINTS - MIN_BET_POINTS) * off) / FAR_OFF);
 }
 
 export const SCORING_RULE =
-	'For each path, bet the share of the room you expect to choose it. You score when your bet lands at or just under the real share: up to 12 points per path. Over-betting costs a point.';
+	'For each path, bet the share of the room you expect to choose it; your bets add up to 100%. The closer your bet is to the real share, the more you earn: 30 points for an exact bet, down to 20 if you are off by 36 or more. Missing high or low costs the same.';
+
+export const COINS_RULE =
+	'BEM coins are separate from your points: you start with 5, earn +5 for your bet and +5 for choosing a path in each case file, and spend 5 to open a contradiction. No coins, no contradiction: you can’t go below zero.';
 
 // ─── Opening screens ────────────────────────────────────────────────────────
 
@@ -115,7 +207,7 @@ export const INTRO: IntroScreen[] = [
 			},
 			{
 				title: 'Dilemmas with no right answer',
-				text: 'Every path is defensible and every path has a cost. No path earns points: you score by reading the room.'
+				text: 'Every path is defensible and every path has a cost. No path earns more than another: your points come from reading the room.'
 			}
 		]
 	},
@@ -156,7 +248,7 @@ export const INTRO: IntroScreen[] = [
 	{
 		id: 'how',
 		eyebrow: 'How each case file plays',
-		title: 'Read, bet, choose, anticipate, see what emerged',
+		title: 'Read, bet, choose, see what emerged',
 		items: [
 			{
 				title: '1 · Read the case file',
@@ -164,22 +256,18 @@ export const INTRO: IntroScreen[] = [
 			},
 			{
 				title: '2 · Bet and choose',
-				text: 'Bet how the room will split across the four paths, then choose yours. Each path is defensible and each has a contradiction.'
+				text: 'Bet how the room will split across the four paths, then choose yours. Each contradiction stays locked until you spend BEM coins on it.'
 			},
 			{
-				title: '3 · Anticipate',
-				text: 'Write what you expect people to do with your path. The room’s answers become a word cloud.'
+				title: '3 · See what emerged',
+				text: 'How the room voted and bet, your points, the leaderboard, and simulated eight-week results for every path.'
 			},
 			{
-				title: '4 · See what emerged',
-				text: 'The room’s split, your points, the leaderboard, and simulated eight-week results for every path.'
-			},
-			{
-				title: '5 · Take the lens',
+				title: '4 · Take the lens',
 				text: 'The concepts a game designer uses to read the case, and a medal.'
 			}
 		],
-		footnote: SCORING_RULE
+		footnote: `${COINS_RULE} ${SCORING_RULE}`
 	}
 ];
 
@@ -224,6 +312,16 @@ export const CASES: PlazaCase[] = [
 				'Daily users',
 				'Growth'
 			],
+			mock: {
+				kind: 'dashboards',
+				tiles: [
+					{ name: 'Momentum', metric: 'Tasks per week', value: '+38%', owner: 'Product' },
+					{ name: 'Lightning', metric: 'Reply time', value: '11 min', owner: 'Product' },
+					{ name: 'Pulse', metric: 'Streak days', value: '212', owner: 'Product' },
+					{ name: 'Academy', metric: 'Lessons done', value: '+31%', owner: 'Education' },
+					{ name: 'Growth', metric: 'Daily users', value: '+12%', owner: 'Growth' }
+				]
+			},
 			symptoms: [
 				{
 					figure: '41%',
@@ -467,10 +565,27 @@ export const CASES: PlazaCase[] = [
 				'Target 40 · Similar teams 38',
 				'Admin view by area',
 				'Design',
-				'Eng.',
+				'Dev',
 				'Sales',
 				'Support'
 			],
+			mock: {
+				kind: 'meter',
+				team: 'Design team',
+				area: 'Design',
+				period: 'this week',
+				value: 47,
+				unit: 'tasks closed',
+				target: 40,
+				peers: 38,
+				areasLabel: 'Tasks closed this week, by area',
+				areas: [
+					{ name: 'Design', value: 47 },
+					{ name: 'Dev', value: 61 },
+					{ name: 'Sales', value: 29 },
+					{ name: 'Support', value: 52 }
+				]
+			},
 			symptoms: [
 				{
 					figure: '+38%',
@@ -620,7 +735,7 @@ export const CASES: PlazaCase[] = [
 				id: 'd',
 				name: 'Scoring rules that close the loophole',
 				mechanic: 'Scoring rules',
-				text: 'Change how tasks score: a task created and closed the same day scores zero, a reopened task gives its points back, and a task older than two weeks scores double when it closes.',
+				text: 'Change how tasks score: a task created and closed the same day scores zero, a reopened task takes its points off the team’s meter, and a task older than two weeks scores double when it closes.',
 				why: 'It keeps a count everyone understands and makes the shortcut worthless.',
 				contradiction: 'Every rule is a new rule to game, and the score gets harder to explain.',
 				sketch: [
@@ -628,7 +743,7 @@ export const CASES: PlazaCase[] = [
 					'Created and closed today',
 					'0 pts',
 					'Reopened',
-					'points back',
+					'−its points',
 					'Older than 2 weeks',
 					'×2',
 					'Score 41 of 40'
@@ -714,6 +829,16 @@ export const CASES: PlazaCase[] = [
 				'Avg. response: 11 min',
 				'Lightning: badge for replies under 5 minutes'
 			],
+			mock: {
+				kind: 'profile',
+				initials: 'AR',
+				name: 'Ana R.',
+				role: 'Senior designer',
+				presence: 'Active now · in 40 channels',
+				badge: 'Lightning',
+				stat: '11 min',
+				note: 'Lightning: badge for replies under 5 minutes'
+			},
 			symptoms: [
 				{
 					figure: '42→11',
@@ -861,12 +986,12 @@ export const CASES: PlazaCase[] = [
 				id: 'd',
 				name: 'A badge for unblocking',
 				mechanic: 'Peer recognition',
-				text: 'Replace Lightning with “Unblocked me”, a recognition given by whoever received help and tied to a specific thread.',
+				text: 'Replace Lightning with “You unblocked me”, a recognition given by whoever received help and tied to a specific thread.',
 				why: 'The badge stops rewarding speed and starts rewarding contribution.',
 				contradiction:
 					'Colleagues trade recognitions, popular people win, quiet work stays invisible, and the green dot stays exactly as it was.',
 				sketch: [
-					'Unblocked me · from Lucas',
+					'You unblocked me · from Lucas',
 					'Thread',
 					'API keys for the demo',
 					'Given by the person who received help'
@@ -957,6 +1082,18 @@ export const CASES: PlazaCase[] = [
 				'Yesterday: same as yesterday',
 				'Blockers: none'
 			],
+			mock: {
+				kind: 'streak',
+				streak: '212-day team streak',
+				days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+				author: 'Marta',
+				tag: 'On leave',
+				time: '7:58 AM',
+				lines: [
+					{ label: 'Yesterday', text: 'Same as yesterday' },
+					{ label: 'Blockers', text: 'None' }
+				]
+			},
 			symptoms: [
 				{
 					figure: '60%',
@@ -1211,6 +1348,16 @@ export const CASES: PlazaCase[] = [
 				'Something went wrong.',
 				'Try again'
 			],
+			mock: {
+				kind: 'flow',
+				steps: [
+					{ label: 'Trigger', text: 'New form reply' },
+					{ label: 'Filter', text: 'Region = LATAM' },
+					{ label: 'Action', text: 'Post to #sales' }
+				],
+				error: 'Something went wrong.',
+				retry: 'Try again'
+			},
 			symptoms: [
 				{
 					figure: '55%',
@@ -1222,7 +1369,7 @@ export const CASES: PlazaCase[] = [
 				},
 				{
 					figure: '5%',
-					text: 'of users, the experts, became the bottleneck: everyone asks them to build automations.'
+					text: 'of users can build automations. These experts became the bottleneck: everyone asks them to build theirs.'
 				},
 				{
 					figure: '5×',
@@ -1449,6 +1596,17 @@ export const CASES: PlazaCase[] = [
 				'Weekly digest',
 				'Most responsive manager in Sales: Diego'
 			],
+			mock: {
+				kind: 'night',
+				time: '9:04 PM',
+				app: 'Plaza',
+				title: 'Your team is waiting for you',
+				body: '3 unread mentions',
+				receiptLabel: 'Read receipt',
+				receipt: 'Seen by Lucas at 9:06 PM · visible to his manager',
+				digestLabel: 'Weekly digest',
+				digest: 'Most responsive manager in Sales: Diego'
+			},
 			symptoms: [
 				{
 					figure: '+12%',
@@ -1460,7 +1618,7 @@ export const CASES: PlazaCase[] = [
 				},
 				{
 					figure: '2',
-					text: 'customers in countries with disconnection rules asked in writing for time controls.'
+					text: 'customers in countries with right-to-disconnect laws asked in writing for after-hours controls.'
 				},
 				{
 					figure: 'Viral',

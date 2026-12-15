@@ -46,14 +46,27 @@
 <div class="screen" class:sala={!data.isPlaza} class:plazabg={data.isPlaza}>
 	<div class="fit">
 		{#if data.isPlaza}
-			<PlazaProjector view={live.view} qrSvg={data.qr} joinUrl={data.joinUrl} contactQr={data.contactQr} />
+			<PlazaProjector
+				view={live.view}
+				qrSvg={data.qr}
+				joinUrl={data.joinUrl}
+				contactQr={data.contactQr}
+				onfullscreen={fs ? null : fullscreen}
+			/>
 		{:else if data.isPE}
-			<PEProjector view={live.view} qrSvg={data.qr} joinUrl={data.joinUrl} contactQr={data.contactQr} />
+			<PEProjector
+				view={live.view}
+				qrSvg={data.qr}
+				joinUrl={data.joinUrl}
+				contactQr={data.contactQr}
+			/>
 		{:else}
 			<SalaProjector view={live.view} qrSvg={data.qr} joinUrl={data.joinUrl} />
 		{/if}
 	</div>
-	{#if !fs}<button class="fsbtn" type="button" onclick={fullscreen}>Pantalla completa</button>{/if}
+	{#if !fs && !data.isPlaza}<button class="fsbtn" type="button" onclick={fullscreen}
+			>Pantalla completa</button
+		>{/if}
 </div>
 
 <style>
