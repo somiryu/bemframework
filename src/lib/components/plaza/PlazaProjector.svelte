@@ -353,7 +353,7 @@
 		color: var(--ink);
 	}
 	.join {
-		width: 19em;
+		width: 21em;
 		padding: 1.4em;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
