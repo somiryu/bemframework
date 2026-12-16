@@ -35,7 +35,7 @@ body {
 
 /* -------------------------------------------------------------------------
    Tipografía
-   Archivo = la voz del sistema. Newsreader = la voz humana.
+   Poppins = la voz de la marca. Newsreader = el registro académico de la prosa.
    ------------------------------------------------------------------------- */
 
 h1,
@@ -47,8 +47,8 @@ h6,
 .u-display {
 	font-family: var(--f-display);
 	font-weight: 700;
-	line-height: 1.06;
-	letter-spacing: -0.028em;
+	line-height: 1.12;
+	letter-spacing: -0.02em;
 	color: var(--c-ink);
 	text-wrap: balance;
 	margin: 0;
@@ -56,8 +56,8 @@ h6,
 
 h1 {
 	font-size: var(--t-4xl);
-	font-weight: 800;
-	letter-spacing: -0.038em;
+	font-weight: 700;
+	letter-spacing: -0.03em;
 }
 h2 {
 	font-size: var(--t-3xl);

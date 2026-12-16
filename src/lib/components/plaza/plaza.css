@@ -1,0 +1,191 @@
+/* «Behavior Is a Symptom» (EPC): BEM look and feel from the deck.
+   Poppins; violet, green, orange and red; paths A–D always in that order. */
+
+.pz {
+	--violet: #5e4e9d;
+	--violet-ink: #4a3d80;
+	--violet-tint: #efedf6;
+	--green: #3aab49;
+	--green-ink: #2c8a39;
+	--green-tint: #eaf6ec;
+	--orange: #f59928;
+	--orange-ink: #b86a0c;
+	--orange-tint: #fef3e5;
+	--red: #e9434b;
+	--red-ink: #c22d35;
+	--red-tint: #fdeced;
+	--ink: #2a2540;
+	--grey: #6b6680;
+	--bg: #f6f5fa;
+	--line: #e3e0ec;
+	--card: #ffffff;
+	--radius: 14px;
+	--shadow: 0 1px 2px rgba(42, 37, 64, 0.06), 0 6px 20px rgba(42, 37, 64, 0.06);
+
+	font-family: 'Poppins', system-ui, sans-serif;
+	color: var(--ink);
+	background: var(--bg);
+	line-height: 1.45;
+	-webkit-font-smoothing: antialiased;
+}
+.pz *,
+.pz *::before,
+.pz *::after {
+	box-sizing: border-box;
+}
+/* The site's app.css styles h1–h3 and p everywhere (Merriweather, sizes, muted color,
+   max width) and pads the body: undone here with low specificity, so each component's
+   own scoped styles still win. */
+body:has(.pz) {
+	padding: 0;
+	background: #f6f5fa;
+}
+.pz :where(h1, h2, h3, h4) {
+	font-family: inherit;
+	font-weight: 700;
+	font-size: 1.2em;
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+	color: inherit;
+	margin: 0;
+	max-width: none;
+	text-wrap: balance;
+}
+.pz :where(p) {
+	font-size: inherit;
+	color: inherit;
+	margin: 0;
+	max-width: none;
+}
+.pz button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+.pz button:disabled {
+	cursor: default;
+}
+
+.pz-eyebrow {
+	font-size: 0.72em;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--violet);
+}
+.pz-muted {
+	color: var(--grey);
+}
+.pz-card {
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+}
+
+/* Path color: set --c, --ci and --ct (main, ink, tint) on any element with .pz-path. */
+.pz-path.a {
+	--c: var(--violet);
+	--ci: var(--violet-ink);
+	--ct: var(--violet-tint);
+}
+.pz-path.b {
+	--c: var(--green);
+	--ci: var(--green-ink);
+	--ct: var(--green-tint);
+}
+.pz-path.c {
+	--c: var(--orange);
+	--ci: var(--orange-ink);
+	--ct: var(--orange-tint);
+}
+.pz-path.d {
+	--c: var(--red);
+	--ci: var(--red-ink);
+	--ct: var(--red-tint);
+}
+
+/* Hexagon badge with the path letter. */
+.pz-hex {
+	--s: 2.2em;
+	width: var(--s);
+	height: calc(var(--s) * 1.1547);
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+	background: var(--c, var(--violet));
+	color: #fff;
+	font-weight: 700;
+	font-size: 1em;
+	line-height: 1;
+}
+
+.pz-btn {
+	border: 0;
+	border-radius: 999px;
+	padding: 0.8em 1.3em;
+	background: var(--violet);
+	color: #fff !important;
+	font-weight: 600;
+	text-align: center;
+	text-decoration: none;
+	transition:
+		transform 0.12s ease,
+		background 0.12s ease;
+}
+.pz-btn:hover:not(:disabled) {
+	background: var(--violet-ink);
+}
+.pz-btn:active:not(:disabled) {
+	transform: scale(0.98);
+}
+.pz-btn:disabled {
+	opacity: 0.45;
+}
+.pz-btn.ghost {
+	background: transparent;
+	color: var(--violet) !important;
+	border: 1.5px solid var(--line);
+}
+.pz-btn.ghost:hover:not(:disabled) {
+	background: var(--violet-tint);
+}
+
+@keyframes pz-rise {
+	from {
+		opacity: 0;
+		transform: translateY(0.6em);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes pz-pop {
+	0% {
+		opacity: 0;
+		transform: scale(0.6) rotate(-8deg);
+	}
+	70% {
+		opacity: 1;
+		transform: scale(1.08) rotate(2deg);
+	}
+	100% {
+		transform: none;
+	}
+}
+.pz-rise {
+	animation: pz-rise 0.5s ease both;
+	animation-delay: var(--d, 0s);
+}
+.pz-pop {
+	animation: pz-pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+	animation-delay: var(--d, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+	.pz-rise,
+	.pz-pop {
+		animation: none;
+	}
+}

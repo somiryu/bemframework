@@ -81,6 +81,11 @@
 								</ul>
 							</div>
 						</div>
+						{#if m.code === 'P2'}
+							<a href={`/${lang}/workshops`} class="u-arrow model__more">
+								{lang === 'en' ? 'See live workshops' : 'Ver talleres en vivo'}
+							</a>
+						{/if}
 					</div>
 				</article>
 			{/each}
@@ -253,6 +258,13 @@
 	}
 
 	/* ═══════════════ MODELOS ═══════════════ */
+	.model__more {
+		display: inline-block;
+		margin-top: var(--s-sm);
+		font-family: var(--f-display);
+		font-weight: 600;
+		color: var(--c-ember);
+	}
 	.models {
 		display: flex;
 		flex-direction: column;

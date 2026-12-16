@@ -1,67 +1,89 @@
 /* =========================================================================
-   BEM — Sistema de diseño "Blueprint & Ember"
+   BEM — Sistema de diseño
    =========================================================================
    Fuente única de verdad para color, tipografía, espaciado y ritmo.
 
-   Concepto: el framework BEM trata sobre la tensión entre la arquitectura
-   del sistema y el impulso humano. El sistema tipográfico y cromático
-   codifica esa dualidad de forma literal:
+   Marca: el logo heptagonal de BEM y el look del deck (violeta, verde,
+   naranja y rojo sobre fondo lila muy claro).
 
-     · Azul blueprint (--c-system)  → estructura, reglas, arquitectura
-     · Ámbar ember     (--c-ember)  → motivación, calor, acción humana
-     · Archivo                      → la voz del sistema (títulos, UI, etiquetas)
-     · Newsreader                   → la voz humana (argumentos, casos, prosa)
-     · JetBrains Mono               → andamiaje estructural (numeración, datos)
+   Regla de color (BEM Brain · codigo_cromatico_drivers): en BEM los colores
+   SOLO hacen referencia a los drivers, agrupados en cuatro familias que
+   expresan una tensión motivacional:
 
-   Los siete colores de driver se conservan como escala semántica: codifican
-   información real del framework, no decoración.
+     · Lila    → Identidad Épica y Propósito (lo misional)
+     · Verde   → Descubrimiento (incertidumbre) · Empoderamiento (certeza)
+     · Naranja → Maestría (valerse por sí mismo) · Vinculación (apoyo de otros)
+     · Rojo    → Eficiencia · Hedonismo (eficiencia frente a derroche)
+
+   Por eso la interfaz (botones, enlaces, acentos) usa el violeta del
+   wordmark y neutros; verde, naranja y rojo aparecen sólo cuando se habla
+   de drivers (o en el logo). No se usan para decorar ni para estados.
+
+   Tipografía: Poppins es la voz de la marca (títulos, UI); Newsreader da
+   el registro académico a la prosa larga; JetBrains Mono, la numeración.
    ========================================================================= */
 
 :root {
 	/* ---------- Ground & ink ---------- */
-	--c-paper: #efeeea; /* papel cálido-neutro, superficie de lectura */
-	--c-paper-alt: #e7e5e0; /* bandas alternas, zonas hundidas */
+	--c-paper: #f7f6fb; /* fondo lila casi blanco, superficie de lectura */
+	--c-paper-alt: #efedf6; /* bandas alternas, zonas hundidas */
 	--c-surface: #ffffff; /* tarjetas, superficies elevadas */
-	--c-ink-deep: #14171b; /* anclas oscuras: hero, cierre, conversión */
-	--c-ink-deep-alt: #1d2128; /* superficie elevada dentro de zona oscura */
+	--c-ink-deep: #241d3f; /* anclas oscuras: hero, cierre, conversión */
+	--c-ink-deep-alt: #30285a; /* superficie elevada dentro de zona oscura */
 
-	--c-ink: #14171b; /* texto principal */
-	--c-ink-mid: #4a5058; /* texto secundario */
-	--c-ink-soft: #757b84; /* texto atenuado, metadatos */
-	--c-rule: #d6d4ce; /* hairlines, bordes */
-	--c-rule-soft: #e3e1dc;
+	--c-ink: #2a2540; /* texto principal */
+	--c-ink-mid: #4f4968; /* texto secundario */
+	--c-ink-soft: #6b6680; /* texto atenuado, metadatos */
+	--c-rule: #e0dcec; /* hairlines, bordes */
+	--c-rule-soft: #ebe8f3;
 
 	/* Texto sobre fondo oscuro */
-	--c-on-deep: #efeeea;
-	--c-on-deep-mid: #a9aeb6;
-	--c-on-deep-soft: #767d87;
-	--c-rule-deep: #2b3038;
+	--c-on-deep: #f4f2fb;
+	--c-on-deep-mid: #c4bedc;
+	--c-on-deep-soft: #9b94ba;
+	--c-rule-deep: #3d3468;
 
-	/* ---------- La dualidad ---------- */
-	--c-system: #1f3d5c; /* azul blueprint: estructura */
-	--c-system-lift: #2f5c88; /* variante para hover / fondo oscuro */
-	--c-system-wash: #e6ebf1; /* fondo teñido */
+	/* ---------- Marca (violeta del wordmark) ---------- */
+	/* Nombres heredados del sistema anterior: --c-system es el acento
+	   estructural (rótulos, bordes); --c-ember es la acción (CTA, enlaces). */
+	--c-system: #4a3d80; /* violeta tinta */
+	--c-system-lift: #5e4e9d;
+	--c-system-wash: #efedf6;
 
-	--c-ember: #c0502a; /* ámbar quemado: acción, CTA */
-	--c-ember-lift: #d9633a; /* hover */
-	--c-ember-wash: #f7eae4; /* fondo teñido */
+	--c-ember: #5e4e9d; /* violeta BEM: acción, CTA */
+	--c-ember-lift: #4a3d80; /* hover: se oscurece */
+	--c-ember-wash: #efedf6;
 
-	/* ---------- Siete drivers (escala semántica) ---------- */
-	--c-dr-identity: #5b3f97; /* Identidad Épica y Propósito */
-	--c-dr-discovery: #1c7a5e; /* Descubrimiento y Creatividad */
-	--c-dr-empowerment: #2f6d8f; /* Empoderamiento y Control */
-	--c-dr-mastery: #b26a12; /* Maestría y Progreso */
-	--c-dr-relatedness: #a34a76; /* Vinculación y Empatía */
-	--c-dr-efficiency: #4a6a2c; /* Eficiencia y Productividad */
-	--c-dr-hedonism: #b8452f; /* Hedonismo y Placer Estético */
+	/* ---------- Las cuatro familias de drivers ---------- */
+	--c-lila: #5e4e9d;
+	--c-lila-ink: #4a3d80; /* apto para texto */
+	--c-lila-tint: #efedf6;
+	--c-verde: #3aab49;
+	--c-verde-ink: #237530;
+	--c-verde-tint: #eaf6ec;
+	--c-naranja: #f59928;
+	--c-naranja-ink: #9a5606;
+	--c-naranja-tint: #fef3e5;
+	--c-rojo: #e9434b;
+	--c-rojo-ink: #c22d35;
+	--c-rojo-tint: #fdeced;
 
-	/* ---------- Estado ---------- */
-	--c-ok: #2a6a52;
-	--c-warn: #9a5f09;
-	--c-bad: #b03028;
+	/* ---------- Siete drivers → su familia (variante apta para texto) ---------- */
+	--c-dr-identity: var(--c-lila-ink); /* Identidad Épica y Propósito */
+	--c-dr-discovery: var(--c-verde-ink); /* Descubrimiento y Creatividad */
+	--c-dr-empowerment: var(--c-verde-ink); /* Empoderamiento y Control */
+	--c-dr-mastery: var(--c-naranja-ink); /* Maestría y Progreso */
+	--c-dr-relatedness: var(--c-naranja-ink); /* Vinculación y Empatía */
+	--c-dr-efficiency: var(--c-rojo-ink); /* Eficiencia y Productividad */
+	--c-dr-hedonism: var(--c-rojo-ink); /* Hedonismo y Placer Estético */
+
+	/* ---------- Estado (fuera del código de drivers: neutros tintados) ---------- */
+	--c-ok: #2f5d4a;
+	--c-warn: #6e5414;
+	--c-bad: #8f2a32;
 
 	/* ---------- Tipografía ---------- */
-	--f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+	--f-display: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
 	--f-prose: 'Newsreader', Georgia, 'Times New Roman', serif;
 	--f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -97,15 +119,15 @@
 	--gutter: clamp(1.25rem, 5vw, 3.5rem);
 
 	/* ---------- Forma ---------- */
-	/* Radios contenidos: el lenguaje es técnico, no blando. */
-	--r-xs: 2px;
-	--r-sm: 3px;
-	--r-md: 5px;
+	/* Radios del deck BEM: tarjetas suaves, lenguaje de juego. */
+	--r-xs: 4px;
+	--r-sm: 10px;
+	--r-md: 16px;
 	--r-pill: 999px;
 
-	--shadow-sm: 0 1px 2px rgba(20, 23, 27, 0.06);
-	--shadow-md: 0 4px 16px -4px rgba(20, 23, 27, 0.1), 0 1px 3px rgba(20, 23, 27, 0.05);
-	--shadow-lg: 0 18px 48px -12px rgba(20, 23, 27, 0.18), 0 4px 12px rgba(20, 23, 27, 0.06);
+	--shadow-sm: 0 1px 2px rgba(42, 37, 64, 0.06);
+	--shadow-md: 0 1px 2px rgba(42, 37, 64, 0.06), 0 6px 20px rgba(42, 37, 64, 0.07);
+	--shadow-lg: 0 18px 48px -12px rgba(42, 37, 64, 0.2), 0 4px 12px rgba(42, 37, 64, 0.06);
 
 	/* ---------- Movimiento ---------- */
 	--e-out: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -128,13 +150,13 @@
 	--c-ink-mid: var(--c-on-deep-mid);
 	--c-ink-soft: var(--c-on-deep-soft);
 	--c-rule: var(--c-rule-deep);
-	--c-rule-soft: #232830;
-	--c-system: #7fa8ce;
-	--c-system-lift: #9dbedd;
-	--c-system-wash: #1b2530;
-	--c-ember: #e8724a;
-	--c-ember-lift: #f18a63;
-	--c-ember-wash: #2c1a13;
+	--c-rule-soft: #362e60;
+	--c-system: #b9aff0;
+	--c-system-lift: #d2cbf7;
+	--c-system-wash: #30285a;
+	--c-ember: #7466c8;
+	--c-ember-lift: #8576d6;
+	--c-ember-wash: #30285a;
 
 	background-color: var(--c-ink-deep);
 	color: var(--c-on-deep);

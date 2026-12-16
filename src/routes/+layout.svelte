@@ -26,6 +26,7 @@
 	   Contacto se separa como acción, no como enlace más. */
 	const navLinks = $derived([
 		{ label: lang === 'en' ? 'Services' : 'Servicios', href: `/${lang}/services` },
+		{ label: lang === 'en' ? 'Workshops' : 'Talleres', href: `/${lang}/workshops` },
 		{ label: lang === 'en' ? 'Cases' : 'Casos', href: `/${lang}/cases` },
 		{
 			label: 'Framework',
@@ -49,8 +50,10 @@
 			title: lang === 'en' ? 'Work with me' : 'Trabajar juntos',
 			links: [
 				{ label: lang === 'en' ? 'Services' : 'Servicios', href: `/${lang}/services` },
+				{ label: lang === 'en' ? 'Workshops' : 'Talleres', href: `/${lang}/workshops` },
 				{ label: lang === 'en' ? 'Cases' : 'Casos', href: `/${lang}/cases` },
-				{ label: lang === 'en' ? 'Contact' : 'Contacto', href: `/${lang}/contact` }
+				{ label: lang === 'en' ? 'Contact' : 'Contacto', href: `/${lang}/contact` },
+				{ label: lang === 'en' ? 'Join a live workshop' : 'Entrar a un taller', href: `/${lang}/taller` }
 			]
 		},
 		{
@@ -84,19 +87,27 @@
 			page.url.pathname.includes('/learn/') ||
 			page.url.pathname.endsWith('/learn')
 	);
+
+	// Live workshops (/es/taller/...) bring their own full-page frame (the
+	// client's slide style), so they skip both the marketing chrome and the
+	// learn-theme wrapper.
+	const isTallerRoute = $derived(/^\/(es|en)\/taller(\/|$)/.test(page.url.pathname));
 </script>
 
 <svelte:head>
-	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="icon" href="/bem-logo.png" type="image/png" />
+	<link rel="apple-touch-icon" href="/bem-logo.png" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 	<link
-		href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+		href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
 		rel="stylesheet"
 	/>
 </svelte:head>
 
-{#if isChromeless}
+{#if isTallerRoute}
+	{@render children()}
+{:else if isChromeless}
 	<main class="learn-theme">
 		{@render children()}
 	</main>
@@ -106,27 +117,8 @@
 	<header class="site-header">
 		<div class="container header__inner">
 			<a href={`/${lang}`} class="brand" aria-label="BEM">
-				<!-- Marca: las dos curvas de la tesis. La punteada se apaga, la
-				     sólida se sostiene. Misma figura que el favicon. -->
-				<svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
-					<rect width="64" height="64" rx="9" fill="var(--c-ink-deep)" />
-					<path
-						d="M12 50 C18 50 20 20 26 20 C32 20 32 42 40 45"
-						fill="none"
-						stroke="var(--c-on-deep-soft)"
-						stroke-width="4"
-						stroke-linecap="round"
-						stroke-dasharray="1 7"
-					/>
-					<path
-						d="M12 51 C26 50 38 40 52 14"
-						fill="none"
-						stroke="var(--c-ember)"
-						stroke-width="6"
-						stroke-linecap="round"
-					/>
-				</svg>
-				<span class="brand__word">BEM</span>
+				<img class="brand__mark" src="/bem-logo.png" alt="" width="40" height="40" />
+				<span class="brand__word">BEM <span>Framework</span></span>
 			</a>
 
 			<nav class="nav" aria-label={lang === 'en' ? 'Main' : 'Principal'}>
@@ -275,16 +267,24 @@
 		flex: none;
 	}
 	.brand__mark {
-		width: 28px;
-		height: 28px;
+		width: 38px;
+		height: 38px;
 		flex: none;
+		transition: transform var(--d-base) var(--e-spring);
+	}
+	.brand:hover .brand__mark {
+		transform: rotate(-12deg) scale(1.06);
 	}
 	.brand__word {
 		font-family: var(--f-display);
-		font-weight: 800;
-		font-size: 1.15rem;
-		letter-spacing: -0.04em;
-		color: var(--c-ink);
+		font-weight: 700;
+		font-size: 1.1rem;
+		letter-spacing: -0.02em;
+		color: var(--c-lila-ink);
+	}
+	.brand__word span {
+		font-weight: 500;
+		color: var(--c-ink-mid);
 	}
 
 	.nav {
@@ -506,11 +506,18 @@
 	}
 
 	.footer__word {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.7rem;
 		font-family: var(--f-display);
-		font-weight: 800;
-		font-size: 1.6rem;
-		letter-spacing: -0.05em;
+		font-weight: 700;
+		font-size: 1.4rem;
+		letter-spacing: -0.02em;
 		color: var(--c-on-deep);
+	}
+	.footer__word img {
+		width: 44px;
+		height: 44px;
 	}
 
 	.footer__tag {
