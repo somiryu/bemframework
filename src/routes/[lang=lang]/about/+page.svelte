@@ -20,7 +20,7 @@
 					'What works in one context can fail spectacularly in another. A mechanic that drives a sales team can alienate a classroom; a loop that works for teenagers can insult a board of directors. Every design choice has to be an informed bet, not a template applied on faith.',
 				introText2:
 					'We have spent 12+ years studying and testing gamification designs across product, learning, culture and loyalty — learning as much from what failed as from what won 4 international awards.',
-				introLink: 'How we test a design',
+				introLink: 'What the BEM framework is',
 				teamTitle: 'The team',
 				team: [
 					{
@@ -68,7 +68,7 @@
 					'Lo que funciona en un contexto puede fallar espectacularmente en otro. Una mecánica que impulsa a un equipo de ventas puede alienar a un aula; un bucle que funciona con adolescentes puede resultar insultante para una junta directiva. Cada decisión de diseño tiene que ser una apuesta informada, no una plantilla aplicada por fe.',
 				introText2:
 					'Llevamos más de 12 años estudiando y probando diseños de gamificación en producto, formación, cultura y lealtad — aprendiendo tanto de lo que falló como de lo que ganó 4 premios internacionales.',
-				introLink: 'Cómo probamos un diseño',
+				introLink: 'Qué es el framework BEM',
 				teamTitle: 'El equipo',
 				team: [
 					{
@@ -127,7 +127,7 @@
 			<div class="split__main">
 				<p class="u-prose__p">{t.introText1}</p>
 				<p class="u-prose__p">{t.introText2}</p>
-				<a href={`/${lang}/framework/experiments`} class="u-arrow">{t.introLink}</a>
+				<a href={`/${lang}/framework`} class="u-arrow">{t.introLink}</a>
 			</div>
 		</div>
 	</div>

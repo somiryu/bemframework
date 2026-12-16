@@ -193,6 +193,7 @@
 		? 'Chatea con el Discípulo BEM, el copiloto de IA conectado a la vault de conocimiento BEM.'
 		: 'Chat with the BEM Disciple, the AI copilot connected to the BEM knowledge vault.'}
 	{lang}
+	noindex
 />
 
 <HeroSection

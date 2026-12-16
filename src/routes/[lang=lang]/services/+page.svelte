@@ -83,7 +83,7 @@
 						</div>
 						{#if m.code === 'P2'}
 							<a href={`/${lang}/workshops`} class="u-arrow model__more">
-								{lang === 'en' ? 'See live workshops' : 'Ver talleres en vivo'}
+								{lang === 'en' ? 'See the learning games' : 'Ver los juegos de aprendizaje'}
 							</a>
 						{/if}
 					</div>

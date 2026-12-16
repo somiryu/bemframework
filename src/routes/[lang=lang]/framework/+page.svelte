@@ -1,234 +1,319 @@
+<!--
+	/framework — página pilar: ¿qué es BEM?
+	Contenido en $lib/content/framework.ts, escrito desde el BEM Brain.
+	Estructura AEO: H1 = la pregunta, respuesta citable arriba, una H2 por
+	sub-pregunta con su propia respuesta, FAQ visible + FAQPage en JSON-LD.
+-->
 <script lang="ts">
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
+	import { framework, driverEntries, families, FRAMEWORK_REVIEWED_AT } from '$lib/content/framework';
+	import { ids } from '$lib/seo/schema';
+	import { page } from '$app/state';
+	import type { Lang } from '$lib/content/site';
 
 	let { data }: { data: PageData } = $props();
-	const lang = $derived(data.lang as 'en' | 'es');
+	const lang = $derived(data.lang as Lang);
+	const t = $derived(framework[lang]);
+	const origin = $derived(page.url.origin);
 
-	// El orden reproduce exactamente el submenú de Framework en la cabecera
-	// (src/routes/+layout.svelte) — antes el hub mostraba 4 de las 7
-	// subpáginas y el menú mostraba otras 4 distintas, dos conjuntos que no
-	// se solapaban (auditoría NAV-01). Ahora hay una sola lista.
-	const t = $derived(
-		{
-			en: {
-				title: 'The BEM Framework | Behavior · Experience · Meaning',
-				desc: 'The full BEM framework map: philosophy, foundations, mechanics, architecture, subframeworks, comparisons and experiments.',
-				eyebrow: 'Framework',
-				title_h1: 'Behavior · Experience · Meaning',
-				lede: 'A systemic design discipline, mapped in seven parts. Start wherever your question is — each page stands on its own, and links to the ones it depends on.',
-				sections: [
-					{
-						num: '01',
-						title: 'Overview',
-						desc: 'The three paradigms — Behavioral, Experiential, Meaningful — and why BEM evaluates systems across all three instead of optimising one.',
-						href: 'overview'
-					},
-					{
-						num: '02',
-						title: 'Foundations',
-						desc: 'The psychological ground BEM stands on: autotelic activity, psychological autonomy, cognitive scaffolding.',
-						href: 'foundations'
-					},
-					{
-						num: '03',
-						title: 'Mechanics',
-						desc: 'The 7 intrinsic drivers with their 14 sub-archetypes, and the GFR grammar that structures goals and feedback.',
-						href: 'mechanics'
-					},
-					{
-						num: '04',
-						title: 'Structure',
-						desc: 'The MCPFT action model and Organismic Integration Theory — how BEM classifies what a user is actually doing, and why.',
-						href: 'structure'
-					},
-					{
-						num: '05',
-						title: 'Subframeworks',
-						desc: 'The operational toolkit: goal design, game loops, feedback, points, challenge, incentives, competition and metrics.',
-						href: 'subframeworks'
-					},
-					{
-						num: '06',
-						title: 'Compare',
-						desc: 'BEM set against Octalysis, the Hexad, ADDIE, the Hook Model and Self-Determination Theory — what each gets right and where BEM picks up.',
-						href: 'compare'
-					},
-					{
-						num: '07',
-						title: 'Experiments',
-						desc: 'How the framework itself gets tested: heuristic audits and iteration loops on live systems.',
-						href: 'experiments'
-					}
-				]
-			},
-			es: {
-				title: 'El Marco BEM | Behavior · Experience · Meaning',
-				desc: 'El mapa completo del marco BEM: filosofía, fundamentos, mecánicas, arquitectura, subframeworks, comparativas y experimentos.',
-				eyebrow: 'Framework',
-				title_h1: 'Behavior · Experience · Meaning',
-				lede: 'Una disciplina de diseño sistémico, mapeada en siete partes. Entra por donde esté tu pregunta — cada página se sostiene sola, y enlaza a las que necesita.',
-				sections: [
-					{
-						num: '01',
-						title: 'Visión general',
-						desc: 'Los tres paradigmas — Conductual, Experiencial, de Sentido — y por qué BEM evalúa un sistema en los tres a la vez, no optimizando sólo uno.',
-						href: 'overview'
-					},
-					{
-						num: '02',
-						title: 'Fundamentos',
-						desc: 'La base psicológica sobre la que se sostiene BEM: actividad autotélica, autonomía psicológica, andamiaje cognitivo.',
-						href: 'foundations'
-					},
-					{
-						num: '03',
-						title: 'Mecánicas',
-						desc: 'Los 7 motivadores intrínsecos con sus 14 subarquetipos, y la gramática GFR que estructura metas y feedback.',
-						href: 'mechanics'
-					},
-					{
-						num: '04',
-						title: 'Estructura',
-						desc: 'El modelo de acciones MCPFT y la Teoría de la Integración Organísmica — cómo clasifica BEM lo que un usuario está haciendo de verdad, y por qué.',
-						href: 'structure'
-					},
-					{
-						num: '05',
-						title: 'Subframeworks',
-						desc: 'La caja de herramientas operativa: diseño de metas, bucles de juego, feedback, puntos, retos, incentivos, competencia y métricas.',
-						href: 'subframeworks'
-					},
-					{
-						num: '06',
-						title: 'Comparar',
-						desc: 'BEM frente a Octalysis, el Hexad, ADDIE, el Hook Model y la Teoría de la Autodeterminación — qué acierta cada uno y dónde continúa BEM.',
-						href: 'compare'
-					},
-					{
-						num: '07',
-						title: 'Experimentos',
-						desc: 'Cómo se pone a prueba el propio marco: auditorías heurísticas y ciclos de iteración sobre sistemas reales.',
-						href: 'experiments'
-					}
-				]
-			}
-		}[lang]
-	);
+	const familyOrder = ['lila', 'verde', 'naranja', 'rojo'] as const;
+
+	const schema = $derived({
+		'@type': 'Article',
+		'@id': `${origin}/${lang}/framework#article`,
+		headline: t.title,
+		description: t.answer,
+		inLanguage: lang,
+		dateModified: FRAMEWORK_REVIEWED_AT,
+		author: { '@id': ids.person(origin) },
+		publisher: { '@id': ids.org(origin) },
+		about: { '@id': ids.framework(origin) },
+		mainEntityOfPage: { '@id': `${origin}/${lang}/framework#webpage` }
+	});
 </script>
 
-<SEO title={t.title} description={t.desc} {lang} />
+<SEO
+	title={t.seoTitle}
+	description={t.seoDesc}
+	{lang}
+	ogType="article"
+	modified={FRAMEWORK_REVIEWED_AT}
+	faq={t.faq.map((f) => ({ question: f.q, answer: f.a }))}
+	{schema}
+	breadcrumbs={[
+		{ name: 'BEM', path: `/${lang}` },
+		{ name: 'Framework', path: `/${lang}/framework` }
+	]}
+/>
 
-<section class="hub">
-	<div class="container container--text">
-		<p class="u-label u-label--ember">{t.eyebrow}</p>
-		<h1 class="hub__title">{t.title_h1}</h1>
-		<p class="u-lede">{t.lede}</p>
-	</div>
-</section>
+<article>
+	<header class="page-hero">
+		<div class="container">
+			<p class="u-label u-label--ember">{t.eyebrow}</p>
+			<h1 class="page-hero__title">{t.title}</h1>
+			<p class="answer">{t.answer}</p>
+			<p class="reviewed">
+				{t.reviewed} · <time datetime={FRAMEWORK_REVIEWED_AT}>{FRAMEWORK_REVIEWED_AT}</time>
+			</p>
 
-<section class="section section--tight">
-	<div class="container container--text">
-		<ol class="map">
-			{#each t.sections as s}
-				<li class="map__item">
-					<a href={`/${lang}/framework/${s.href}`} class="map__link">
-						<span class="map__num u-mono">{s.num}</span>
-						<span class="map__body">
-							<span class="map__title">{s.title}</span>
-							<span class="map__desc">{s.desc}</span>
-						</span>
-						<span class="map__go" aria-hidden="true">→</span>
-					</a>
-				</li>
+			<nav class="toc" aria-label={lang === 'es' ? 'En esta página' : 'On this page'}>
+				{#each t.sections as s}
+					<a href={`#${s.id}`}>{s.q}</a>
+				{/each}
+				<a href="#drivers">{t.driversTitle}</a>
+				<a href="#faq">{t.faqTitle}</a>
+			</nav>
+		</div>
+	</header>
+
+	{#each t.sections as s, i}
+		<section class="section--tight" class:section--alt={i % 2 === 0} id={s.id}>
+			<div class="container">
+				<h2 class="q">{s.q}</h2>
+				<p class="answer answer--plain">{s.answer}</p>
+				{#if s.points}
+					<dl class="points" class:points--five={s.points.length === 5}>
+						{#each s.points as p}
+							<div class="point">
+								<dt>{p.term}</dt>
+								<dd>{p.text}</dd>
+							</div>
+						{/each}
+					</dl>
+				{/if}
+			</div>
+		</section>
+	{/each}
+
+	<!-- ═══════════════ DRIVERS ═══════════════ -->
+	<section class="section" id="drivers">
+		<div class="container">
+			<h2 class="q">{t.driversTitle}</h2>
+			<p class="answer answer--plain">{t.driversAnswer}</p>
+
+			{#each familyOrder as fam}
+				{@const list = driverEntries.filter((d) => d.family === fam)}
+				<div class="family family--{fam}">
+					<h3 class="family__head">
+						<span class="family-dot family-dot--{fam}" aria-hidden="true"></span>
+						{families[fam][lang]}
+						<span class="family__tension">{families[fam].tension[lang]}</span>
+					</h3>
+					<div class="drivers">
+						{#each list as d}
+							<article class="driver" id={`driver-${d.slug}`}>
+								<h4 class="driver__name">{d.name[lang]}</h4>
+								<p class="driver__text">{d.summary[lang]}</p>
+								<p class="driver__arch">
+									<span class="u-label">{t.archetypesLabel}</span>
+									{d.archetypes[lang]}
+								</p>
+							</article>
+						{/each}
+					</div>
+				</div>
 			{/each}
-		</ol>
-	</div>
-</section>
+			<p class="note">{t.familiesNote}</p>
+		</div>
+	</section>
+
+	<!-- ═══════════════ FAQ ═══════════════ -->
+	<section class="section section--alt" id="faq">
+		<div class="container">
+			<h2 class="q">{t.faqTitle}</h2>
+			<div class="faq">
+				{#each t.faq as f}
+					<details>
+						<summary>{f.q}</summary>
+						<p>{f.a}</p>
+					</details>
+				{/each}
+			</div>
+		</div>
+	</section>
+
+	<!-- ═══════════════ SEGUIR ═══════════════ -->
+	<section class="section--tight">
+		<div class="container more">
+			<a class="more__card" href={`/${lang}/framework/glossary`}>
+				<span class="u-label">01</span>
+				<strong>{t.more.glossary}</strong>
+				<span class="u-arrow">→</span>
+			</a>
+			<a class="more__card" href={`/${lang}/framework/compare`}>
+				<span class="u-label">02</span>
+				<strong>{t.more.compare}</strong>
+				<span class="u-arrow">→</span>
+			</a>
+			<a class="more__card" href={`/${lang}/games`}>
+				<span class="u-label">03</span>
+				<strong>{t.more.games}</strong>
+				<span class="u-arrow">→</span>
+			</a>
+			<a class="more__card" href={`/${lang}/academy/manifesto`}>
+				<span class="u-label">04</span>
+				<strong
+					>{lang === 'es'
+						? 'Ensayo: más allá de puntos e insignias'
+						: 'Essay: beyond points and badges'}</strong
+				>
+				<span class="u-arrow">→</span>
+			</a>
+		</div>
+	</section>
+</article>
 
 <style>
-	.hub {
-		padding-block: clamp(3rem, 7vw, 5.5rem) clamp(1.5rem, 3vw, 2.5rem);
+	.toc {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: var(--s-md);
 	}
-	.hub__title {
-		margin-block: var(--s-xs) var(--s-sm);
-		font-size: var(--t-3xl);
+	.toc a {
+		font-size: var(--t-sm);
+		padding: 0.4rem 0.8rem;
+		border: 1px solid var(--c-rule);
+		border-radius: var(--r-pill);
+		background: var(--c-surface);
+		color: var(--c-ink-mid);
+		transition: border-color var(--d-fast), color var(--d-fast);
+	}
+	.toc a:hover {
+		border-color: var(--c-lila);
+		color: var(--c-lila-ink);
 	}
 
-	.map {
-		border-top: 1px solid var(--c-rule);
+	.q {
+		font-size: var(--t-2xl);
+		max-width: 26ch;
+		margin-bottom: var(--s-sm);
 	}
 
-	.map__item {
-		border-bottom: 1px solid var(--c-rule);
-	}
-
-	.map__link {
+	.points {
 		display: grid;
-		grid-template-columns: 3rem minmax(0, 1fr) auto;
-		align-items: baseline;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 		gap: var(--s-sm);
-		padding-block: var(--s-md);
-		transition: gap var(--d-base) var(--e-out);
+		margin-top: var(--s-md);
 	}
-	.map__link:hover {
-		gap: var(--s-md);
+	.points--five {
+		grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+	}
+	.point {
+		background: var(--c-surface);
+		border: 1px solid var(--c-rule);
+		border-radius: var(--r-md);
+		padding: var(--s-md);
+	}
+	.point dt {
+		font-family: var(--f-display);
+		font-weight: 700;
+		color: var(--c-lila-ink);
+		margin-bottom: var(--s-2xs);
+	}
+	.point dd {
+		margin: 0;
+		color: var(--c-ink-mid);
+		line-height: 1.6;
+		font-size: var(--t-sm);
 	}
 
-	.map__num {
-		font-size: var(--t-xs);
-		font-weight: 600;
-		letter-spacing: 0.1em;
+	/* ── Drivers por familia ── */
+	.family {
+		margin-top: var(--s-lg);
+	}
+	.family__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem;
+		font-size: var(--t-md);
+		margin-bottom: var(--s-sm);
+	}
+	.family__tension {
+		font-family: var(--f-prose);
+		font-weight: 400;
+		font-style: italic;
 		color: var(--c-ink-soft);
-		transition: color var(--d-fast) var(--e-out);
 	}
-	.map__link:hover .map__num {
-		color: var(--c-ember);
+	.drivers {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+		gap: var(--s-sm);
 	}
-
-	.map__body {
+	.driver {
+		background: var(--c-surface);
+		border: 1px solid var(--c-rule);
+		border-top: 4px solid var(--fam);
+		border-radius: var(--r-md);
+		padding: var(--s-md);
+		scroll-margin-top: 6rem;
+	}
+	.family--lila {
+		--fam: var(--c-lila);
+		--fam-ink: var(--c-lila-ink);
+	}
+	.family--verde {
+		--fam: var(--c-verde);
+		--fam-ink: var(--c-verde-ink);
+	}
+	.family--naranja {
+		--fam: var(--c-naranja);
+		--fam-ink: var(--c-naranja-ink);
+	}
+	.family--rojo {
+		--fam: var(--c-rojo);
+		--fam-ink: var(--c-rojo-ink);
+	}
+	.driver__name {
+		font-size: var(--t-md);
+		color: var(--fam-ink);
+	}
+	.driver__text {
+		margin-block: var(--s-2xs) var(--s-sm);
+		color: var(--c-ink-mid);
+		line-height: 1.6;
+	}
+	.driver__arch {
+		font-size: var(--t-sm);
+		color: var(--c-ink);
 		display: flex;
 		flex-direction: column;
-		gap: 0.25rem;
+		gap: 0.2rem;
+	}
+	.note {
+		margin-top: var(--s-md);
+		max-width: 60ch;
+		font-family: var(--f-prose);
+		font-style: italic;
+		color: var(--c-ink-soft);
 	}
 
-	.map__title {
-		font-family: var(--f-display);
-		font-size: var(--t-xl);
-		font-weight: 700;
-		letter-spacing: -0.024em;
+	.more {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+		gap: var(--s-sm);
+	}
+	.more__card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--s-2xs);
+		padding: var(--s-md);
+		border-radius: var(--r-md);
+		background: var(--c-lila-tint);
 		color: var(--c-ink);
+		transition: transform var(--d-base) var(--e-out);
 	}
-
-	.map__desc {
-		font-size: var(--t-sm);
-		line-height: 1.55;
-		color: var(--c-ink-mid);
-		max-width: 56ch;
+	.more__card:hover {
+		transform: translateY(-3px);
 	}
-
-	.map__go {
-		align-self: center;
+	.more__card strong {
 		font-family: var(--f-display);
-		font-size: var(--t-lg);
+		font-size: var(--t-md);
+	}
+	.more__card .u-arrow {
 		color: var(--c-ember);
-		opacity: 0;
-		transform: translateX(-0.4em);
-		transition:
-			opacity var(--d-base) var(--e-out),
-			transform var(--d-base) var(--e-out);
-	}
-	.map__link:hover .map__go {
-		opacity: 1;
-		transform: translateX(0);
-	}
-
-	@media (max-width: 640px) {
-		.map__link {
-			grid-template-columns: 2.25rem minmax(0, 1fr);
-		}
-		.map__go {
-			display: none;
-		}
+		margin-top: auto;
 	}
 </style>

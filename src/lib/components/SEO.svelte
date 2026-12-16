@@ -1,5 +1,18 @@
+<!--
+	SEO y AEO de cada página.
+
+	· canonical sin parámetros, hreflang es/en/x-default.
+	· JSON-LD: el grafo del sitio (Organization, Person, WebSite) vive en
+	  $lib/seo/schema.ts y se emite aquí junto con lo propio de la página
+	  (`schema`: Article, FAQPage, Course, DefinedTermSet…), todo en un solo
+	  @graph enlazado por @id para que los motores de respuesta entiendan
+	  quién dice qué.
+	· `faq` genera FAQPage: el contenido de las preguntas debe estar también
+	  visible en la página.
+-->
 <script lang="ts">
 	import { page } from '$app/state';
+	import { siteGraph, breadcrumbList, ids, type Crumb } from '$lib/seo/schema';
 
 	interface Props {
 		title: string;
@@ -9,73 +22,70 @@
 		ogType?: string;
 		lang: 'en' | 'es';
 		faq?: Array<{ question: string; answer: string }>;
+		/** Nodos schema.org propios de la página. */
+		schema?: Record<string, unknown> | Record<string, unknown>[];
+		breadcrumbs?: Crumb[];
+		noindex?: boolean;
+		/** Fecha ISO de la última revisión del contenido. */
+		modified?: string;
 	}
 
-	let { 
-		title, 
-		description, 
-		keywords = '', 
-		image = '/bem-logo.png', 
+	let {
+		title,
+		description,
+		keywords = '',
+		image = '/bem-logo.png',
 		ogType = 'website',
 		lang,
-		faq
+		faq,
+		schema,
+		breadcrumbs,
+		noindex = false,
+		modified
 	}: Props = $props();
 
-	const url = $derived(page.url.href);
-	const siteName = 'BEM Framework';
-	const twitterHandle = '@javiervelasquez'; // Assuming based on creator section
+	const origin = $derived(page.url.origin);
+	const path = $derived(page.url.pathname);
+	const url = $derived(`${origin}${path}`);
+	const otherLang = $derived(lang === 'en' ? 'es' : 'en');
+	const otherPath = $derived(path.replace(/^\/(es|en)(?=\/|$)/, `/${otherLang}`));
+	const imageUrl = $derived(image.startsWith('http') ? image : `${origin}${image}`);
 
-	const alternateLang = $derived(lang === 'en' ? 'es' : 'en');
-	const alternateUrl = $derived.by(() => {
-		const currentPath = page.url.pathname;
-		if (lang === 'en') {
-			return currentPath.replace('/en', '/es');
-		} else {
-			return currentPath.replace('/es', '/en');
+	const graph = $derived.by(() => {
+		const nodes: Record<string, unknown>[] = [...siteGraph(origin)];
+
+		nodes.push({
+			'@type': 'WebPage',
+			'@id': `${url}#webpage`,
+			url,
+			name: title,
+			description,
+			inLanguage: lang,
+			isPartOf: { '@id': ids.website(origin) },
+			publisher: { '@id': ids.org(origin) },
+			...(modified ? { dateModified: modified } : {}),
+			...(breadcrumbs?.length ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {})
+		});
+
+		if (breadcrumbs?.length) nodes.push(breadcrumbList(origin, url, breadcrumbs));
+
+		if (faq?.length) {
+			nodes.push({
+				'@type': 'FAQPage',
+				'@id': `${url}#faq`,
+				inLanguage: lang,
+				isPartOf: { '@id': `${url}#webpage` },
+				mainEntity: faq.map((item) => ({
+					'@type': 'Question',
+					name: item.question,
+					acceptedAnswer: { '@type': 'Answer', text: item.answer }
+				}))
+			});
 		}
-	});
 
-	// Structured Data for AEO
-	const jsonLd = $derived({
-		'@context': 'https://schema.org',
-		'@type': 'CreativeWork',
-		name: siteName,
-		description: description,
-		url: url,
-		inLanguage: lang,
-		author: {
-			'@type': 'Person',
-			name: 'Javier Velásquez',
-			jobTitle: 'Gamification Designer',
-			url: 'https://www.linkedin.com/in/javier-velasquez-game/'
-		},
-		publisher: {
-			'@type': 'Organization',
-			name: siteName,
-			logo: {
-				'@type': 'ImageObject',
-				url: `${page.url.origin}/bem-logo.png`
-			}
-		}
+		if (schema) nodes.push(...(Array.isArray(schema) ? schema : [schema]));
+		return { '@context': 'https://schema.org', '@graph': nodes };
 	});
-
-	// Structured Data for FAQ Page (AEO / AI optimization)
-	const faqJsonLd = $derived(
-		faq && faq.length > 0
-			? {
-					'@context': 'https://schema.org',
-					'@type': 'FAQPage',
-					mainEntity: faq.map((item) => ({
-						'@type': 'Question',
-						name: item.question,
-						acceptedAnswer: {
-							'@type': 'Answer',
-							text: item.answer
-						}
-					}))
-			  }
-			: null
-	);
 </script>
 
 <svelte:head>
@@ -84,34 +94,33 @@
 	{#if keywords}
 		<meta name="keywords" content={keywords} />
 	{/if}
+	{#if noindex}
+		<meta name="robots" content="noindex, follow" />
+	{:else}
+		<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+	{/if}
 	<link rel="canonical" href={url} />
 
-	<!-- Hreflang for SEO -->
 	<link rel="alternate" hreflang={lang} href={url} />
-	<link rel="alternate" hreflang={alternateLang} href={`${page.url.origin}${alternateUrl}`} />
-	<link rel="alternate" hreflang="x-default" href={`${page.url.origin}/en`} />
+	<link rel="alternate" hreflang={otherLang} href={`${origin}${otherPath}`} />
+	<link
+		rel="alternate"
+		hreflang="x-default"
+		href={`${origin}${path.replace(/^\/(es|en)(?=\/|$)/, '/es')}`}
+	/>
 
-	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content={ogType} />
 	<meta property="og:url" content={url} />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
-	<meta property="og:image" content={`${page.url.origin}${image}`} />
-	<meta property="og:site_name" content={siteName} />
+	<meta property="og:image" content={imageUrl} />
+	<meta property="og:site_name" content="BEM Framework" />
+	<meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
 
-	<!-- Twitter -->
-	<meta property="twitter:card" content="summary_large_image" />
-	<meta property="twitter:url" content={url} />
-	<meta property="twitter:title" content={title} />
-	<meta property="twitter:description" content={description} />
-	<meta property="twitter:image" content={`${page.url.origin}${image}`} />
-	{#if twitterHandle}
-		<meta property="twitter:creator" content={twitterHandle} />
-	{/if}
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
+	<meta name="twitter:image" content={imageUrl} />
 
-	<!-- Structured Data -->
-	{@html `<script type="application/ld+json">${JSON.stringify(jsonLd)}<\/script>`}
-	{#if faqJsonLd}
-		{@html `<script type="application/ld+json">${JSON.stringify(faqJsonLd)}<\/script>`}
-	{/if}
+	{@html `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}<\/script>`}
 </svelte:head>

@@ -14,7 +14,7 @@
 
 		<div class="drivers">
 			{#each items as d}
-				<a href={`/${lang}/drivers/${d.slug}`} class={`driver-card ${d.color}`}>
+				<a href={`/${lang}/framework#driver-${d.slug}`} class={`driver-card ${d.color}`}>
 					<strong>{d.title}</strong>
 					<p>{d.description}</p>
 					<span class="btn-text">{lang === 'en' ? 'Learn more' : 'Saber más'} →</span>

@@ -5,6 +5,8 @@
 	import { landing } from '$lib/content/landing';
 	import { services, domains, clients, clientLabel, CREDENTIALS, type Lang } from '$lib/content/site';
 	import { cases } from '$lib/content/cases';
+	import { liveGames, academy } from '$lib/content/games';
+	import { framework } from '$lib/content/framework';
 
 	let { data }: { data: PageData } = $props();
 	const lang = $derived(data.lang as Lang);
@@ -92,6 +94,11 @@
 			</div>
 		</div>
 
+		<div class="whatis">
+			<h3 class="whatis__q">{framework[lang].title}</h3>
+			<p class="answer">{framework[lang].answer}</p>
+		</div>
+
 		<ol class="beats">
 			{#each t.method.beats as beat}
 				<li class="beat">
@@ -175,6 +182,46 @@
 		</ul>
 
 		<p class="domains__note">{t.domains.note}</p>
+	</div>
+</section>
+
+<!-- ═══════════════ 6b. JUEGOS DE APRENDIZAJE ═══════════════ -->
+<section class="section" id="juegos">
+	<div class="container">
+		<div class="split">
+			<div class="split__aside">
+				<p class="u-label u-label--ember">{lang === 'es' ? 'Juegos de aprendizaje' : 'Learning games'}</p>
+			</div>
+			<div class="split__main">
+				<h2>{lang === 'es' ? 'BEM también se aprende jugando' : 'BEM is also learned by playing'}</h2>
+				<p class="u-lede">
+					{lang === 'es'
+						? 'Juegos de votación en vivo para clases, talleres y charlas, y un curso gamificado de siete misiones. Se juegan aquí mismo, con un código y un celular.'
+						: 'Live voting games for classes, workshops and talks, and a seven-mission gamified course. They are played right here, with a code and a phone.'}
+				</p>
+			</div>
+		</div>
+
+		<ul class="games">
+			{#each liveGames[lang] as g}
+				<li>
+					<a class="game" href={`/${lang}/games/${g.slug}`}>
+						<strong>{g.title}</strong>
+						<span>{g.audience} · {g.duration}</span>
+					</a>
+				</li>
+			{/each}
+			<li>
+				<a class="game game--academy" href={`/${lang}/games/omie-academy`}>
+					<strong>{academy[lang].title}</strong>
+					<span>{lang === 'es' ? 'Curso · siete misiones' : 'Course · seven missions'}</span>
+				</a>
+			</li>
+		</ul>
+
+		<p class="section__out">
+			<a href={`/${lang}/games`} class="u-arrow">{lang === 'es' ? 'Ver todos los juegos y entrar con un código' : 'See all games and join with a code'}</a>
+		</p>
 	</div>
 </section>
 
@@ -698,5 +745,51 @@
 		font-size: var(--t-xs);
 		letter-spacing: 0.04em;
 		color: var(--c-on-deep-soft);
+	}
+	/* ── ¿Qué es BEM? y juegos ── */
+	.whatis {
+		margin-top: var(--s-lg);
+	}
+	.whatis__q {
+		font-size: var(--t-lg);
+		margin-bottom: var(--s-xs);
+	}
+	.games {
+		list-style: none;
+		padding: 0;
+		margin: var(--s-lg) 0 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		gap: var(--s-sm);
+	}
+	.game {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		height: 100%;
+		padding: var(--s-md);
+		border-radius: var(--r-md);
+		background: var(--c-surface);
+		border: 1px solid var(--c-rule);
+		border-top: 4px solid var(--c-lila);
+		color: var(--c-ink);
+		box-shadow: var(--shadow-sm);
+		transition: transform var(--d-base) var(--e-out), box-shadow var(--d-base) var(--e-out);
+	}
+	.game:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-md);
+	}
+	.game strong {
+		font-family: var(--f-display);
+		font-size: var(--t-md);
+	}
+	.game span {
+		font-size: var(--t-sm);
+		color: var(--c-ink-soft);
+	}
+	.game--academy {
+		background: var(--c-lila-tint);
+		border-top-color: var(--c-verde);
 	}
 </style>

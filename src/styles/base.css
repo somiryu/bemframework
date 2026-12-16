@@ -498,3 +498,135 @@ select {
 .prose img {
 	border: 1px solid var(--c-rule);
 }
+
+/* -------------------------------------------------------------------------
+   Piezas AEO compartidas
+   Bloque de respuesta (40–60 palabras, citable), preguntas frecuentes y
+   fecha de revisión. Ver BEM Brain · aeo_answer_engine_optimization.md
+   ------------------------------------------------------------------------- */
+
+.page-hero {
+	padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+}
+.page-hero__title {
+	font-size: var(--t-3xl);
+	max-width: 20ch;
+	margin-block: var(--s-xs) var(--s-sm);
+}
+
+.crumbs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	font-size: var(--t-sm);
+	color: var(--c-ink-soft);
+	margin-bottom: var(--s-sm);
+}
+.crumbs a {
+	color: var(--c-ink-mid);
+}
+.crumbs a:hover {
+	color: var(--c-ember);
+}
+.crumbs span[aria-hidden] {
+	color: var(--c-rule);
+}
+
+.answer {
+	max-width: 46rem;
+	font-family: var(--f-prose);
+	font-size: var(--t-lg);
+	line-height: 1.6;
+	color: var(--c-ink);
+	padding: var(--s-sm) var(--s-md);
+	background: var(--c-surface);
+	border: 1px solid var(--c-rule);
+	border-left: 4px solid var(--c-lila);
+	border-radius: var(--r-sm);
+	box-shadow: var(--shadow-sm);
+}
+.answer--plain {
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	font-size: var(--t-md);
+	color: var(--c-ink-mid);
+}
+
+.reviewed {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	margin-top: var(--s-sm);
+	font-family: var(--f-mono);
+	font-size: var(--t-xs);
+	letter-spacing: 0.04em;
+	color: var(--c-ink-soft);
+}
+.reviewed::before {
+	content: '';
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	background: var(--c-verde);
+}
+
+.faq {
+	max-width: 52rem;
+	border-top: 1px solid var(--c-rule);
+}
+.faq details {
+	border-bottom: 1px solid var(--c-rule);
+	padding-block: var(--s-sm);
+}
+.faq summary {
+	cursor: pointer;
+	list-style: none;
+	display: flex;
+	justify-content: space-between;
+	gap: var(--s-sm);
+	font-family: var(--f-display);
+	font-weight: 600;
+	font-size: var(--t-md);
+	color: var(--c-ink);
+}
+.faq summary::-webkit-details-marker {
+	display: none;
+}
+.faq summary::after {
+	content: '+';
+	flex: none;
+	color: var(--c-lila);
+	font-weight: 700;
+	transition: transform var(--d-fast) var(--e-out);
+}
+.faq details[open] summary::after {
+	transform: rotate(45deg);
+}
+.faq details p {
+	margin-top: var(--s-xs);
+	max-width: 62ch;
+	line-height: 1.65;
+	color: var(--c-ink-mid);
+}
+
+.family-dot {
+	display: inline-block;
+	width: 0.7rem;
+	height: 0.7rem;
+	border-radius: 50%;
+	flex: none;
+}
+.family-dot--lila {
+	background: var(--c-lila);
+}
+.family-dot--verde {
+	background: var(--c-verde);
+}
+.family-dot--naranja {
+	background: var(--c-naranja);
+}
+.family-dot--rojo {
+	background: var(--c-rojo);
+}

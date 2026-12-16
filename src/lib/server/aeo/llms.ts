@@ -1,0 +1,87 @@
+/* llms.txt (resumen con enlaces) y llms-full.txt (contenido completo en
+   markdown) para motores de respuesta. Se construyen desde los mismos
+   módulos de contenido que las páginas, así nunca se desalinean. */
+import { framework, driverEntries, families, FRAMEWORK_REVIEWED_AT } from '$lib/content/framework';
+import { liveGames, academy } from '$lib/content/games';
+import { glossary, GLOSSARY_SYNCED_AT } from '$lib/content/brain/glossary.generated';
+import { compareOrder, compareEntries } from '$lib/content/compare';
+import { blogData } from '$lib/content/blogData';
+import { CREDENTIALS } from '$lib/content/site';
+
+export function llmsIndex(o: string): string {
+	const f = framework.es;
+	return `# BEM Framework
+
+> ${f.answer}
+
+BEM significa Behavior, Experience, Meaning. Lo creó Javier Velásquez (Free to Play, Colombia), diseñador de juegos y de gamificación con más de ${CREDENTIALS.yearsExperience} años de práctica. El sitio está en español (/es) y en inglés (/en). Contenido revisado contra el BEM Brain el ${FRAMEWORK_REVIEWED_AT}.
+
+Versión completa en un solo archivo: ${o}/llms-full.txt
+
+## Framework
+
+- [¿Qué es el framework BEM?](${o}/es/framework): definición, modelo GFR, espectro MCPFT, principios y los siete drivers.
+- [Glosario BEM](${o}/es/framework/glossary): ${glossary.length} términos definidos desde el BEM Brain.
+- [BEM frente a otros frameworks](${o}/es/framework/compare): ${compareOrder.map((s) => compareEntries[s].name.es).join(', ')}.
+- [Ensayo: más allá de puntos e insignias](${o}/es/academy/manifesto): la arquitectura pedagógica de BEM.
+
+## Juegos de aprendizaje
+
+- [Hub de juegos](${o}/es/games): juegos de votación en vivo y Academia OMIE.
+${liveGames.es.map((g) => `- [${g.title}](${o}/es/games/${g.slug}): ${g.premise}`).join('\n')}
+- [Academia OMIE](${o}/es/games/omie-academy): curso gamificado de siete misiones.
+
+## Trabajar con BEM
+
+- [Servicios](${o}/es/services): diseño de sistemas, experiencias y talleres, proyectos de punta a punta y ciclos continuos.
+- [Casos](${o}/es/cases)
+- [Sobre Javier Velásquez](${o}/es/about)
+- [Contacto](${o}/es/contact)
+
+## Blog
+
+${blogData.es.map((p) => `- [${p.title}](${o}/es/blog/${p.slug}): ${p.excerpt}`).join('\n')}
+`;
+}
+
+export function llmsFull(o: string): string {
+	const f = framework.es;
+	const out: string[] = [];
+	out.push(`# ${f.title}\n\nFuente: ${o}/es/framework · Revisado: ${FRAMEWORK_REVIEWED_AT}\n\n${f.answer}`);
+	for (const s of f.sections) {
+		out.push(`## ${s.q}\n\n${s.answer}${s.points ? '\n\n' + s.points.map((p) => `- **${p.term}:** ${p.text}`).join('\n') : ''}`);
+	}
+	out.push(`## ${f.driversTitle}\n\n${f.driversAnswer}`);
+	for (const fam of ['lila', 'verde', 'naranja', 'rojo'] as const) {
+		out.push(
+			`### ${families[fam].es} (${families[fam].tension.es})\n\n` +
+				driverEntries
+					.filter((d) => d.family === fam)
+					.map((d) => `- **${d.name.es}:** ${d.summary.es} Subarquetipos: ${d.archetypes.es}`)
+					.join('\n')
+		);
+	}
+	out.push(`## ${f.faqTitle}\n\n` + f.faq.map((q) => `### ${q.q}\n\n${q.a}`).join('\n\n'));
+
+	out.push(`# Juegos de aprendizaje BEM\n\nFuente: ${o}/es/games`);
+	for (const g of liveGames.es) {
+		out.push(
+			`## ${g.title}\n\nFuente: ${o}/es/games/${g.slug}\n\n${g.answer}\n\n` +
+				`- Audiencia: ${g.audience}\n- Formato: ${g.format}\n- Duración: ${g.duration}\n${g.players ? `- Participantes: ${g.players}\n` : ''}- Idioma: ${g.language}\n\n` +
+				`**Cómo se juega:**\n${g.loop.map((l, i) => `${i + 1}. ${l}`).join('\n')}\n\n` +
+				`**Qué entrena:** ${g.trains}\n\n**Decisiones de diseño:**\n${g.design.map((d) => `- ${d}`).join('\n')}\n\n` +
+				g.faq.map((q) => `**${q.q}** ${q.a}`).join('\n\n')
+		);
+	}
+	const ac = academy.es;
+	out.push(
+		`## ${ac.title}\n\nFuente: ${o}/es/games/omie-academy\n\n${ac.answer}\n\n` +
+			ac.worlds.map((w) => `${w.n}. **${w.title}.** ${w.objective}`).join('\n')
+	);
+
+	out.push(
+		`# Glosario BEM\n\nFuente: ${o}/es/framework/glossary · Sincronizado: ${GLOSSARY_SYNCED_AT}\n\n` +
+			glossary.map((g) => `- **${g.term}**${g.alt ? ` (${g.alt})` : ''}: ${g.definition}`).join('\n')
+	);
+	return out.join('\n\n') + '\n';
+}

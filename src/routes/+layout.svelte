@@ -25,56 +25,60 @@
 	   portada: qué hago → prueba de que funciona → por qué funciona → quién soy.
 	   Contacto se separa como acción, no como enlace más. */
 	const navLinks = $derived([
-		{ label: lang === 'en' ? 'Services' : 'Servicios', href: `/${lang}/services` },
-		{ label: lang === 'en' ? 'Workshops' : 'Talleres', href: `/${lang}/workshops` },
-		{ label: lang === 'en' ? 'Cases' : 'Casos', href: `/${lang}/cases` },
 		{
 			label: 'Framework',
 			href: `/${lang}/framework`,
 			submenu: [
-				{ label: lang === 'en' ? 'Overview' : 'Visión general', href: `/${lang}/framework/overview` },
-				{ label: lang === 'en' ? 'Foundations' : 'Fundamentos', href: `/${lang}/framework/foundations` },
-				{ label: lang === 'en' ? 'Mechanics' : 'Mecánicas', href: `/${lang}/framework/mechanics` },
-				{ label: lang === 'en' ? 'Structure' : 'Estructura', href: `/${lang}/framework/structure` },
-				{ label: lang === 'en' ? 'Subframeworks' : 'Subframeworks', href: `/${lang}/framework/subframeworks` },
-				{ label: lang === 'en' ? 'Compare' : 'Comparar', href: `/${lang}/framework/compare` },
-				{ label: lang === 'en' ? 'Experiments' : 'Experimentos', href: `/${lang}/framework/experiments` }
+				{ label: lang === 'en' ? 'What is BEM?' : '¿Qué es BEM?', href: `/${lang}/framework` },
+				{ label: lang === 'en' ? 'The seven drivers' : 'Los siete drivers', href: `/${lang}/framework#drivers` },
+				{ label: lang === 'en' ? 'Glossary' : 'Glosario', href: `/${lang}/framework/glossary` },
+				{ label: lang === 'en' ? 'Compare' : 'Comparar', href: `/${lang}/framework/compare` }
 			]
 		},
+		{
+			label: lang === 'en' ? 'Games' : 'Juegos',
+			href: `/${lang}/games`,
+			submenu: [
+				{ label: lang === 'en' ? 'Live voting games' : 'Juegos en vivo', href: `/${lang}/games#en-vivo` },
+				{ label: lang === 'en' ? 'OMIE Academy' : 'Academia OMIE', href: `/${lang}/games/omie-academy` },
+				{ label: lang === 'en' ? 'Join with a code' : 'Entrar con código', href: `/${lang}/games#codigo` }
+			]
+		},
+		{ label: lang === 'en' ? 'Services' : 'Servicios', href: `/${lang}/services` },
+		{ label: lang === 'en' ? 'Cases' : 'Casos', href: `/${lang}/cases` },
 		{ label: 'Blog', href: `/${lang}/blog` },
 		{ label: lang === 'en' ? 'About' : 'Sobre mí', href: `/${lang}/about` }
 	]);
 
 	const footerCols = $derived([
 		{
+			title: 'Framework',
+			links: [
+				{ label: lang === 'en' ? 'What is BEM?' : '¿Qué es BEM?', href: `/${lang}/framework` },
+				{ label: lang === 'en' ? 'Glossary' : 'Glosario', href: `/${lang}/framework/glossary` },
+				{ label: lang === 'en' ? 'Compare BEM' : 'Comparar BEM', href: `/${lang}/framework/compare` },
+				{
+					label: lang === 'en' ? 'Essay: beyond points and badges' : 'Ensayo: más allá de puntos e insignias',
+					href: `/${lang}/academy/manifesto`
+				}
+			]
+		},
+		{
+			title: lang === 'en' ? 'Learning games' : 'Juegos de aprendizaje',
+			links: [
+				{ label: lang === 'en' ? 'All games' : 'Todos los juegos', href: `/${lang}/games` },
+				{ label: lang === 'en' ? 'OMIE Academy' : 'Academia OMIE', href: `/${lang}/games/omie-academy` },
+				{ label: lang === 'en' ? 'Join a live game' : 'Entrar a un juego en vivo', href: `/${lang}/taller` },
+				{ label: lang === 'en' ? 'Class code' : 'Código de clase', href: `/${lang}/academy/portal` }
+			]
+		},
+		{
 			title: lang === 'en' ? 'Work with me' : 'Trabajar juntos',
 			links: [
 				{ label: lang === 'en' ? 'Services' : 'Servicios', href: `/${lang}/services` },
-				{ label: lang === 'en' ? 'Workshops' : 'Talleres', href: `/${lang}/workshops` },
 				{ label: lang === 'en' ? 'Cases' : 'Casos', href: `/${lang}/cases` },
-				{ label: lang === 'en' ? 'Contact' : 'Contacto', href: `/${lang}/contact` },
-				{ label: lang === 'en' ? 'Join a live workshop' : 'Entrar a un taller', href: `/${lang}/taller` }
-			]
-		},
-		{
-			title: 'Framework',
-			links: [
-				{ label: lang === 'en' ? 'Overview' : 'Visión general', href: `/${lang}/framework/overview` },
-				{ label: lang === 'en' ? 'Foundations' : 'Fundamentos', href: `/${lang}/framework/foundations` },
-				{ label: lang === 'en' ? 'Mechanics' : 'Mecánicas', href: `/${lang}/framework/mechanics` },
-				{ label: lang === 'en' ? 'Compare BEM' : 'Comparar BEM', href: `/${lang}/framework/compare` }
-			]
-		},
-		{
-			title: lang === 'en' ? 'Learn' : 'Aprender',
-			links: [
 				{ label: 'Blog', href: `/${lang}/blog` },
-				{
-					label: lang === 'en' ? 'Pedagogical architecture' : 'Arquitectura pedagógica',
-					href: `/${lang}/academy/manifesto`
-				},
-				{ label: 'BEM AI', href: `/${lang}/ai` },
-				{ label: lang === 'en' ? 'Resources' : 'Recursos', href: `/${lang}/resources` }
+				{ label: lang === 'en' ? 'Contact' : 'Contacto', href: `/${lang}/contact` }
 			]
 		}
 	]);
@@ -193,7 +197,7 @@
 		<div class="container">
 			<div class="footer__top">
 				<div class="footer__brand">
-					<span class="footer__word">BEM</span>
+					<span class="footer__word"><img class="footer__logo" src="/bem-logo.png" alt="" width="44" height="44" />BEM Framework</span>
 					<p class="footer__tag">
 						{lang === 'en'
 							? 'Behavior · Experience · Meaning. A design discipline for systems that hold attention without bribing for it.'

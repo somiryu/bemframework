@@ -119,7 +119,7 @@
 					OMIE Academy missions are unlocked via invitations created by authorized facilitators. If you are a student, ask your instructor or mentor for your class link.
 				{/if}
 			</p>
-			<a href="/{lang}/learning" class="back-link">
+			<a href="/{lang}/games/omie-academy" class="back-link">
 				{lang === 'es' ? '⬅ Explorar la Arquitectura Pedagógica' : '⬅ Explore Pedagogical Architecture'}
 			</a>
 		</div>
