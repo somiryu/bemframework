@@ -164,7 +164,7 @@ export const framework: Record<
 	es: {
 		seoTitle: '¿Qué es el framework BEM? Behavior, Experience, Meaning | Gamificación',
 		seoDesc:
-			'BEM (Behavior, Experience, Meaning) es una disciplina de diseño de sistemas motivacionales: la tríada GFR, los siete drivers intrínsecos, el modelo MCPFT y sus principios, explicados desde el BEM Brain.',
+			'BEM (Behavior, Experience, Meaning) es una disciplina de diseño de gamificación. Definición, siete drivers, modelos GFR y MCPFT, bases académicas y límites.',
 		eyebrow: 'Framework',
 		title: '¿Qué es el framework BEM?',
 		answer:
@@ -279,7 +279,7 @@ export const framework: Record<
 	en: {
 		seoTitle: 'What is the BEM framework? Behavior, Experience, Meaning | Gamification',
 		seoDesc:
-			'BEM (Behavior, Experience, Meaning) is a design discipline for motivational systems: the GFR triad, the seven intrinsic drivers, the MCPFT model and its principles, explained from the BEM Brain.',
+			'BEM (Behavior, Experience, Meaning) is a gamification design discipline. Definition, seven drivers, GFR and MCPFT models, academic foundations and limits.',
 		eyebrow: 'Framework',
 		title: 'What is the BEM framework?',
 		answer:

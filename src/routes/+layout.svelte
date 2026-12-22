@@ -548,7 +548,7 @@
 	.footer__mail {
 		font-family: var(--f-mono);
 		font-size: var(--t-sm);
-		color: var(--c-ember);
+		color: var(--c-on-deep);
 		border-bottom: 1px solid transparent;
 		transition: border-color var(--d-fast) var(--e-out);
 	}

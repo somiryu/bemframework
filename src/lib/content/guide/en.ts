@@ -162,7 +162,7 @@ export const guideEn: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: 'How often should people come back?',
-				body: 'At the natural rhythm of the activity. A daily work tool allows loops per working day. Something used twice a year has no cycle to build on, so the game has to fit in a single session. Forcing a daily streak onto something occasional produces alerts, not a habit.',
+				body: 'At the natural rhythm of the activity. A daily work tool allows loops per working day. Something used twice a year has no cycle to build on, so the game has to fit in a single session. Forcing a daily streak onto something occasional produces alerts people learn to ignore.',
 				points: [
 					{ term: 'The question that opens options', text: 'Today’s rhythm is not a sentence. Can a long task be split into several short conversations, each with something of value?' }
 				]
@@ -219,7 +219,7 @@ export const guideEn: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: 'Why do leaderboards discourage people?',
-				body: 'Because almost everyone is losing. For the person in first place it is a trophy; for number 200, a daily reminder that effort changes nothing. If you compare, compare peers of a similar level and show how far the next place is, not the first.'
+				body: 'Because almost everyone is losing. For the person in first place it is a trophy; for number 200, a daily reminder that effort changes nothing. If you compare, compare peers of a similar level and show how far away the next place is.'
 			},
 			{
 				q: 'Do more points and badges motivate more?',
@@ -258,7 +258,7 @@ export const guideEn: Record<GuideSlug, GuideText> = {
 		sections: [
 			{
 				q: 'Why shouldn’t you pay people who help?',
-				body: 'Because the prize changes the meaning of the gesture. Someone who reported an accident to protect others starts reporting to score, and when points get boring no other reason is left. Encourage those actions by showing who they helped, not by paying for them.'
+				body: 'Because the prize changes the meaning of the gesture. Someone who reported an accident to protect others starts reporting to score, and when points get boring no other reason is left. Encourage those actions by showing who they helped.'
 			},
 			{
 				q: 'What do you decide when you design an incentive?',
@@ -330,7 +330,7 @@ export const guideEn: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: 'The harder the challenge, the bigger the penalty?',
-				body: 'The other way round. In good games, the toughest boss sends you back to the door of its room, not to the start of the game. If people lose their progress on top of their effort, they stop trying exactly where persistence was worth the most.'
+				body: 'The other way round. In good games, the toughest boss sends you back to the door of its room and you keep the rest of the way. If people lose their progress on top of their effort, they stop trying exactly where persistence was worth the most.'
 			},
 			{
 				q: 'Should you start with easy wins or with a failure?',
@@ -363,7 +363,7 @@ export const guideEn: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: 'Can it be used in graded courses?',
-				a: 'Yes, by separating practice from grading. People fail often and cheaply in practice, hand in drafts they can correct, and the grade measures the last thing they manage to do, not the average of their stumbles.'
+				a: 'Yes, by separating practice from grading. People fail often and cheaply in practice, hand in drafts they can correct, and the grade measures the last thing they manage to do.'
 			}
 		]
 	},
@@ -635,7 +635,7 @@ export const guideEn: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: 'What can gamification contribute?',
-				body: 'Turning the change into a meaningful challenge rather than surveillance. These are design hypotheses to test in a pilot, not guarantees.',
+				body: 'Turning the change into a meaningful challenge rather than surveillance. These are design hypotheses to test in a pilot.',
 				points: [
 					{ term: 'Show the problem before the solution', text: 'If people believe everything is fine, no benefit will convince them.' },
 					{ term: 'Give the person the strategist’s role', text: 'The tool proposes; they decide, correct and answer for the result.' },

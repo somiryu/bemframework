@@ -152,4 +152,9 @@
 	.again {
 		margin-top: var(--s-sm);
 	}
+	@media (prefers-reduced-motion: reduce) {
+		* {
+			animation: none !important;
+		}
+	}
 </style>

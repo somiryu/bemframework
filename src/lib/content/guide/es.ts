@@ -167,7 +167,7 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: '¿Cada cuánto debería volver una persona?',
-				body: 'Al ritmo natural de la actividad. Una herramienta de trabajo diario admite bucles por jornada. Una que se usa dos veces al año no tiene ciclo que aprovechar, y ahí el juego debe caber en una sola sesión. Forzar una racha diaria sobre algo ocasional produce avisos, no hábito.',
+				body: 'Al ritmo natural de la actividad. Una herramienta de trabajo diario admite bucles por jornada. Una que se usa dos veces al año no tiene ciclo que aprovechar, y ahí el juego debe caber en una sola sesión. Forzar una racha diaria sobre algo ocasional produce avisos que la gente aprende a ignorar.',
 				points: [
 					{ term: 'La pregunta que abre opciones', text: 'El ritmo de hoy no es una condena. ¿Se puede partir una tarea larga en varias conversaciones cortas, cada una con algo de valor?' }
 				]
@@ -224,7 +224,7 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: '¿Por qué las tablas de posiciones desaniman?',
-				body: 'Porque casi todos van perdiendo. Para el primero es un trofeo; para quien está de 200, un recordatorio diario de que esforzarse no cambia nada. Si vas a comparar, compara entre pares de nivel parecido y muestra cuánto falta para el siguiente, no para el primero.'
+				body: 'Porque casi todos van perdiendo. Para el primero es un trofeo; para quien está de 200, un recordatorio diario de que esforzarse no cambia nada. Si vas a comparar, compara entre pares de nivel parecido y muestra cuánto falta para el siguiente puesto.'
 			},
 			{
 				q: '¿Más puntos y más insignias motivan más?',
@@ -263,7 +263,7 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 		sections: [
 			{
 				q: '¿Por qué no se debe premiar a quien ayuda?',
-				body: 'Porque el premio cambia el significado del gesto. Quien reportaba un accidente para cuidar a otros empieza a reportar para sumar, y cuando los puntos aburren ya no queda otra razón. Esas acciones se estimulan mostrando a quién le sirvieron, no pagando por hacerlas.'
+				body: 'Porque el premio cambia el significado del gesto. Quien reportaba un accidente para cuidar a otros empieza a reportar para sumar, y cuando los puntos aburren ya no queda otra razón. Esas acciones se estimulan mostrando a quién le sirvieron.'
 			},
 			{
 				q: '¿Qué se decide al diseñar un incentivo?',
@@ -335,7 +335,7 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: '¿Entre más difícil el reto, mayor el castigo?',
-				body: 'Al revés. En los buenos juegos, el jefe más difícil te devuelve a la puerta de su sala, no al inicio del juego. Si además del esfuerzo se pierde el avance, la gente deja de intentar justo donde más valía insistir.'
+				body: 'Al revés. En los buenos juegos, el jefe más difícil te devuelve a la puerta de su sala y conservas el resto del camino. Si además del esfuerzo se pierde el avance, la gente deja de intentar justo donde más valía insistir.'
 			},
 			{
 				q: '¿Conviene empezar con victorias fáciles o con un fracaso?',
@@ -368,7 +368,7 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: '¿Se puede usar en cursos con nota?',
-				a: 'Sí, separando la práctica de la calificación. Se falla mucho y barato en la práctica, se entregan avances que se pueden corregir y la nota mide lo último que la persona logra hacer, no el promedio de sus tropiezos.'
+				a: 'Sí, separando la práctica de la calificación. Se falla mucho y barato en la práctica, se entregan avances que se pueden corregir y la nota mide lo último que la persona logra hacer.'
 			}
 		]
 	},
@@ -640,7 +640,7 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: '¿Qué puede aportar la gamificación?',
-				body: 'Volver el cambio un reto con sentido, no una vigilancia. Estas son hipótesis de diseño para probar en un piloto, no garantías.',
+				body: 'Volver el cambio un reto con sentido, no una vigilancia. Estas son hipótesis de diseño para probar en un piloto.',
 				points: [
 					{ term: 'Mostrar el problema antes que la solución', text: 'Si la gente cree que todo funciona bien, ningún beneficio la convence.' },
 					{ term: 'Darle a la persona el papel de estratega', text: 'La herramienta propone y ella decide, corrige y responde por el resultado.' },

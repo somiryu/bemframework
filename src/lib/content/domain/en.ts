@@ -61,7 +61,7 @@ export const domainEn: Record<DomainSlug, DomainPage> = {
 		]
 	},
 	rrhh: {
-		title: 'How do you gamify company culture without watching people?',
+		title: 'How do you gamify company culture without surveillance?',
 		desc: 'The BEM method for HR: who leads, what is voluntary, when to compare areas and how to keep a dashboard from becoming a whip.',
 		answer:
 			'Start with who leads and what people get to decide. A board that shows performance without offering choices is felt as surveillance. BEM proposes voluntary participation by default, goals each area recognises as its own, comparisons between similar teams, and short pilots with measures agreed before they begin.',
@@ -305,7 +305,7 @@ export const domainEn: Record<DomainSlug, DomainPage> = {
 		]
 	},
 	lealtad: {
-		title: 'How do you design a loyalty programme that doesn’t depend on discounts?',
+		title: 'How do you design a loyalty programme without relying on discounts?',
 		desc: 'The BEM method for loyalty: separate points from status, offer benefits that aren’t money and run seasons without erasing anything.',
 		answer:
 			'You separate two things that usually come mixed. Points are spent and status is kept, because it tells the person’s history with the brand. Then come a short catalogue with benefits that aren’t only money, signals during the wait, and seasons that bring something new without taking away what was earned.',

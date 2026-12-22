@@ -170,8 +170,8 @@ export const guideOrder: GuideSlug[] = guideGroups.flatMap((g) => g.topics);
 
 export const guideIntro = {
 	es: {
-		seoTitle: 'Guía de diseño de gamificación BEM: metas, feedback, bucles, incentivos y más',
-		seoDesc: 'Once temas para diseñar gamificación que se sostenga: metas, feedback, bucles, puntos, incentivos, competencia, onboarding, fallo seguro, aprendizaje, medición y adopción de IA. Cada uno con un ejercicio.',
+		seoTitle: 'Guía de diseño de gamificación: metas, feedback e incentivos | BEM',
+		seoDesc: 'Once temas para diseñar gamificación que dure: metas, feedback, bucles, puntos, incentivos, competencia, fallo, medición y adopción de IA. Con ejercicios.',
 		title: '¿Cómo se diseña gamificación que dure?',
 		answer:
 			'Se empieza por lo que la persona quiere lograr, no por los premios. La guía BEM recorre once decisiones de diseño, de las metas a la medición. Cada tema responde una pregunta concreta, trae un ejercicio para sentir el efecto y termina con una lista para revisar tu propio sistema.',
@@ -182,8 +182,8 @@ export const guideIntro = {
 		hyp: 'Todo lo que propone esta guía es una hipótesis de diseño: explica por qué algo podría funcionar y se prueba con las personas que lo van a usar. BEM no predice conductas.'
 	},
 	en: {
-		seoTitle: 'BEM gamification design guide: goals, feedback, loops, incentives and more',
-		seoDesc: 'Eleven topics for designing gamification that lasts: goals, feedback, loops, points, incentives, competition, onboarding, safe failure, learning, measurement and AI adoption. Each with an exercise.',
+		seoTitle: 'Gamification design guide: goals, feedback and incentives | BEM',
+		seoDesc: 'Eleven topics for designing gamification that lasts: goals, feedback, loops, points, incentives, competition, failure, metrics and AI adoption. With exercises.',
 		title: 'How do you design gamification that lasts?',
 		answer:
 			'You start from what the person wants to achieve, not from the prizes. The BEM guide covers eleven design decisions, from goals to measurement. Each topic answers one concrete question, includes an exercise so you can feel the effect and ends with a checklist to review your own system.',
