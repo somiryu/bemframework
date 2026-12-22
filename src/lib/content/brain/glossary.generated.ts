@@ -1,4 +1,4 @@
-/* GENERADO por scripts/sync-brain.mjs el 2026-12-16 — no editar a mano.
+/* GENERADO por scripts/sync-brain.mjs el 2026-12-22 — no editar a mano.
    Fuente: BEM Brain · 01_conceptos_core/glosario_bem.md
    Para cambiar una definición, edítala en el cerebro y vuelve a correr el script. */
 
@@ -12,7 +12,7 @@ export interface GlossaryTerm {
 	definition: string;
 }
 
-export const GLOSSARY_SYNCED_AT = '2026-12-16';
+export const GLOSSARY_SYNCED_AT = '2026-12-22';
 
 export const glossary: GlossaryTerm[] = [
 	{
