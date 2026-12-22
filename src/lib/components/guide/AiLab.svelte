@@ -38,7 +38,7 @@
 				],
 				res: [
 					['They say yes and nothing changes', 'The benefit is real, but you told it as a subtraction. Nobody knows what role is left for them.'],
-					['A lot of use, little change', 'You rewarded activity and that is what you got. The dashboard is green and the work is the same.'],
+					['A lot of use, little change', 'You gave credit for activity and that is what you got. The dashboard is green and the work is the same.'],
 					['There is something to talk about', 'Everyone keeps their judgement and gains a new task: judging the tool. It does not guarantee adoption, but it opens the right conversation.']
 				],
 				note: 'Fictional situation and characters. It is a design hypothesis to test in a pilot.'

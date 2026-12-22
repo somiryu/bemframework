@@ -9,6 +9,10 @@ import { compareOrder, compareEntries, bemRow } from '$lib/content/compare';
 import { blogData } from '$lib/content/blogData';
 import { CREDENTIALS } from '$lib/content/site';
 import { fiveNots } from '$lib/content/fiveNots';
+import { guide, guideOrder, guideIntro, guideMeta, GUIDE_REVIEWED_AT } from '$lib/content/guide';
+import { domainPages, domainOrder, DOMAIN_REVIEWED_AT } from '$lib/content/domain';
+import { foundations, theories, theoryRefs } from '$lib/content/foundations';
+import { drivers } from '$lib/content/drivers';
 
 export function llmsIndex(o: string): string {
 	const f = framework.es;
@@ -26,6 +30,15 @@ Versión completa en un solo archivo: ${o}/llms-full.txt
 - [Glosario BEM](${o}/es/framework/glossary): ${glossary.length} términos definidos desde el BEM Brain.
 - [BEM frente a otros frameworks](${o}/es/framework/compare): ${compareOrder.map((s) => compareEntries[s].name.es).join(', ')}.
 - [Ensayo: más allá de puntos e insignias](${o}/es/academy/manifesto): la arquitectura pedagógica de BEM.
+
+## Guía de diseño
+
+- [${guideIntro.es.title}](${o}/es/framework/guide): ${guideIntro.es.answer}
+${guideOrder.map((s) => `- [${guide.es[s].title}](${o}/es/framework/guide/${s}): ${guide.es[s].desc}`).join('\n')}
+
+## Gamificación por contexto
+
+${domainOrder.map((s) => `- [${domainPages.es[s].title}](${o}/es/services/${s}): ${domainPages.es[s].desc}`).join('\n')}
 
 ## Juegos de aprendizaje
 
@@ -83,6 +96,54 @@ export function llmsFull(o: string): string {
 		`## Qué rompe cada driver\n\n` +
 			driverEntries.map((d) => `- **${d.name.es}:** ${driverDetails[d.slug].design.es} ${driverDetails[d.slug].breaks.es}`).join('\n')
 	);
+
+	const fd = foundations.es;
+	out.push(
+		`## ${fd.def.q}\n\n${fd.def.answer}\n\n### ${fd.def.vs}\n\n${fd.def.vsText}\n\n` +
+			fd.def.rows.map((r) => `- **${r[0]}:** ${fd.def.cols[0]}: ${r[1]}. ${fd.def.cols[1]}: ${r[2]}.`).join('\n')
+	);
+	out.push(
+		`## ${fd.theory.q}\n\n${fd.theory.answer}\n\n` +
+			theories
+				.map((th) => `- **${th.name.es} (${th.by}):** ${th.links.map((l) => `${l.concept.es} → ${l.drivers.map((d) => drivers.find((x) => x.slug === d)?.name.es).join(', ')}`).join('; ')}`)
+				.join('\n') +
+			`\n\n${fd.theory.note}\n\nReferencias: ${theoryRefs.map((r) => (r.url ? `[${r.label}](${r.url})` : r.label)).join('; ')}`
+	);
+	out.push(`## ${fd.limits.q}\n\n${fd.limits.answer}\n\n` + fd.limits.points.map((p) => `- **${p.term}:** ${p.text}`).join('\n'));
+	out.push(
+		`## ${fd.levels.q}\n\n${fd.levels.answer}\n\n` +
+			fd.levels.items.map((l, i) => `${i + 1}. **${l.name}.** ${l.cells.map((c, k) => `${fd.levels.label[k]}: ${c}`).join(' ')}`).join('\n')
+	);
+
+	out.push(`# ${guideIntro.es.title}\n\nFuente: ${o}/es/framework/guide · Revisado: ${GUIDE_REVIEWED_AT}\n\n${guideIntro.es.answer}\n\n${guideIntro.es.hyp}`);
+	for (const s of guideOrder) {
+		const g = guide.es[s];
+		out.push(
+			`## ${g.title}\n\nFuente: ${o}/es/framework/guide/${s}\n\n${g.answer}\n\n` +
+				g.sections
+					.map(
+						(x) =>
+							`### ${x.q}\n\n${x.body}` +
+							(x.points ? '\n\n' + x.points.map((p) => `- **${p.term}:** ${p.text}`).join('\n') : '') +
+							(x.table ? '\n\n' + x.table.rows.map((r) => `- **${r[0]}:** ${r.slice(1).map((c, i) => `${x.table!.head[i + 1]}: ${c}`).join('; ')}`).join('\n') : '')
+					)
+					.join('\n\n') +
+				`\n\n### Lista de revisión\n\n${g.check.map((c) => `- ${c}`).join('\n')}\n\n` +
+				g.faq.map((q) => `**${q.q}** ${q.a}`).join('\n\n') +
+				(guideMeta[s].reading.length ? `\n\nReferencias: ${guideMeta[s].reading.map((r) => `[${r.label}](${r.url})`).join('; ')}` : '')
+		);
+	}
+
+	out.push(`# Gamificación por contexto\n\nFuente: ${o}/es/services · Revisado: ${DOMAIN_REVIEWED_AT}`);
+	for (const s of domainOrder) {
+		const p = domainPages.es[s];
+		out.push(
+			`## ${p.title}\n\nFuente: ${o}/es/services/${s}\n\n${p.answer}${p.status ? `\n\n${p.status}` : ''}\n\n### ${p.choice.title}\n\n` +
+				p.choice.options.map((x) => `- **${x.label}: ${x.head}.** ${x.text} ${x.do.join('. ')}.`).join('\n') +
+				`\n\n### ${p.phasesTitle}\n\n${p.phases.map((x, i) => `${i + 1}. **${x.name}.** ${x.text}`).join('\n')}\n\n### Errores que se repiten\n\n${p.avoid.map((x) => `- **${x.term}:** ${x.text}`).join('\n')}\n\n` +
+				p.faq.map((q) => `**${q.q}** ${q.a}`).join('\n\n')
+		);
+	}
 
 	out.push(
 		`# BEM frente a otros frameworks\n\nFuente: ${o}/es/framework/compare\n\n` +

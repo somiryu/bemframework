@@ -248,7 +248,7 @@ export const guideEn: Record<GuideSlug, GuideText> = {
 	incentives: {
 		nav: 'Incentives',
 		title: 'When does it make sense to give a prize?',
-		desc: 'Five questions to decide whether an action can carry a prize, which ones should never be rewarded, and how to design incentives that do not depend on money.',
+		desc: 'Five questions to decide whether an action can carry a prize, which ones should never carry one, and how to design incentives that do not depend on money.',
 		answer:
 			'When the task is repetitive, the period is short and there is no way to raise the number without doing what matters. Outside that, the prize displaces the original motive: people do the minimum that pays and stop when it ends. And some actions should never carry a prize: the ones people do to help.',
 		lab: {
@@ -631,7 +631,7 @@ export const guideEn: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: 'What is symbolic adoption?',
-				body: 'It is when everyone approves the change in public and nothing changes in private. You see it in active licences with no real use, pilots that never end and usage reports filled in to comply. A board that rewards the amount of use makes it worse, because now there is a reason to pretend.'
+				body: 'It is when everyone approves the change in public and nothing changes in private. You see it in active licences with no real use, pilots that never end and usage reports filled in to comply. A board that celebrates the amount of use makes it worse, because now there is a reason to pretend.'
 			},
 			{
 				q: 'What can gamification contribute?',
@@ -645,7 +645,7 @@ export const guideEn: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: 'Should you measure who uses AI the most?',
-				body: 'Measure it to understand, yes. Reward it, no. Counting use invites people to produce use. Look at which problem was solved better, which decision changed and what stopped being done. Our public case files cover a company that built leaderboards of AI consumption.'
+				body: 'Measure it to understand, yes. Give prizes for it, no. Counting use invites people to produce use. Look at which problem was solved better, which decision changed and what stopped being done. Our public case files cover a company that built leaderboards of AI consumption.'
 			}
 		],
 		check: [

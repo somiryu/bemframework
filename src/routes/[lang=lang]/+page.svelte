@@ -15,12 +15,16 @@
 	import Explainer from '$lib/components/experience/Explainer.svelte';
 	import { reveal } from '$lib/components/experience/reveal';
 	import { landing } from '$lib/content/landing';
+	import { domainPages } from '$lib/content/domain';
+	import { guide, guideIntro, guideMeta, type GuideSlug } from '$lib/content/guide';
+	import GuideGlyph from '$lib/components/guide/GuideGlyph.svelte';
 	import { services, domains, clients, clientLabel, CREDENTIALS, type Lang } from '$lib/content/site';
 	import { cases } from '$lib/content/cases';
 	import { liveGames, academy } from '$lib/content/games';
 	import { framework } from '$lib/content/framework';
 
 	let { data }: { data: PageData } = $props();
+	const SYMPTOMS: GuideSlug[] = ['incentives', 'loops', 'metrics', 'ai-adoption'];
 	const lang = $derived(data.lang as Lang);
 	const t = $derived(landing[lang]);
 	const x = $derived(
@@ -212,6 +216,20 @@
 	</div>
 </section>
 
+<!-- ═══════════════ 4c. GUÍA — entrar por el síntoma ═══════════════ -->
+<section class="section on-deep" id="guia">
+	<div class="container">
+		<h2>{guideIntro[lang].symptomTitle}</h2>
+		<p class="sym__lede">{lang === 'es' ? 'Escoge lo que más se parezca. Cada tema de la guía explica por qué ocurre, trae un ejercicio y una lista para revisar tu diseño.' : 'Pick the closest one. Each topic in the guide explains why it happens and brings an exercise and a list to review your design.'}</p>
+		<ul class="sym">
+			{#each SYMPTOMS as s}
+				<li><a href={`/${lang}/framework/guide/${s}`}><GuideGlyph slug={s} /><strong>{guideMeta[s].symptom[lang]}</strong><span>{guide[lang][s].title}</span></a></li>
+			{/each}
+		</ul>
+		<a class="btn btn--secondary" href={`/${lang}/framework/guide`}>{lang === 'es' ? 'Ver los once temas' : 'See the eleven topics'}</a>
+	</div>
+</section>
+
 <!-- ═══════════════ 5. SERVICIOS ═══════════════ -->
 <section class="section section--alt" id="servicios">
 	<div class="container">
@@ -281,8 +299,9 @@
 			{#each domains[lang] as domain}
 				<li class="domain">
 					<div class="domain__pic"><Idea id={domain.slug} {lang} /></div>
-					<h3 class="domain__name">{domain.name}</h3>
+					<h3 class="domain__name"><a href={`/${lang}/services/${domain.slug}`}>{domain.name}</a></h3>
 					<p class="domain__desc">{domain.desc}</p>
+					<a class="domain__go" href={`/${lang}/services/${domain.slug}`} aria-label={domainPages[lang][domain.slug].title}>{lang === 'es' ? 'Ver el método' : 'See the method'} →</a>
 				</li>
 			{/each}
 			<li class="domain domain--ask">
@@ -640,6 +659,42 @@
 		margin-top: var(--s-lg);
 	}
 
+	/* ═══════════════ GUÍA ═══════════════ */
+	.sym__lede {
+		margin-top: 0.6rem;
+		max-width: 54ch;
+		line-height: 1.6;
+		color: var(--c-on-deep-mid);
+	}
+	.sym {
+		list-style: none;
+		margin: var(--s-lg) 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+		gap: clamp(1.4rem, 3vw, 2.2rem);
+	}
+	.sym a {
+		display: grid;
+		gap: 0.35rem;
+		color: #fff;
+	}
+	.sym strong {
+		margin-top: 0.6rem;
+		font-family: var(--f-display);
+		font-size: var(--t-md);
+		line-height: 1.3;
+	}
+	.sym span {
+		font-size: var(--t-sm);
+		line-height: 1.5;
+		color: var(--c-on-deep-mid);
+	}
+	.sym a:hover strong {
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+
 	/* ═══════════════ SERVICIOS ═══════════════ */
 	.services {
 		display: grid;
@@ -732,6 +787,18 @@
 		font-size: var(--t-base);
 		font-weight: 700;
 		letter-spacing: -0.014em;
+	}
+
+	.domain__name a:hover,
+	.domain__go:hover {
+		color: var(--c-ember);
+	}
+	.domain__go {
+		padding-block: 0.5rem;
+		font-family: var(--f-display);
+		font-weight: 600;
+		font-size: var(--t-sm);
+		color: var(--c-ember-lift);
 	}
 
 	.domain__desc {

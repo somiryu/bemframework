@@ -5,7 +5,7 @@
 	import '../styles/base.css';
 	import '../styles/learn.css';
 	import { page } from '$app/state';
-	import { CREDENTIALS } from '$lib/content/site';
+	import { CREDENTIALS, domains } from '$lib/content/site';
 	import Moved from '$lib/components/experience/Moved.svelte';
 
 	let { children } = $props();
@@ -32,6 +32,7 @@
 			submenu: [
 				{ label: lang === 'en' ? 'What is BEM?' : '¿Qué es BEM?', href: `/${lang}/framework` },
 				{ label: lang === 'en' ? 'The seven drivers' : 'Los siete drivers', href: `/${lang}/framework#drivers` },
+				{ label: lang === 'en' ? 'Design guide' : 'Guía de diseño', href: `/${lang}/framework/guide` },
 				{ label: lang === 'en' ? 'Glossary' : 'Glosario', href: `/${lang}/framework/glossary` },
 				{ label: lang === 'en' ? 'Compare' : 'Comparar', href: `/${lang}/framework/compare` }
 			]
@@ -46,7 +47,14 @@
 				{ label: lang === 'en' ? 'Join with a code' : 'Entrar con código', href: `/${lang}/games#codigo` }
 			]
 		},
-		{ label: lang === 'en' ? 'Services' : 'Servicios', href: `/${lang}/services` },
+		{
+			label: lang === 'en' ? 'Services' : 'Servicios',
+			href: `/${lang}/services`,
+			submenu: [
+				{ label: lang === 'en' ? 'Ways to work together' : 'Formas de trabajar', href: `/${lang}/services` },
+				...domains[lang === 'en' ? 'en' : 'es'].map((d) => ({ label: d.name, href: `/${lang}/services/${d.slug}` }))
+			]
+		},
 		{ label: lang === 'en' ? 'Cases' : 'Casos', href: `/${lang}/cases` },
 		{ label: 'Blog', href: `/${lang}/blog` },
 		{ label: lang === 'en' ? 'About' : 'Sobre mí', href: `/${lang}/about` }
@@ -57,6 +65,7 @@
 			title: 'Framework',
 			links: [
 				{ label: lang === 'en' ? 'What is BEM?' : '¿Qué es BEM?', href: `/${lang}/framework` },
+				{ label: lang === 'en' ? 'Design guide' : 'Guía de diseño', href: `/${lang}/framework/guide` },
 				{ label: lang === 'en' ? 'Glossary' : 'Glosario', href: `/${lang}/framework/glossary` },
 				{ label: lang === 'en' ? 'Compare BEM' : 'Comparar BEM', href: `/${lang}/framework/compare` },
 				{

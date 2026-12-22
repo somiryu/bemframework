@@ -19,7 +19,7 @@ import type { Lang } from './site';
 import type { DriverSlug } from './drivers';
 
 /** Fecha de la última revisión de este contenido contra el cerebro. */
-export const FRAMEWORK_REVIEWED_AT = '2026-12-16';
+export const FRAMEWORK_REVIEWED_AT = '2026-12-22';
 
 export type Family = 'lila' | 'verde' | 'naranja' | 'rojo';
 
@@ -263,7 +263,7 @@ export const framework: Record<
 			},
 			{
 				q: '¿Para qué tipo de proyectos sirve BEM?',
-				a: 'Para cualquier sistema donde la motivación importe: aprendizaje y formación, cultura organizacional y RRHH, producto digital y SaaS, campañas de mercadeo, lealtad, eventos y experiencias. Cada dominio tiene su metodología en el BEM Brain.'
+				a: 'Para cualquier sistema donde la motivación importe: aprendizaje y formación, cultura organizacional y RRHH, producto digital y SaaS, campañas de mercadeo, lealtad, eventos y experiencias. Cada contexto tiene su propio método, y puedes leer los siete en la sección de servicios.'
 			},
 			{
 				q: '¿En qué se diferencia BEM de Octalysis o del Hexad?',
@@ -378,7 +378,7 @@ export const framework: Record<
 			},
 			{
 				q: 'What kind of projects is BEM for?',
-				a: 'Any system where motivation matters: learning and training, organisational culture and HR, digital products and SaaS, marketing campaigns, loyalty, events and experiences. Each domain has its own methodology in the BEM Brain.'
+				a: 'Any system where motivation matters: learning and training, organisational culture and HR, digital products and SaaS, marketing campaigns, loyalty, events and experiences. Each context has its own method, and you can read all seven in the services section.'
 			},
 			{
 				q: 'How is BEM different from Octalysis or the Hexad?',

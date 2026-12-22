@@ -3,6 +3,7 @@
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import { servicesPage } from '$lib/content/services';
+	import { domainPages } from '$lib/content/domain';
 	import { services, domains, type Lang } from '$lib/content/site';
 
 	let { data }: { data: PageData } = $props();
@@ -121,7 +122,7 @@
 </section>
 
 <!-- ═══════════════ DOMINIOS ═══════════════ -->
-<section class="section">
+<section class="section" id="contextos">
 	<div class="container">
 		<header class="head">
 			<p class="u-label u-label--ember">{lang === 'es' ? 'Dominios' : 'Domains'}</p>
@@ -131,8 +132,9 @@
 			{#each domains[lang] as d}
 				<li class="domain">
 					<div class="domain__pic"><Idea id={d.slug} {lang} /></div>
-					<h3 class="domain__name">{d.name}</h3>
+					<h3 class="domain__name"><a href={`/${lang}/services/${d.slug}`}>{d.name}</a></h3>
 					<p class="domain__desc">{d.desc}</p>
+					<a class="domain__go" href={`/${lang}/services/${d.slug}`} aria-label={domainPages[lang][d.slug].title}>{lang === 'es' ? 'Ver el método' : 'See the method'} →</a>
 				</li>
 			{/each}
 		</ul>
@@ -542,6 +544,18 @@
 	}
 
 	.role__pic,
+	.domain__name a:hover,
+	.domain__go:hover {
+		color: var(--c-ember);
+	}
+	.domain__go {
+		display: inline-block;
+		padding-block: 0.6rem;
+		font-family: var(--f-display);
+		font-weight: 600;
+		font-size: var(--t-sm);
+		color: var(--c-ember-lift);
+	}
 	.domain__pic {
 		margin-bottom: 1rem;
 	}

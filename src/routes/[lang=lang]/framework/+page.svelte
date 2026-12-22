@@ -17,13 +17,20 @@
 	import Contrasts from '$lib/components/experience/Contrasts.svelte';
 	import DriverWheel from '$lib/components/experience/DriverWheel.svelte';
 	import CaseFiles from '$lib/components/experience/CaseFiles.svelte';
+	import Definition from '$lib/components/framework/Definition.svelte';
+	import Theories from '$lib/components/framework/Theories.svelte';
+	import Limits from '$lib/components/framework/Limits.svelte';
+	import Levels from '$lib/components/framework/Levels.svelte';
+	import { foundations } from '$lib/content/foundations';
 	import { reveal } from '$lib/components/experience/reveal';
 	import { driverDetails } from '$lib/content/experience';
+	import { guide, guideOrder } from '$lib/content/guide';
 	import type { Lang } from '$lib/content/site';
 
 	let { data }: { data: PageData } = $props();
 	const lang = $derived(data.lang as Lang);
 	const t = $derived(framework[lang]);
+	const f = $derived(foundations[lang]);
 	const origin = $derived(page.url.origin);
 
 	const familyOrder = ['lila', 'verde', 'naranja', 'rojo'] as const;
@@ -61,7 +68,7 @@
 	{lang}
 	ogType="article"
 	modified={FRAMEWORK_REVIEWED_AT}
-	faq={t.faq.map((f) => ({ question: f.q, answer: f.a }))}
+	faq={[f.def, f.theory, f.limits, f.levels].map((x) => ({ question: x.q, answer: x.answer })).concat(t.faq.map((x) => ({ question: x.q, answer: x.a })))}
 	schema={[article, video]}
 	breadcrumbs={[
 		{ name: 'BEM', path: `/${lang}` },
@@ -82,14 +89,20 @@
 			<div class="film"><Explainer {lang} /></div>
 
 			<nav class="toc" aria-label={lang === 'es' ? 'En esta página' : 'On this page'}>
+				<a href="#gamificacion">{f.def.q}</a>
 				{#each t.sections as s}
 					<a href={`#${s.id}`}>{s.q}</a>
 				{/each}
 				<a href="#drivers">{t.driversTitle}</a>
+				<a href="#teorias">{f.theory.q}</a>
+				<a href="#limites">{f.limits.q}</a>
+				<a href="#niveles">{f.levels.q}</a>
 				<a href="#faq">{t.faqTitle}</a>
 			</nav>
 		</div>
 	</header>
+
+	<section class="section--tight" id="gamificacion"><div class="container"><Definition {lang} /></div></section>
 
 	{#each t.sections as s, i}
 		<section class="section--tight" class:section--alt={i % 2 === 0} id={s.id}>
@@ -164,6 +177,25 @@
 		</div>
 	</section>
 
+	<!-- ═══════════════ FUNDAMENTOS ═══════════════ -->
+	<section class="section section--alt" id="teorias"><div class="container"><Theories {lang} /></div></section>
+	<section class="section" id="limites"><div class="container"><Limits {lang} /></div></section>
+	<section class="section section--alt" id="niveles"><div class="container"><Levels {lang} /></div></section>
+
+	<!-- ═══════════════ GUÍA ═══════════════ -->
+	<section class="section on-deep">
+		<div class="container guide">
+			<div>
+				<h2 class="q">{f.guide.title}</h2>
+				<p>{f.guide.text}</p>
+				<a class="btn btn--primary btn--lg" href={`/${lang}/framework/guide`}>{f.guide.btn}</a>
+			</div>
+			<ul>
+				{#each guideOrder as s}<li><a href={`/${lang}/framework/guide/${s}`}>{guide[lang][s].nav}</a></li>{/each}
+			</ul>
+		</div>
+	</section>
+
 	<!-- ═══════════════ FAQ ═══════════════ -->
 	<section class="section section--alt" id="faq">
 		<div class="container">
@@ -231,6 +263,45 @@
 		color: var(--c-lila-ink);
 	}
 
+	.guide {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+		gap: var(--s-lg) clamp(1.5rem, 6vw, 5rem);
+		align-items: center;
+	}
+	.guide p {
+		max-width: 44ch;
+		margin-bottom: var(--s-md);
+		line-height: 1.6;
+		color: var(--c-on-deep-mid);
+	}
+	.guide ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		columns: 2 12rem;
+		column-gap: 2.5rem;
+	}
+	.guide li {
+		break-inside: avoid;
+		border-bottom: 1px solid rgb(255 255 255 / 0.18);
+	}
+	.guide li a {
+		display: block;
+		padding-block: 0.75rem;
+		font-family: var(--f-display);
+		font-weight: 600;
+		color: #fff;
+	}
+	.guide li a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+	@media (max-width: 860px) {
+		.guide {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
 	.film {
 		max-width: 56rem;
 		margin-top: var(--s-lg);
