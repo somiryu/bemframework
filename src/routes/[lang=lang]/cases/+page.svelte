@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Scene from '$lib/components/experience/Scene.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import { cases } from '$lib/content/cases';
@@ -88,8 +89,11 @@
 	<article class="case" class:case--alt={i % 2 === 1} id={c.slug}>
 		<div class="container">
 			<header class="case__head">
-				<p class="u-label case__domain">{c.domain}</p>
-				<h2 class="case__title">{c.title}</h2>
+				<div>
+					<p class="u-label case__domain">{c.domain}</p>
+					<h2 class="case__title">{c.title}</h2>
+				</div>
+				<div class="pic"><Scene id={c.slug} /></div>
 			</header>
 
 			<div class="case__grid">
@@ -365,5 +369,17 @@
 	}
 	.close__note a:hover {
 		border-bottom: 1px solid var(--c-ember);
+	}
+
+	.case__head {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		gap: clamp(1.5rem, 4vw, 3.5rem);
+		align-items: center;
+	}
+	@media (max-width: 760px) {
+		.case__head {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 </style>

@@ -5,6 +5,7 @@
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { journey } from '$lib/journey.svelte';
 
 	let { lang = 'es' }: { lang?: 'es' | 'en' } = $props();
 
@@ -99,6 +100,7 @@
 		clearTimeout(guard);
 		running = false;
 		runs[mode].push(performance.now() - t0 - TARGET);
+		if (runs[2].length === TRIES && err(runs[2]) < err(runs[0])) journey.moved('mastery');
 	}
 	function reset() {
 		runs = [[], [], []];

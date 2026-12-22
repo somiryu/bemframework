@@ -7,6 +7,8 @@
 	import { driverEntries } from '$lib/content/framework';
 	import { driverDetails } from '$lib/content/experience';
 	import { inView } from './reveal';
+	import { note } from './sound';
+	import { journey } from '$lib/journey.svelte';
 	import { RING, arc, mid, R, r } from './wheel';
 
 	let { lang = 'es', link = true }: { lang?: 'es' | 'en'; link?: boolean } = $props();
@@ -19,6 +21,8 @@
 	let at = $state(0);
 	let auto = $state(true);
 	let seen = $state(false);
+	let sound = $state(false);
+	const played = new Set<number>();
 	const d = $derived(ring[at]);
 	const x = $derived(driverDetails[d.slug]);
 
@@ -31,14 +35,24 @@
 
 	const t = $derived(
 		{
-			es: { book: 'Si fuera un libro', design: 'Se diseña con', arch: 'Subarquetipos', more: 'Ver los siete drivers a fondo', group: 'Los siete drivers' },
-			en: { book: 'If it were a book', design: 'You design for it with', arch: 'Sub-archetypes', more: 'See the seven drivers in depth', group: 'The seven drivers' }
+			es: { book: 'Si fuera un libro', design: 'Se diseña con', arch: 'Subarquetipos', more: 'Ver los siete drivers a fondo', group: 'Los siete drivers', on: 'Oír la rueda', off: 'Silenciar la rueda', hint: 'Toca los siete.' },
+			en: { book: 'If it were a book', design: 'You design for it with', arch: 'Sub-archetypes', more: 'See the seven drivers in depth', group: 'The seven drivers', on: 'Hear the wheel', off: 'Mute the wheel', hint: 'Play all seven.' }
 		}[lang]
 	);
 
 	function choose(i: number) {
 		at = i;
 		auto = false;
+		if (!sound) return;
+		note(i);
+		played.add(i);
+		if (played.size >= 4) journey.moved('hedonism');
+	}
+	/* Encender el sonido toca la escala completa, como en el video. */
+	function hear() {
+		sound = !sound;
+		auto = false;
+		if (sound) RING.forEach((_, i) => note(i, i * 0.13));
 	}
 	function key(e: KeyboardEvent, i: number) {
 		if (e.key === 'Enter' || e.key === ' ') {
@@ -49,6 +63,7 @@
 </script>
 
 <div class="wheel fam-{d.family}" use:inView={(v) => (seen = v)}>
+	<div class="dial">
 	<svg viewBox="-215 -215 430 430" role="group" aria-label={t.group}>
 		{#each ring as e, i}
 			{@const m = mid(i, (R + r) / 2)}
@@ -70,6 +85,14 @@
 		{/each}
 		<image href="/bem-logo.png" x="-62" y="-62" width="124" height="124" />
 	</svg>
+	<p class="hear">
+		<button type="button" aria-pressed={sound} onclick={hear}>
+			<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor" />{#if sound}<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />{:else}<path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />{/if}</svg>
+			{sound ? t.off : t.on}
+		</button>
+		{#if sound}<span>{t.hint}</span>{/if}
+	</p>
+	</div>
 
 	<div class="panel">
 		{#key at}
@@ -115,7 +138,33 @@
 		--ink: #c22d35;
 		--tint: #fbd3d5;
 	}
-	svg {
+	.hear {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 0.8rem;
+		margin: 0.5rem 0 0;
+		font-size: var(--t-sm);
+		color: var(--c-ink-mid);
+	}
+	.hear button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 44px;
+		padding: 0 1.1rem;
+		border: 1px solid var(--c-rule);
+		border-radius: 999px;
+		background: var(--c-surface);
+		color: var(--c-ink);
+		font: 600 var(--t-sm) var(--f-display);
+		cursor: pointer;
+	}
+	.hear button:hover {
+		border-color: var(--c-ember);
+	}
+	.dial > svg {
+		display: block;
 		width: 100%;
 		max-width: 30rem;
 		margin-inline: auto;

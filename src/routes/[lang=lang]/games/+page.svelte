@@ -6,6 +6,7 @@
 	Contenido en $lib/content/games.ts.
 -->
 <script lang="ts">
+	import Scene from '$lib/components/experience/Scene.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import { liveGames, academy } from '$lib/content/games';
@@ -226,6 +227,20 @@
 	</div>
 </header>
 
+<!-- ═══════════════ DÍA 90 ═══════════════ -->
+<section class="section--tight" id="dia-90">
+	<div class="container">
+		<a class="ninety" href={`/${lang}/games/day-90`}>
+			<div class="ninety__pic"><Scene id="P1" /></div>
+			<div class="ninety__txt">
+				<h2>{lang === 'es' ? 'Día 90' : 'Day 90'}</h2>
+				<p>{lang === 'es' ? 'Tienes presupuesto para tres piezas y sesenta personas que atender. Arma un sistema, apaga los premios y mira quién sigue ahí.' : 'You have a budget for three pieces and sixty people to look after. Build a system, switch the prizes off and see who is still there.'}</p>
+				<span class="ninety__go">{lang === 'es' ? 'Jugar sin código' : 'Play, no code needed'} →</span>
+			</div>
+		</a>
+	</div>
+</section>
+
 <!-- ═══════════════ JUEGOS EN VIVO ═══════════════ -->
 <section class="section section--alt" id="en-vivo">
 	<div class="container">
@@ -282,6 +297,7 @@
 			<a class="btn btn--primary academy__cta" href={`/${lang}/games/omie-academy`}>{t.acMore}</a>
 		</div>
 		<div>
+			<img class="ac__img" src="/learn_resources/locations/guidance_lighthouse.png" alt="" loading="lazy" width="1376" height="768" />
 			<h3 class="u-label">{t.missions}</h3>
 			<ol class="missions">
 				{#each ac.worlds as w}
@@ -645,5 +661,57 @@
 	.close__ghost {
 		color: var(--c-on-deep);
 		border-color: var(--c-rule-deep);
+	}
+
+	.ninety {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		border-radius: 22px;
+		overflow: hidden;
+		background: #241d3f;
+		color: #fff;
+		text-decoration: none;
+	}
+	.ninety__txt {
+		padding: clamp(1.5rem, 4vw, 3.2rem);
+		align-self: center;
+	}
+	.ninety h2 {
+		color: #fff;
+		font-size: var(--t-3xl);
+		margin: 0 0 0.6rem;
+	}
+	.ninety p {
+		font-size: var(--t-md);
+		line-height: 1.55;
+		color: #dcd6ef;
+		margin: 0 0 1.2rem;
+	}
+	.ninety__go {
+		display: inline-block;
+		padding: 0.8rem 1.3rem;
+		border-radius: var(--r-sm);
+		background: #fff;
+		color: #4a3d80;
+		font-family: var(--f-display);
+		font-weight: 600;
+		transition: translate var(--d-base) var(--e-out);
+	}
+	.ninety:hover .ninety__go {
+		translate: 6px 0;
+	}
+	.ninety__pic :global(svg) {
+		height: 100%;
+	}
+	.ac__img {
+		width: 100%;
+		height: auto;
+		border-radius: var(--r-md);
+		margin-bottom: 1.2rem;
+	}
+	@media (max-width: 760px) {
+		.ninety {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 </style>

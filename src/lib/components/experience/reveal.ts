@@ -23,7 +23,7 @@ export function reveal(node: HTMLElement, delay = 0) {
 }
 
 /** Llama a `fn(true|false)` cuando el nodo entra o sale de pantalla. */
-export function inView(node: HTMLElement, fn: (v: boolean) => void) {
+export function inView(node: Element, fn: (v: boolean) => void) {
 	const io = new IntersectionObserver(([e]) => fn(e.isIntersecting), { threshold: 0.25 });
 	io.observe(node);
 	return { destroy: () => io.disconnect() };

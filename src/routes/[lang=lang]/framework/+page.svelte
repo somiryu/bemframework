@@ -5,6 +5,7 @@
 	sub-pregunta con su propia respuesta, FAQ visible + FAQPage en JSON-LD.
 -->
 <script lang="ts">
+	import Scene from '$lib/components/experience/Scene.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import { framework, driverEntries, families, FRAMEWORK_REVIEWED_AT } from '$lib/content/framework';
@@ -97,8 +98,9 @@
 				<p class="answer answer--plain">{s.answer}</p>
 				{#if s.points}
 					<dl class="points" class:points--five={s.points.length === 5}>
-						{#each s.points as p}
+						{#each s.points as p, i2}
 							<div class="point">
+								{#if s.points.length === 3 && /^(Behavior|Experience|Meaning|Comport|Experien|Sentido)/i.test(p.term)}<div class="pic point__pic"><Scene id={'BEM'[i2]} /></div>{/if}
 								<dt>{p.term}</dt>
 								<dd>{p.text}</dd>
 							</div>
@@ -383,5 +385,9 @@
 	.more__card .u-arrow {
 		color: var(--c-ember);
 		margin-top: auto;
+	}
+
+	.point__pic {
+		margin-bottom: 0.9rem;
 	}
 </style>

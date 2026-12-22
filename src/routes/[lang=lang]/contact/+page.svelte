@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { enhance } from '$app/forms';
 	import type { ActionData, PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
@@ -8,6 +9,18 @@
 	const lang = $derived(data.lang as Lang);
 
 	let submitting = $state(false);
+
+	/* Si viene del juego «Día 90», trae su hipótesis escrita. La persona la
+	   ve, la edita y decide si la envía. */
+	let draft = $state('');
+	onMount(() => {
+		try {
+			draft = sessionStorage.getItem('bem-mensaje') ?? '';
+			sessionStorage.removeItem('bem-mensaje');
+		} catch {
+			/* sin borrador */
+		}
+	});
 
 	const t = $derived(
 		{
@@ -89,6 +102,7 @@
 		<!-- Columna de contexto -->
 		<div class="contact__aside">
 			<p class="u-label u-label--ember">{t.eyebrow}</p>
+			<img class="face" src="/Javier Velasquez.jpeg" alt="Javier Velásquez" width="682" height="480" />
 			<h1 class="contact__title">{t.title}</h1>
 			<p class="contact__lede">{t.lede}</p>
 
@@ -202,8 +216,8 @@
 							rows="6"
 							aria-invalid={errors.message ? 'true' : undefined}
 							aria-describedby={errors.message ? 'err-message hint-message' : 'hint-message'}
-							>{v.message}</textarea
-						>
+							value={v.message || draft}
+						></textarea>
 						{#if errors.message}<p class="err" id="err-message">{errors.message}</p>{/if}
 					</div>
 
@@ -496,5 +510,14 @@
 		font-size: var(--t-sm);
 		color: var(--c-ember);
 		border-bottom: 1px solid var(--c-ember);
+	}
+
+	.face {
+		width: 6.5rem;
+		height: 6.5rem;
+		margin-bottom: 1rem;
+		border-radius: 50%;
+		object-fit: cover;
+		object-position: 46% 15%;
 	}
 </style>

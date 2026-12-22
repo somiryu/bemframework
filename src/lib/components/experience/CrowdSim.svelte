@@ -6,6 +6,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { inView } from './reveal';
+	import { journey } from '$lib/journey.svelte';
 
 	let { lang = 'es' }: { lang?: 'es' | 'en' } = $props();
 
@@ -63,6 +64,7 @@
 
 	function toggle() {
 		on = !on;
+		if (!on) setTimeout(() => journey.moved('empowerment'), 3200);
 		touched = true;
 		changedAt = performance.now();
 		for (const p of ps) p.wait = 200 + Math.random() * 3000;

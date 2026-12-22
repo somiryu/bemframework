@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Scene from '$lib/components/experience/Scene.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import { CREDENTIALS, type Lang } from '$lib/content/site';
@@ -111,10 +112,13 @@
 <SEO title={t.seoTitle} description={t.seoDesc} {lang} />
 
 <section class="hero">
-	<div class="container">
-		<p class="u-label u-label--ember">{t.eyebrow}</p>
-		<h1 class="hero__title">{t.title}</h1>
-		<p class="hero__lede">{t.lede}</p>
+	<div class="container hero__grid">
+		<div>
+			<p class="u-label u-label--ember">{t.eyebrow}</p>
+			<h1 class="hero__title">{t.title}</h1>
+			<p class="hero__lede">{t.lede}</p>
+		</div>
+		<img class="portrait" src="/Javier Velasquez.jpeg" alt={lang === 'es' ? 'Javier Velásquez frente a una biblioteca de juegos de mesa' : 'Javier Velásquez in front of a shelf of board games'} width="682" height="480" />
 	</div>
 </section>
 
@@ -122,9 +126,10 @@
 	<div class="container">
 		<div class="split">
 			<div class="split__aside">
-				<p class="u-label u-label--ember">{t.introTitle}</p>
+				<div class="pic"><Scene id="consultoria" /></div>
 			</div>
 			<div class="split__main">
+				<h2>{t.introTitle}</h2>
 				<p class="u-prose__p">{t.introText1}</p>
 				<p class="u-prose__p">{t.introText2}</p>
 				<a href={`/${lang}/framework`} class="u-arrow">{t.introLink}</a>
@@ -267,5 +272,25 @@
 		color: var(--c-on-deep-mid);
 		max-width: 46ch;
 		margin-bottom: var(--s-2xs);
+	}
+
+	.hero__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+		gap: clamp(2rem, 5vw, 4.5rem);
+		align-items: center;
+	}
+	.split {
+		grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+		align-items: center;
+	}
+	@media (max-width: 820px) {
+		.hero__grid,
+		.split {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.hero__grid .portrait {
+			max-width: 16rem;
+		}
 	}
 </style>

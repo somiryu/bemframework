@@ -30,6 +30,7 @@ Versión completa en un solo archivo: ${o}/llms-full.txt
 
 - [Hub de juegos](${o}/es/games): juegos de votación en vivo y Academia OMIE.
 ${liveGames.es.map((g) => `- [${g.title}](${o}/es/games/${g.slug}): ${g.premise}`).join('\n')}
+- [Día 90](${o}/es/games/day-90): simulación jugable y gratuita. Con presupuesto para tres piezas se diseña un sistema de gamificación y se ve quién sigue ahí el día 90, sin premios.
 - [Academia OMIE](${o}/es/games/omie-academy): curso gamificado de siete misiones.
 
 ## Trabajar con BEM

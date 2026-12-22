@@ -1,5 +1,6 @@
 <!-- Ficha de un framework frente a BEM. Contenido y fuentes en $lib/content/compare.ts. -->
 <script lang="ts">
+	import ModelGlyph from '$lib/components/experience/ModelGlyph.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import { page } from '$app/state';
@@ -116,11 +117,13 @@
 			<p class="reviewed">{t.reviewed} · <time datetime={COMPARE_REVIEWED_AT}>{COMPARE_REVIEWED_AT}</time></p>
 			<div class="versus">
 				<div>
+					<span class="glyph"><ModelGlyph slug={e.slug} size={84} /></span>
 					<h2>{e.short}</h2>
 					<p class="ask">{e.question[lang]}</p>
 					<p>{e.kind[lang]}. {e.author}, {e.year}.</p>
 				</div>
 				<div class="versus__bem">
+					<span class="glyph"><ModelGlyph slug="bem" size={84} /></span>
 					<h2>BEM</h2>
 					<p class="ask">{bemRow.question[lang]}</p>
 					<p>{bemRow.kind[lang]}. Javier Velásquez.</p>
@@ -404,5 +407,15 @@
 		.steps span {
 			display: none;
 		}
+	}
+
+	.glyph {
+		display: block;
+		height: 84px;
+		margin-bottom: 0.9rem;
+		color: var(--c-ember);
+	}
+	.versus__bem .glyph {
+		color: #fff;
 	}
 </style>

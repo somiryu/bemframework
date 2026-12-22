@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Scene from '$lib/components/experience/Scene.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import { servicesPage } from '$lib/content/services';
@@ -37,6 +38,7 @@
 		<div class="roles">
 			{#each services[lang] as role}
 				<article class="role">
+					<div class="pic role__pic"><Scene id={role.slug} /></div>
 					<h3 class="role__title">{role.title}</h3>
 					<p class="role__pitch">{role.pitch}</p>
 					<p class="role__when">
@@ -61,7 +63,7 @@
 			{#each t.models.items as m}
 				<article class="model">
 					<div class="model__aside">
-						<span class="model__code u-mono">{m.code}</span>
+						<div class="pic"><Scene id={m.code} /></div>
 					</div>
 					<div class="model__body">
 						<h3 class="model__name">{m.name}</h3>
@@ -128,6 +130,7 @@
 		<ul class="domains">
 			{#each domains[lang] as d}
 				<li class="domain">
+					<div class="pic domain__pic"><Scene id={d.slug} /></div>
 					<h3 class="domain__name">{d.name}</h3>
 					<p class="domain__desc">{d.desc}</p>
 				</li>
@@ -536,5 +539,37 @@
 		color: var(--c-on-deep-mid);
 		max-width: 46ch;
 		margin-bottom: var(--s-2xs);
+	}
+
+	.role__pic,
+	.domain__pic {
+		margin-bottom: 1rem;
+	}
+	.model {
+		grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+		gap: clamp(1.2rem, 4vw, 3rem);
+	}
+	.domains {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+		gap: 1.6rem;
+	}
+	.domain {
+		border: 0;
+		padding: 0;
+	}
+	@media (max-width: 720px) {
+		.model {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	.roles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	@media (max-width: 640px) {
+		.roles {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 </style>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PostCover from '$lib/components/experience/PostCover.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import NewsletterSubscription from '$lib/components/NewsletterSubscription.svelte';
@@ -96,6 +97,8 @@
 				</span>
 			</a>
 		</header>
+
+		<div class="pic post__cover"><PostCover slug={post.slug} category={post.category} /></div>
 
 		<div class="prose">
 			{@html post.content}
@@ -238,5 +241,10 @@
 		color: var(--c-on-deep-mid);
 		max-width: 46ch;
 		margin-bottom: var(--s-2xs);
+	}
+
+	.post__cover {
+		aspect-ratio: 12 / 5;
+		margin-block: 1.8rem;
 	}
 </style>

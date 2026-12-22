@@ -1,8 +1,10 @@
 <script lang="ts">
+	import DayNinety from '$lib/components/experience/DayNinety.svelte';
+	import Scene from '$lib/components/experience/Scene.svelte';
+	import { journey } from '$lib/journey.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import CrowdSim from '$lib/components/experience/CrowdSim.svelte';
-	import CaseFiles from '$lib/components/experience/CaseFiles.svelte';
 	import DriverWheel from '$lib/components/experience/DriverWheel.svelte';
 	import FeedbackLab from '$lib/components/experience/FeedbackLab.svelte';
 	import Explainer from '$lib/components/experience/Explainer.svelte';
@@ -19,9 +21,9 @@
 	const x = $derived(
 		{
 			es: {
-				heroPlay: 'Juega un caso real',
-				playTitle: 'Tres sistemas reales que se torcieron. ¿Tú qué habrías hecho?',
-				playLede: 'Elige primero. Después te contamos qué pasó, por qué y cómo se podía diseñar de otra forma.',
+				heroPlay: 'Diseña un sistema y ponlo a prueba',
+				playTitle: 'Diseña un sistema. Luego mira quién sigue ahí el día 90',
+				playLede: 'Tienes presupuesto para tres piezas y sesenta personas que buscan cosas distintas. El día 60 se apagan los premios.',
 				labTitle: 'Siente la diferencia en un minuto',
 				labLede: 'El mismo reto con tres tipos de feedback. Al final comparas tus propios resultados: qué aprendiste con puntos y qué aprendiste con información.',
 				labMore: 'Cómo funciona el modelo GFR',
@@ -29,9 +31,9 @@
 				wheelLede: 'Toca la rueda. Un mismo objeto, un libro, puede hablarle a cualquiera de los siete.'
 			},
 			en: {
-				heroPlay: 'Play a real case',
-				playTitle: 'Three real systems that went wrong. What would you have done?',
-				playLede: 'Choose first. Then we tell you what happened, why, and how it could have been designed differently.',
+				heroPlay: 'Design a system and test it',
+				playTitle: 'Design a system. Then see who is still there on day 90',
+				playLede: 'You have a budget for three pieces and sixty people looking for different things. On day 60 the prizes are switched off.',
 				labTitle: 'Feel the difference in one minute',
 				labLede: 'The same challenge with three kinds of feedback. At the end you compare your own results: what you learned from points and what you learned from information.',
 				labMore: 'How the GFR model works',
@@ -95,7 +97,7 @@
 	<div class="container">
 		<div class="split">
 			<div class="split__aside">
-				<p class="u-label u-label--ember">{t.problem.label}</p>
+				<div class="pic problem__pic"><Scene id="cinta" /></div>
 			</div>
 			<div class="split__main">
 				<h2>{t.problem.title}</h2>
@@ -117,7 +119,7 @@
 			<h2>{x.playTitle}</h2>
 			<p class="u-lede">{x.playLede}</p>
 		</div>
-		<div class="light" use:reveal={120}><CaseFiles {lang} /></div>
+		<div class="light"><DayNinety {lang} /></div>
 	</div>
 </section>
 
@@ -145,9 +147,9 @@
 		<ol class="beats">
 			{#each t.method.beats as beat}
 				<li class="beat" use:reveal>
-					<div class="beat__mark" aria-hidden="true">{beat.letter}</div>
+					<div class="beat__pic pic"><Scene id={beat.letter} /></div>
 					<div class="beat__body">
-						<h3 class="beat__name">{beat.name}</h3>
+						<h3 class="beat__name"><span class="beat__mark" aria-hidden="true">{beat.letter}</span>{beat.name}</h3>
 						<p class="beat__question">{beat.question}</p>
 						<p class="beat__text">{beat.body}</p>
 					</div>
@@ -197,10 +199,10 @@
 		</div>
 
 		<div class="services">
-			{#each services[lang] as service, i}
+			{#each services[lang] as service}
 				<article class="service">
+					<div class="service__pic pic"><Scene id={service.slug} /></div>
 					<header class="service__head">
-						<span class="service__num u-mono">{String(i + 1).padStart(2, '0')}</span>
 						<h3 class="service__title">{service.title}</h3>
 					</header>
 					<p class="service__pitch">{service.pitch}</p>
@@ -240,10 +242,16 @@
 		<ul class="domains">
 			{#each domains[lang] as domain}
 				<li class="domain">
+					<div class="pic domain__pic"><Scene id={domain.slug} /></div>
 					<h3 class="domain__name">{domain.name}</h3>
 					<p class="domain__desc">{domain.desc}</p>
 				</li>
 			{/each}
+			<li class="domain domain--ask">
+				<h3 class="domain__name">{lang === 'es' ? '¿No encuentras el tuyo?' : 'Can’t find yours?'}</h3>
+				<p class="domain__desc">{lang === 'es' ? 'Cuéntame qué dejó de funcionar y vemos juntos dónde encaja.' : 'Tell me what stopped working and we will see together where it fits.'}</p>
+				<a class="u-arrow" href={`/${lang}/contact`}>{lang === 'es' ? 'Escribirme' : 'Write to me'}</a>
+			</li>
 		</ul>
 
 		<p class="domains__note">{t.domains.note}</p>
@@ -271,6 +279,7 @@
 			{#each liveGames[lang] as g}
 				<li>
 					<a class="game" href={`/${lang}/games/${g.slug}`}>
+						<span class="game__art">{#if g.image}<img src={g.image.src} alt="" loading="lazy" class:is-contain={g.image.fit === 'contain'} />{:else}<b>A</b><b>B</b><b>C</b><b>D</b>{/if}</span>
 						<strong>{g.title}</strong>
 						<span>{g.audience} · {g.duration}</span>
 					</a>
@@ -278,6 +287,7 @@
 			{/each}
 			<li>
 				<a class="game game--academy" href={`/${lang}/games/omie-academy`}>
+					<span class="game__art"><img src="/learn_resources/locations/omie academy.png" alt="" loading="lazy" /></span>
 					<strong>{academy[lang].title}</strong>
 					<span>{lang === 'es' ? 'Curso · siete misiones' : 'Course · seven missions'}</span>
 				</a>
@@ -306,6 +316,7 @@
 		<div class="cases">
 			{#each cases[lang] as c}
 				<article class="case">
+					<div class="case__pic"><Scene id={c.slug} /></div>
 					<p class="case__domain u-label">{c.domain}</p>
 					<h3 class="case__title">{c.title}</h3>
 
@@ -317,10 +328,10 @@
 						<p class="case__label">{t.cases.approachLabel}</p>
 						<p class="case__text">{c.approach}</p>
 					</div>
-					<div class="case__block">
-						<p class="case__label">{t.cases.insightLabel}</p>
+					<details class="sealed" ontoggle={(e) => e.currentTarget.open && journey.moved('discovery')}>
+						<summary>{t.cases.insightLabel}</summary>
 						<p class="case__text case__text--insight">{c.insight}</p>
-					</div>
+					</details>
 
 					<footer class="case__status">
 						<span class="case__label">{t.cases.statusLabel}</span>
@@ -338,8 +349,9 @@
 
 <!-- ═══════════════ 8. CONVERSIÓN ═══════════════ -->
 <section class="on-deep conversion">
-	<div class="container conversion__inner">
-		<p class="u-label u-label--ember">{t.conversion.label}</p>
+	<div class="container conversion__grid">
+	<img class="portrait" src="/Javier Velasquez.jpeg" alt={lang === 'es' ? 'Javier Velásquez frente a una biblioteca de juegos de mesa' : 'Javier Velásquez in front of a shelf of board games'} loading="lazy" width="682" height="480" />
+	<div class="conversion__inner">
 		<h2 class="conversion__title">{t.conversion.title}</h2>
 		<p class="conversion__lede">{t.conversion.lede}</p>
 		<div class="conversion__actions">
@@ -352,6 +364,7 @@
 			>
 		</div>
 		<p class="conversion__note">{t.conversion.reassurance}</p>
+	</div>
 	</div>
 </section>
 
@@ -882,5 +895,180 @@
 	.game--academy {
 		background: var(--c-lila-tint);
 		border-top-color: var(--c-verde);
+	}
+
+	/* ---------- Escenas ---------- */
+	.problem__pic {
+		position: sticky;
+		top: 6rem;
+	}
+	.beats {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(1.5rem, 3vw, 2.5rem);
+	}
+	.beat {
+		display: block;
+		border: 0;
+		padding: 0;
+	}
+	.beat__pic {
+		margin-bottom: 1.1rem;
+	}
+	.beat__name {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+	}
+	.beat__mark {
+		display: grid;
+		place-items: center;
+		width: 2.4rem;
+		height: 2.4rem;
+		border-radius: 10px;
+		background: var(--c-ember);
+		color: #fff;
+		font-size: 1.25rem;
+		line-height: 1;
+	}
+	.service__pic {
+		margin-bottom: 1.2rem;
+	}
+	.domains {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: clamp(1.2rem, 2.4vw, 2rem);
+	}
+	.domain {
+		border: 0;
+		padding: 0;
+	}
+	.domain__pic {
+		margin-bottom: 0.8rem;
+	}
+	.domain--ask {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: flex-start;
+		gap: 0.5rem;
+		padding: 1.4rem;
+		border-radius: var(--r-md);
+		background: var(--c-paper-alt);
+	}
+	.game__art {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4rem;
+		height: 9.5rem;
+		margin: calc(-1 * var(--s-md)) calc(-1 * var(--s-md)) 0.9rem;
+		overflow: hidden;
+		background: #241d3f;
+		border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0;
+	}
+	.game__art img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.game__art .is-contain {
+		object-fit: contain;
+		padding: 0.8rem;
+	}
+	.game__art b {
+		display: grid;
+		place-items: center;
+		width: 2.6rem;
+		height: 2.6rem;
+		border-radius: 10px;
+		background: #fff;
+		color: #4a3d80;
+		font-family: var(--f-display);
+	}
+	.case__pic {
+		border-radius: 12px;
+		overflow: hidden;
+		margin-bottom: 1.1rem;
+	}
+	.sealed {
+		border-radius: 12px;
+		background: var(--c-paper-alt);
+	}
+	.sealed summary {
+		cursor: pointer;
+		list-style: none;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		min-height: 3rem;
+		padding: 0.6rem 1rem;
+		font-family: var(--f-display);
+		font-weight: 600;
+		color: var(--c-ember);
+	}
+	.sealed summary::-webkit-details-marker {
+		display: none;
+	}
+	.sealed summary::after {
+		content: '';
+		width: 1.1rem;
+		height: 1.1rem;
+		border-radius: 4px;
+		background: var(--c-ember);
+		rotate: 45deg;
+		transition: rotate var(--d-base), scale var(--d-base);
+	}
+	.sealed[open] summary::after {
+		rotate: 0deg;
+		scale: 0.6;
+	}
+	.sealed p {
+		padding: 0 1rem 1rem;
+		margin: 0;
+	}
+	.conversion__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+		gap: clamp(2rem, 5vw, 4.5rem);
+		align-items: center;
+	}
+	@media (max-width: 1000px) {
+		.domains {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 720px) {
+		.beats {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.problem__pic {
+			position: static;
+		}
+		.conversion__grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.conversion__grid .portrait {
+			max-width: 13rem;
+		}
+	}
+	@media (max-width: 460px) {
+		.domains {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	.split:has(.problem__pic) {
+		grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+		gap: clamp(1.5rem, 4vw, 4rem);
+	}
+	.services {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	@media (max-width: 860px) {
+		.split:has(.problem__pic),
+		.services {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 </style>

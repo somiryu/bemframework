@@ -24,6 +24,7 @@ export function publicPages(): PublicPage[] {
 		{ path: '/framework/compare', priority: 0.8, lastmod: COMPARE_REVIEWED_AT },
 		...compareOrder.map((s) => ({ path: `/framework/compare/${s}`, priority: 0.7, lastmod: COMPARE_REVIEWED_AT })),
 		{ path: '/games', priority: 0.9 },
+		{ path: '/games/day-90', priority: 0.9 },
 		...liveGames.es.map((g) => ({ path: `/games/${g.slug}`, priority: 0.8 })),
 		{ path: '/games/omie-academy', priority: 0.8 },
 		{ path: '/academy/manifesto', priority: 0.7 },

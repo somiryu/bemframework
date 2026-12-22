@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PostCover from '$lib/components/experience/PostCover.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import NewsletterSubscription from '$lib/components/NewsletterSubscription.svelte';
@@ -91,6 +92,7 @@
 				{#each filteredArticles as article (article.slug)}
 					<li class="row">
 						<a href={`/${lang}/blog/${article.slug}`} class="row__link">
+							<div class="row__cover"><PostCover slug={article.slug} category={article.category} /></div>
 							<div class="row__meta">
 								<span class="row__category u-label">{article.category}</span>
 								<span class="row__time u-mono">{article.readTime} {t.readTime}</span>
@@ -245,5 +247,62 @@
 		padding-block: var(--s-lg);
 		font-size: var(--t-base);
 		color: var(--c-ink-soft);
+	}
+
+	.list {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(1.6rem, 3vw, 2.6rem) clamp(1.2rem, 2.4vw, 2rem);
+	}
+	.row {
+		border: 0;
+		padding: 0;
+		content-visibility: auto;
+		contain-intrinsic-size: auto 26rem;
+	}
+	.row__link {
+		display: block;
+		padding: 0;
+	}
+	.row__cover {
+		aspect-ratio: 12 / 7;
+		border-radius: var(--r-md);
+		overflow: hidden;
+		margin-bottom: 0.9rem;
+	}
+	.row__cover :global(svg) {
+		transition: scale 700ms var(--e-out);
+	}
+	.row__link:hover .row__cover :global(svg) {
+		scale: 1.06;
+	}
+	.row:first-child {
+		grid-column: 1 / -1;
+	}
+	.row:first-child .row__link {
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+		column-gap: clamp(1.5rem, 4vw, 3rem);
+		align-content: center;
+	}
+	.row:first-child .row__cover {
+		grid-row: 1 / span 6;
+		margin: 0;
+	}
+	@media (max-width: 960px) {
+		.list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 640px) {
+		.list {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.row:first-child .row__link {
+			display: block;
+		}
+		.row:first-child .row__cover {
+			margin-bottom: 0.9rem;
+		}
 	}
 </style>

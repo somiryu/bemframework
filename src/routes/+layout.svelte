@@ -6,6 +6,7 @@
 	import '../styles/learn.css';
 	import { page } from '$app/state';
 	import { CREDENTIALS } from '$lib/content/site';
+	import Moved from '$lib/components/experience/Moved.svelte';
 
 	let { children } = $props();
 
@@ -39,6 +40,7 @@
 			label: lang === 'en' ? 'Games' : 'Juegos',
 			href: `/${lang}/games`,
 			submenu: [
+				{ label: lang === 'en' ? 'Day 90: design and test' : 'Día 90: diseña y prueba', href: `/${lang}/games/day-90` },
 				{ label: lang === 'en' ? 'Live voting games' : 'Juegos en vivo', href: `/${lang}/games#en-vivo` },
 				{ label: lang === 'en' ? 'OMIE Academy' : 'Academia OMIE', href: `/${lang}/games/omie-academy` },
 				{ label: lang === 'en' ? 'Join with a code' : 'Entrar con código', href: `/${lang}/games#codigo` }
@@ -67,6 +69,7 @@
 			title: lang === 'en' ? 'Learning games' : 'Juegos de aprendizaje',
 			links: [
 				{ label: lang === 'en' ? 'All games' : 'Todos los juegos', href: `/${lang}/games` },
+				{ label: lang === 'en' ? 'Day 90' : 'Día 90', href: `/${lang}/games/day-90` },
 				{ label: lang === 'en' ? 'OMIE Academy' : 'Academia OMIE', href: `/${lang}/games/omie-academy` },
 				{ label: lang === 'en' ? 'Join a live game' : 'Entrar a un juego en vivo', href: `/${lang}/taller` },
 				{ label: lang === 'en' ? 'Class code' : 'Código de clase', href: `/${lang}/academy/portal` }
@@ -192,6 +195,8 @@
 	<main id="main">
 		{@render children()}
 	</main>
+
+	<Moved lang={lang === 'en' ? 'en' : 'es'} />
 
 	<footer class="footer on-deep">
 		<div class="container">

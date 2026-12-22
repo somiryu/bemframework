@@ -4,6 +4,7 @@
 	cada lente. Contenido y fuentes en $lib/content/compare.ts.
 -->
 <script lang="ts">
+	import ModelGlyph from '$lib/components/experience/ModelGlyph.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import { page } from '$app/state';
@@ -146,7 +147,7 @@
 						{#each compareOrder as slug}
 							{@const e = compareEntries[slug]}
 							<tr>
-								<th scope="row"><a href={`/${lang}/framework/compare/${slug}`}>{e.name[lang]}</a><small>{e.author}, {e.year}</small></th>
+								<th scope="row"><span class="glyph"><ModelGlyph {slug} size={44} /></span><a href={`/${lang}/framework/compare/${slug}`}>{e.name[lang]}</a><small>{e.author}, {e.year}</small></th>
 								<td data-l={t.cols[1]}>{e.kind[lang]}</td>
 								<td data-l={t.cols[2]} class="ask">{e.question[lang]}</td>
 								<td data-l={t.cols[3]}>{e.evidenceShort[lang]}</td>
@@ -154,7 +155,7 @@
 							</tr>
 						{/each}
 						<tr class="bem">
-							<th scope="row"><a href={`/${lang}/framework`}>BEM</a><small>Javier Velásquez</small></th>
+							<th scope="row"><span class="glyph"><ModelGlyph slug="bem" size={44} /></span><a href={`/${lang}/framework`}>BEM</a><small>Javier Velásquez</small></th>
 							<td data-l={t.cols[1]}>{bemRow.kind[lang]}</td>
 							<td data-l={t.cols[2]} class="ask">{bemRow.question[lang]}</td>
 							<td data-l={t.cols[3]}>{bemRow.evidenceShort[lang]}</td>
@@ -440,5 +441,12 @@
 		tr.bem th {
 			padding-left: 0;
 		}
+	}
+
+	.glyph {
+		display: block;
+		height: 44px;
+		margin-bottom: 0.4rem;
+		color: var(--c-ember);
 	}
 </style>
