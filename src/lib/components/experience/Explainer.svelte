@@ -22,12 +22,12 @@
 			es: {
 				label: 'BEM explicado en 46 segundos',
 				tr: 'Leer la transcripción',
-				text: 'Pones puntos y la gente llega. Pasa la novedad y la gente se va. El problema no eran los puntos: era lo que había debajo. BEM empieza por tres preguntas. Behavior: ¿por qué lo haría alguien por voluntad propia? Experience: ¿cómo se siente minuto a minuto? Meaning: ¿qué se lleva la persona al terminar? Después diseña el ciclo. La meta da dirección, el feedback dice qué ajustar y la recompensa ocurre dentro de la persona. Hay siete motivos distintos para moverse: propósito, descubrir, maestría, eficiencia, placer, vínculo y control. Diseña lo que queda cuando se apagan los premios.'
+				text: 'Pones puntos y la gente llega. Pasa la novedad y la gente se va. El problema no eran los puntos: era lo que había debajo. BEM empieza por tres preguntas. Behavior: ¿por qué lo haría alguien por voluntad propia? Experience: ¿cómo se siente minuto a minuto? Meaning: ¿qué se lleva la persona al terminar? Después diseña el ciclo. La meta da dirección, el feedback dice qué ajustar y la recompensa ocurre dentro de la persona. Hay siete motivos distintos para moverse: propósito, control, vínculo, placer, eficiencia, maestría y descubrimiento. Diseña lo que queda cuando se apagan los premios.'
 			},
 			en: {
 				label: 'BEM explained in 46 seconds',
 				tr: 'Read the transcript',
-				text: 'You add points and people show up. The novelty fades and people leave. The points were not the problem: what lay beneath them was. BEM starts with three questions. Behavior: why would anyone do this of their own free will? Experience: how does it feel, minute by minute? Meaning: what does the person take away at the end? Then it designs the cycle. The goal gives direction, feedback says what to adjust and the reward happens inside the person. There are seven different reasons to act: purpose, discovery, mastery, efficiency, pleasure, bonds and control. Design what remains when the prizes are switched off.'
+				text: 'You add points and people show up. The novelty fades and people leave. The points were not the problem: what lay beneath them was. BEM starts with three questions. Behavior: why would anyone do this of their own free will? Experience: how does it feel, minute by minute? Meaning: what does the person take away at the end? Then it designs the cycle. The goal gives direction, feedback says what to adjust and the reward happens inside the person. There are seven different reasons to act: purpose, control, bonds, pleasure, efficiency, mastery and discovery. Design what remains when the prizes are switched off.'
 			}
 		}[lang]
 	);

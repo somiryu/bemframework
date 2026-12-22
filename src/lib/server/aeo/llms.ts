@@ -5,7 +5,7 @@ import { framework, driverEntries, families, FRAMEWORK_REVIEWED_AT } from '$lib/
 import { caseFiles, driverDetails } from '$lib/content/experience';
 import { liveGames, academy } from '$lib/content/games';
 import { glossary, GLOSSARY_SYNCED_AT } from '$lib/content/brain/glossary.generated';
-import { compareOrder, compareEntries } from '$lib/content/compare';
+import { compareOrder, compareEntries, bemRow } from '$lib/content/compare';
 import { blogData } from '$lib/content/blogData';
 import { CREDENTIALS } from '$lib/content/site';
 
@@ -76,6 +76,17 @@ export function llmsFull(o: string): string {
 	out.push(
 		`## Qué rompe cada driver\n\n` +
 			driverEntries.map((d) => `- **${d.name.es}:** ${driverDetails[d.slug].design.es} ${driverDetails[d.slug].breaks.es}`).join('\n')
+	);
+
+	out.push(
+		`# BEM frente a otros frameworks\n\nFuente: ${o}/es/framework/compare\n\n` +
+			compareOrder
+				.map((k) => {
+					const e = compareEntries[k];
+					return `## ${e.name.es} (${e.author}, ${e.year})\n\n${e.core.es}\n\n- **Pregunta que responde:** ${e.question.es}\n- **Evidencia:** ${e.evidence.es}\n- **Lo que deja abierto:** ${e.missing.es}\n- **Aclaración:** ${e.myth.fact.es}\n- **Con BEM:** ${e.together.map((x) => x.es).join(' ')}\n\nFuentes: ${e.sources.map((x) => `[${x.label}](${x.url})`).join(', ')}`;
+				})
+				.join('\n\n') +
+			`\n\n## BEM\n\n- **Pregunta que responde:** ${bemRow.question.es}\n- **Evidencia:** ${bemRow.evidenceShort.es}\n- **Límite:** ${bemRow.missing.es}`
 	);
 
 	out.push(`# Juegos de aprendizaje BEM\n\nFuente: ${o}/es/games`);

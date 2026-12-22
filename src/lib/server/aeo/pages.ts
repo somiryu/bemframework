@@ -2,7 +2,7 @@
    llms.txt. Si una ruta nueva debe aparecer en buscadores y motores de
    respuesta, se agrega aquí. */
 import { blogData } from '$lib/content/blogData';
-import { compareOrder } from '$lib/content/compare';
+import { compareOrder, COMPARE_REVIEWED_AT } from '$lib/content/compare';
 import { liveGames } from '$lib/content/games';
 import { FRAMEWORK_REVIEWED_AT } from '$lib/content/framework';
 import { GLOSSARY_SYNCED_AT } from '$lib/content/brain/glossary.generated';
@@ -21,8 +21,8 @@ export function publicPages(): PublicPage[] {
 		{ path: '', priority: 1 },
 		{ path: '/framework', priority: 0.9, lastmod: FRAMEWORK_REVIEWED_AT },
 		{ path: '/framework/glossary', priority: 0.8, lastmod: GLOSSARY_SYNCED_AT },
-		{ path: '/framework/compare', priority: 0.7 },
-		...compareOrder.map((s) => ({ path: `/framework/compare/${s}`, priority: 0.6 })),
+		{ path: '/framework/compare', priority: 0.8, lastmod: COMPARE_REVIEWED_AT },
+		...compareOrder.map((s) => ({ path: `/framework/compare/${s}`, priority: 0.7, lastmod: COMPARE_REVIEWED_AT })),
 		{ path: '/games', priority: 0.9 },
 		...liveGames.es.map((g) => ({ path: `/games/${g.slug}`, priority: 0.8 })),
 		{ path: '/games/omie-academy', priority: 0.8 },

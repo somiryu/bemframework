@@ -1,119 +1,444 @@
+<!--
+	/framework/compare — BEM frente a siete modelos. Primero la decisión
+	(«¿qué necesitas resolver?»), luego la tabla y el mismo encargo visto con
+	cada lente. Contenido y fuentes en $lib/content/compare.ts.
+-->
 <script lang="ts">
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
-	import FrameworkArticle from '$lib/components/framework/FrameworkArticle.svelte';
-	import { compareOrder, compareEntries } from '$lib/content/compare';
+	import { page } from '$app/state';
+	import { ids } from '$lib/seo/schema';
+	import { reveal } from '$lib/components/experience/reveal';
+	import { compareOrder, compareEntries, needs, bemRow, briefText, compareFaq, COMPARE_REVIEWED_AT, type CompareSlug } from '$lib/content/compare';
+	import type { Lang } from '$lib/content/site';
 
 	let { data }: { data: PageData } = $props();
-	const lang = $derived(data.lang as 'en' | 'es');
+	const lang = $derived(data.lang as Lang);
+	const origin = $derived(page.url.origin);
+
+	let need = $state(0);
+	let lens = $state<CompareSlug | 'bem'>('octalysis');
+	const chosen = $derived(needs[need]);
+	const pick = $derived(chosen.pick === 'bem' ? null : compareEntries[chosen.pick]);
 
 	const t = $derived(
 		{
-			en: {
-				title: 'Gamification Frameworks Compared | BEM vs. Octalysis, Hexad, ADDIE, Hook, SDT',
-				desc: 'Five direct comparisons: BEM against Octalysis, the Gamification Hexad, ADDIE, the Hook Model, and Self-Determination Theory.',
-				eyebrow: 'Compare',
-				header: 'BEM against the field',
-				sub: 'None of these frameworks are wrong — most solve a different part of the problem than BEM does. Five direct comparisons, one framework at a time.',
-				summary:
-					'BEM is not a replacement for Octalysis, the Hexad, ADDIE, the Hook Model or Self-Determination Theory — it is what most of them are missing: a way to turn a motivational read into concrete architecture. Each comparison below covers what the other framework does well, where BEM’s critique applies, and how the two combine.'
-			},
 			es: {
-				title: 'Comparativa de Frameworks de Gamificación | BEM vs. Octalysis, Hexad, ADDIE, Hook, SDT',
-				desc: 'Cinco comparativas directas: BEM frente a Octalysis, el Hexad de Gamificación, ADDIE, el Modelo Hook y la Teoría de la Autodeterminación.',
+				title: 'BEM frente a Octalysis, Hexad, 6D, MDA, SDT, Hook y ADDIE | Comparativa',
+				desc: 'Comparativa investigada de siete modelos de gamificación, motivación y diseño: qué responde cada uno, qué evidencia tiene, qué deja abierto y cómo combinarlo con BEM.',
 				eyebrow: 'Comparar',
-				header: 'BEM frente al campo',
-				sub: 'Ninguno de estos frameworks está equivocado — la mayoría resuelve una parte distinta del problema a la que resuelve BEM. Cinco comparativas directas, un framework a la vez.',
-				summary:
-					'BEM no reemplaza a Octalysis, al Hexad, a ADDIE, al Modelo Hook ni a la Teoría de la Autodeterminación — es lo que a la mayoría le falta: una forma de convertir una lectura motivacional en arquitectura concreta. Cada comparativa cubre qué hace bien el otro framework, dónde aplica la crítica de BEM, y cómo se combinan ambos.'
+				h1: '¿Qué framework de gamificación necesitas?',
+				answer: 'Los frameworks de gamificación responden preguntas distintas. Octalysis audita motivaciones, Hexad describe audiencias, 6D ordena un proyecto, MDA analiza juegos, la SDT explica la motivación, Hook forma hábitos y ADDIE organiza cursos. BEM diseña el sistema de metas y feedback que sigue funcionando cuando se acaban los premios.',
+				reviewed: 'Investigado, con fuentes citadas',
+				needQ: '¿Qué necesitas resolver?',
+				start: 'Empieza con',
+				withBem: 'Y después, con BEM',
+				full: 'Ver la comparación completa',
+				bemGo: 'Ver el framework BEM',
+				tableQ: '¿Qué responde cada modelo, y qué deja abierto?',
+				cols: ['Modelo', 'Qué es', 'La pregunta que responde', 'Evidencia', 'Lo que deja abierto'],
+				lensQ: 'Un mismo encargo, ocho lentes',
+				lensNote: 'Ejemplo ilustrativo, no es un proyecto de cliente.',
+				faqQ: 'Preguntas frecuentes',
+				bias: 'Esta comparación la escribe el equipo de BEM. Por eso cada ficha cita sus fuentes, corrige la crítica injusta más común al otro modelo y separa lo que está documentado de lo que es nuestra lectura.'
+			},
+			en: {
+				title: 'BEM vs. Octalysis, Hexad, 6D, MDA, SDT, Hook and ADDIE | Comparison',
+				desc: 'A researched comparison of seven gamification, motivation and design models: what each one answers, its evidence, what it leaves open and how to combine it with BEM.',
+				eyebrow: 'Compare',
+				h1: 'Which gamification framework do you need?',
+				answer: 'Gamification frameworks answer different questions. Octalysis audits motivations, Hexad describes audiences, 6D organises a project, MDA analyses games, SDT explains motivation, Hook builds habits and ADDIE organises courses. BEM designs the system of goals and feedback that keeps working once the prizes run out.',
+				reviewed: 'Researched, with sources cited',
+				needQ: 'What do you need to solve?',
+				start: 'Start with',
+				withBem: 'And then, with BEM',
+				full: 'See the full comparison',
+				bemGo: 'See the BEM framework',
+				tableQ: 'What does each model answer, and what does it leave open?',
+				cols: ['Model', 'What it is', 'The question it answers', 'Evidence', 'What it leaves open'],
+				lensQ: 'One brief, eight lenses',
+				lensNote: 'Illustrative example, not a client project.',
+				faqQ: 'Frequently asked questions',
+				bias: 'This comparison is written by the BEM team. That is why each entry cites its sources, corrects the most common unfair criticism of the other model and separates what is documented from what is our reading.'
 			}
 		}[lang]
 	);
+
+	const schema = $derived([
+		{
+			'@type': 'Article',
+			'@id': `${origin}/${lang}/framework/compare#article`,
+			headline: t.h1,
+			description: t.answer,
+			inLanguage: lang,
+			dateModified: COMPARE_REVIEWED_AT,
+			author: { '@id': ids.person(origin) },
+			publisher: { '@id': ids.org(origin) },
+			about: { '@id': ids.framework(origin) }
+		}
+	]);
 </script>
 
-<SEO title={t.title} description={t.desc} {lang} />
+<SEO
+	title={t.title}
+	description={t.desc}
+	{lang}
+	ogType="article"
+	modified={COMPARE_REVIEWED_AT}
+	faq={compareFaq.map((f) => ({ question: f.q[lang], answer: f.a[lang] }))}
+	{schema}
+	breadcrumbs={[
+		{ name: 'BEM', path: `/${lang}` },
+		{ name: 'Framework', path: `/${lang}/framework` },
+		{ name: t.eyebrow, path: `/${lang}/framework/compare` }
+	]}
+/>
 
-<FrameworkArticle {lang} eyebrow={t.eyebrow} title={t.header} lede={t.sub} summary={t.summary}>
-	<ol class="list">
-		{#each compareOrder as slug, i}
-			{@const entry = compareEntries[slug]}
-			<li class="row">
-				<a href={`/${lang}/framework/compare/${slug}`} class="row__link">
-					<span class="row__num u-mono">{String(i + 1).padStart(2, '0')}</span>
-					<span class="row__body">
-						<span class="row__name">{entry.name[lang]}</span>
-						<span class="row__core">{entry.core[lang]}</span>
-					</span>
-					<span class="row__go" aria-hidden="true">→</span>
-				</a>
-			</li>
-		{/each}
-	</ol>
-</FrameworkArticle>
+<article>
+	<header class="page-hero">
+		<div class="container">
+			<nav class="crumbs" aria-label="Breadcrumb"><a href={`/${lang}/framework`}>Framework</a><span aria-hidden="true">/</span><span>{t.eyebrow}</span></nav>
+			<h1 class="page-hero__title">{t.h1}</h1>
+			<p class="answer">{t.answer}</p>
+			<p class="reviewed">{t.reviewed} · <time datetime={COMPARE_REVIEWED_AT}>{COMPARE_REVIEWED_AT}</time></p>
+		</div>
+	</header>
+
+	<section class="section on-deep" id="elige">
+		<div class="container">
+			<h2>{t.needQ}</h2>
+			<div class="chooser light">
+				<div class="needs" role="group" aria-label={t.needQ}>
+					{#each needs as n, i}
+						<button type="button" class:is-on={i === need} aria-pressed={i === need} onclick={() => (need = i)}>{n.need[lang]}</button>
+					{/each}
+				</div>
+				<div class="result" aria-live="polite">
+					{#key need}
+						<div class="result__in">
+							<p>{t.start}</p>
+							<h3>{pick ? pick.name[lang] : 'BEM'}</h3>
+							<p class="why">{chosen.why[lang]}</p>
+							{#if pick}
+								<h4>{t.withBem}</h4>
+								<ol>
+									{#each pick.together as s}<li>{s[lang]}</li>{/each}
+								</ol>
+								<a class="u-arrow" href={`/${lang}/framework/compare/${pick.slug}`}>{t.full}</a>
+							{:else}
+								<p>{bemRow.brief[lang]}</p>
+								<a class="u-arrow" href={`/${lang}/framework`}>{t.bemGo}</a>
+							{/if}
+						</div>
+					{/key}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="tabla">
+		<div class="container">
+			<h2 class="q">{t.tableQ}</h2>
+			<div class="tablewrap" use:reveal>
+				<table>
+					<thead><tr>{#each t.cols as c}<th scope="col">{c}</th>{/each}</tr></thead>
+					<tbody>
+						{#each compareOrder as slug}
+							{@const e = compareEntries[slug]}
+							<tr>
+								<th scope="row"><a href={`/${lang}/framework/compare/${slug}`}>{e.name[lang]}</a><small>{e.author}, {e.year}</small></th>
+								<td data-l={t.cols[1]}>{e.kind[lang]}</td>
+								<td data-l={t.cols[2]} class="ask">{e.question[lang]}</td>
+								<td data-l={t.cols[3]}>{e.evidenceShort[lang]}</td>
+								<td data-l={t.cols[4]}>{e.missing[lang]}</td>
+							</tr>
+						{/each}
+						<tr class="bem">
+							<th scope="row"><a href={`/${lang}/framework`}>BEM</a><small>Javier Velásquez</small></th>
+							<td data-l={t.cols[1]}>{bemRow.kind[lang]}</td>
+							<td data-l={t.cols[2]} class="ask">{bemRow.question[lang]}</td>
+							<td data-l={t.cols[3]}>{bemRow.evidenceShort[lang]}</td>
+							<td data-l={t.cols[4]}>{bemRow.missing[lang]}</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="bias">{t.bias}</p>
+		</div>
+	</section>
+
+	<section class="section section--alt" id="lentes">
+		<div class="container lens">
+			<div>
+				<h2 class="q">{t.lensQ}</h2>
+				<p class="answer answer--plain">{briefText[lang]}</p>
+				<p class="reviewed">{t.lensNote}</p>
+			</div>
+			<ul>
+				{#each [...compareOrder, 'bem' as const] as s}
+					<li class:is-on={lens === s} class:bem={s === 'bem'}>
+						<button type="button" aria-expanded={lens === s} onclick={() => (lens = s)}>{s === 'bem' ? 'BEM' : compareEntries[s].short}</button>
+						<div class="fold"><p>{(s === 'bem' ? bemRow.brief : compareEntries[s].brief)[lang]}</p></div>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	</section>
+
+	<section class="section" id="faq">
+		<div class="container">
+			<h2 class="q">{t.faqQ}</h2>
+			<div class="faq">
+				{#each compareFaq as f}
+					<details><summary>{f.q[lang]}</summary><p>{f.a[lang]}</p></details>
+				{/each}
+			</div>
+		</div>
+	</section>
+</article>
 
 <style>
-	.list {
-		margin-top: var(--s-md);
-		border-top: 1px solid var(--c-rule);
+	.q {
+		font-size: var(--t-2xl);
+		max-width: 24ch;
+		margin-bottom: var(--s-md);
 	}
-	.row {
-		border-bottom: 1px solid var(--c-rule);
-	}
-	.row__link {
+	.chooser {
+		margin-top: var(--s-lg);
 		display: grid;
-		grid-template-columns: 2.75rem minmax(0, 1fr) auto;
-		align-items: baseline;
-		gap: var(--s-sm);
-		padding-block: var(--s-md);
-		transition: gap var(--d-base) var(--e-out);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		border-radius: var(--r-md);
+		overflow: hidden;
+		background: #fff;
+		color: #2a2540;
 	}
-	.row__link:hover {
-		gap: var(--s-md);
+	.needs {
+		display: grid;
+		padding: 0.75rem;
+		background: #efedf7;
 	}
-	.row__num {
-		font-size: var(--t-xs);
-		font-weight: 600;
-		color: var(--c-ink-soft);
-		transition: color var(--d-fast) var(--e-out);
-	}
-	.row__link:hover .row__num {
-		color: var(--c-ember);
-	}
-	.row__body {
-		display: flex;
-		flex-direction: column;
-		gap: 0.25rem;
-	}
-	.row__name {
+	.needs button {
+		text-align: left;
+		padding: 0.8rem 1rem;
+		border: 0;
+		border-radius: var(--r-sm);
+		background: transparent;
 		font-family: var(--f-display);
-		font-size: var(--t-lg);
-		font-weight: 700;
-		letter-spacing: -0.02em;
-		color: var(--c-ink);
+		font-weight: 600;
+		font-size: var(--t-base);
+		line-height: 1.35;
+		color: #4f4968;
+		cursor: pointer;
 	}
-	.row__core {
+	.needs button:hover {
+		color: #2a2540;
+	}
+	.needs button.is-on {
+		background: #5e4e9d;
+		color: #fff;
+	}
+	.result {
+		padding: clamp(1.5rem, 4vw, 3rem);
+		display: flex;
+		align-items: center;
+	}
+	.result__in {
+		animation: in 380ms var(--e-out);
+	}
+	@keyframes in {
+		from {
+			opacity: 0;
+			transform: translateX(16px);
+		}
+	}
+	.result p,
+	.result li {
+		line-height: 1.6;
+		color: #4f4968;
+	}
+	.result h3 {
+		font-size: var(--t-2xl);
+		color: #2a2540;
+	}
+	.result .why {
+		font-size: var(--t-md);
+		margin-block: 0.5rem var(--s-md);
+	}
+	.result h4 {
+		font-size: var(--t-base);
+		color: #2a2540;
+	}
+	.result ol {
+		list-style: decimal;
+		margin: 0.5rem 0 var(--s-md);
+		padding-left: 1.2rem;
+		display: grid;
+		gap: 0.35rem;
+	}
+	.result a {
+		font-weight: 600;
+		color: #5e4e9d;
+	}
+	table {
+		width: 100%;
+		border-collapse: collapse;
 		font-size: var(--t-sm);
 		line-height: 1.5;
+	}
+	thead th {
+		text-align: left;
+		padding: 0 1rem 0.75rem 0;
+		font-family: var(--f-display);
+		font-weight: 600;
+		color: var(--c-ink-soft);
+	}
+	tbody tr {
+		border-top: 1px solid var(--c-rule);
+	}
+	tbody th,
+	td {
+		text-align: left;
+		vertical-align: top;
+		padding: 1.1rem 1.25rem 1.1rem 0;
 		color: var(--c-ink-mid);
-		max-width: 58ch;
 	}
-	.row__go {
-		align-self: center;
-		color: var(--c-ember);
-		opacity: 0;
-		transform: translateX(-0.4em);
-		transition: opacity var(--d-base) var(--e-out), transform var(--d-base) var(--e-out);
+	tbody th {
+		width: 19%;
 	}
-	.row__link:hover .row__go {
-		opacity: 1;
-		transform: translateX(0);
+	tbody th a {
+		font-family: var(--f-display);
+		font-size: var(--t-md);
+		font-weight: 700;
+		line-height: 1.25;
+		color: var(--c-ink);
 	}
-	@media (max-width: 560px) {
-		.row__link {
-			grid-template-columns: 2rem minmax(0, 1fr);
+	tbody th a:hover {
+		color: var(--c-lila);
+	}
+	small {
+		display: block;
+		margin-top: 0.25rem;
+		font-weight: 400;
+		color: var(--c-ink-soft);
+	}
+	.ask {
+		width: 24%;
+		font-family: var(--f-prose);
+		font-size: var(--t-md);
+		color: var(--c-ink);
+	}
+	tr.bem {
+		background: var(--c-lila);
+	}
+	tr.bem th,
+	tr.bem td,
+	tr.bem a,
+	tr.bem small {
+		color: #fff;
+	}
+	tr.bem th {
+		padding-left: 1.25rem;
+	}
+	.bias {
+		margin-top: var(--s-md);
+		max-width: 70ch;
+		font-size: var(--t-sm);
+		line-height: 1.6;
+		color: var(--c-ink-mid);
+	}
+	.lens {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+		gap: clamp(1.5rem, 5vw, 5rem);
+	}
+	.lens ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.lens li {
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.lens li button {
+		width: 100%;
+		text-align: left;
+		padding: 0.75rem 0;
+		border: 0;
+		background: none;
+		font-family: var(--f-display);
+		font-weight: 700;
+		font-size: var(--t-lg);
+		color: var(--c-ink-soft);
+		cursor: pointer;
+		transition: color var(--d-fast);
+	}
+	.lens li.is-on button,
+	.lens li button:hover {
+		color: var(--c-ink);
+	}
+	.lens li.bem button {
+		color: var(--c-lila);
+	}
+	.fold {
+		display: grid;
+		grid-template-rows: 0fr;
+		transition: grid-template-rows var(--d-slow) var(--e-out);
+	}
+	.is-on .fold {
+		grid-template-rows: 1fr;
+	}
+	.fold p {
+		overflow: hidden;
+		font-size: var(--t-md);
+		line-height: 1.6;
+		color: var(--c-ink-mid);
+		max-width: 56ch;
+	}
+	.fold p::after {
+		content: '';
+		display: block;
+		height: 1rem;
+	}
+	@media (max-width: 860px) {
+		.chooser,
+		.lens {
+			grid-template-columns: minmax(0, 1fr);
 		}
-		.row__go {
-			display: none;
+		thead {
+			position: absolute;
+			clip-path: inset(50%);
+		}
+		table,
+		tbody,
+		tr,
+		tbody th,
+		td {
+			display: block;
+			width: auto;
+		}
+		tbody tr {
+			padding-block: 1.25rem;
+		}
+		tbody th,
+		td,
+		.ask {
+			width: auto;
+			padding: 0 0 0.6rem;
+		}
+		td::before {
+			content: attr(data-l);
+			display: block;
+			font-family: var(--f-display);
+			font-weight: 600;
+			font-size: var(--t-xs);
+			opacity: 0.75;
+		}
+		tr.bem {
+			padding: 1.25rem;
+			border-radius: var(--r-md);
+		}
+		tr.bem th {
+			padding-left: 0;
 		}
 	}
 </style>

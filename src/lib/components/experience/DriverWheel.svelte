@@ -7,11 +7,14 @@
 	import { driverEntries } from '$lib/content/framework';
 	import { driverDetails } from '$lib/content/experience';
 	import { inView } from './reveal';
+	import { RING, arc, mid, R, r } from './wheel';
 
 	let { lang = 'es', link = true }: { lang?: 'es' | 'en'; link?: boolean } = $props();
 
-	/* Orden del logo: cada familia queda enfrentada a su par. */
-	const ring = [0, 1, 3, 5, 6, 4, 2].map((i) => driverEntries[i]);
+	/* Orden de la infografía oficial («Framework Infografia.pdf»), en sentido
+	   horario: a la derecha los drivers dependientes de otros o del entorno,
+	   a la izquierda los de aprendizaje. */
+	const ring = RING.map((slug) => driverEntries.find((e) => e.slug === slug)!);
 
 	let at = $state(0);
 	let auto = $state(true);
@@ -25,20 +28,6 @@
 		const id = setInterval(() => (at = (at + 1) % 7), 4200);
 		return () => clearInterval(id);
 	});
-
-	const R = 190;
-	const r = 98;
-	const GAP = 0.018;
-	const arc = (i: number) => {
-		const s = -Math.PI / 2 - Math.PI / 7 + (i * 2 * Math.PI) / 7 + GAP;
-		const e = s + (2 * Math.PI) / 7 - 2 * GAP;
-		const p = (rad: number, a: number) => `${(rad * Math.cos(a)).toFixed(2)} ${(rad * Math.sin(a)).toFixed(2)}`;
-		return `M ${p(R, s)} A ${R} ${R} 0 0 1 ${p(R, e)} L ${p(r, e)} A ${r} ${r} 0 0 0 ${p(r, s)} Z`;
-	};
-	const mid = (i: number, rad: number) => {
-		const a = -Math.PI / 2 + (i * 2 * Math.PI) / 7;
-		return { x: +(rad * Math.cos(a)).toFixed(2), y: +(rad * Math.sin(a)).toFixed(2) };
-	};
 
 	const t = $derived(
 		{
@@ -150,8 +139,8 @@
 		fill: var(--ink);
 		pointer-events: none;
 	}
-	.seg:hover path {
-		fill: #fff;
+	.seg:not(.is-on):hover path {
+		fill: color-mix(in srgb, var(--fam) 45%, #fff);
 	}
 	.seg:focus-visible path {
 		stroke-width: 5;
