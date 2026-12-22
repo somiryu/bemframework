@@ -47,3 +47,55 @@ export const moments: Record<DriverSlug, { did: T; trick: T; clue: T; href: stri
 		href: '#drivers'
 	}
 };
+
+/* Los mismos drivers, movidos desde un ejercicio de la guía: el aviso cuenta lo
+   que la persona hizo ahí. La clave es el tema de la guía. */
+export const guideMoments: Record<string, { did: T; trick: T }> = {
+	goals: {
+		did: { es: 'Escogiste qué palancas mover y cuáles dejar quietas.', en: 'You chose which levers to move and which to leave alone.' },
+		trick: { es: 'Había más de una combinación que servía. Poder llegar por caminos distintos da control.', en: 'More than one combination worked. Being able to get there by different routes gives control.' }
+	},
+	feedback: {
+		did: { es: 'Lanzaste el mismo dado tres veces.', en: 'You rolled the same die three times.' },
+		trick: { es: 'La regla era idéntica. Lo que se sintió mejor fue la respuesta del dado.', en: 'The rule was identical. What felt better was the way the die answered.' }
+	},
+	loops: {
+		did: { es: 'Resolviste el último caso en un solo paso.', en: 'You solved the last case in a single step.' },
+		trick: { es: 'Lo que ganaste antes te ahorró trabajo después. Una medalla no hace eso.', en: 'What you won earlier saved you work later. A medal doesn’t do that.' }
+	},
+	points: {
+		did: { es: 'Moviste el puntaje hasta ver qué pasaba.', en: 'You moved the score until you saw what happened.' },
+		trick: { es: 'No dijimos qué iba a cambiar. Un control que se puede tocar despierta las ganas de averiguarlo.', en: 'We didn’t say what would change. A control you can touch makes you want to find out.' }
+	},
+	incentives: {
+		did: { es: 'Decidiste si una acción se puede premiar.', en: 'You decided whether an action can be given a prize.' },
+		trick: { es: 'Respondiste como quien diseña el premio y no como quien lo recibe. El papel cambia lo que uno mira.', en: 'You answered as the person designing the prize, not receiving it. The role changes what you look at.' }
+	},
+	competition: {
+		did: { es: 'Te mediste con cuatro personas y con doscientas.', en: 'You measured yourself against four people and against two hundred.' },
+		trick: { es: 'Cuatro nombres se recuerdan. Un puesto 206 no tiene con quién conversar.', en: 'You can remember four names. Number 206 has nobody to talk to.' }
+	},
+	failure: {
+		did: { es: 'Fallaste y volviste a intentarlo.', en: 'You failed and tried again.' },
+		trick: { es: 'La segunda vez sabías algo que la primera no. Fallar sirve cuando deja algo para el siguiente intento.', en: 'The second time you knew something you didn’t know the first. Failing helps when it leaves something for the next attempt.' }
+	},
+	onboarding: {
+		did: { es: 'Cambiaste una respuesta para ver qué entrada salía.', en: 'You changed an answer to see which entrance came out.' },
+		trick: { es: 'Preguntas cortas y un resultado inmediato invitan a probar otra combinación.', en: 'Short questions and an immediate result invite you to try another combination.' }
+	},
+	learning: {
+		did: { es: 'Completaste una vuelta del ciclo.', en: 'You completed one turn of the cycle.' },
+		trick: { es: 'Al final sabías algo que no sabías al comienzo. Ese cambio pesa más que un aplauso.', en: 'By the end you knew something you didn’t know at the start. That change weighs more than applause.' }
+	},
+	metrics: {
+		did: { es: 'Llegaste al final del mes para ver cuánto se separaban las líneas.', en: 'You went to the end of the month to see how far apart the lines would drift.' },
+		trick: { es: 'Al principio decían lo mismo. La diferencia apareció porque la buscaste.', en: 'At first they said the same thing. The difference appeared because you looked for it.' }
+	},
+	'ai-adoption': {
+		did: { es: 'Decidiste cómo presentar la herramienta.', en: 'You decided how to introduce the tool.' },
+		trick: { es: 'Cada opción tenía una consecuencia distinta y visible. Así se siente decidir de verdad.', en: 'Each option had a different, visible consequence. That is what a real decision feels like.' }
+	}
+};
+
+/** El texto que corresponde a donde ocurrió. */
+export const momentOf = (d: DriverSlug, from?: string) => (from && guideMoments[from]) || moments[d];

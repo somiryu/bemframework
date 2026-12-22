@@ -8,7 +8,7 @@
 	import { fly } from 'svelte/transition';
 	import { page } from '$app/state';
 	import { journey } from '$lib/journey.svelte';
-	import { moments } from '$lib/content/moments';
+	import { moments, momentOf } from '$lib/content/moments';
 	import { driverDetails } from '$lib/content/experience';
 	import { RING, arc } from './wheel';
 	import type { DriverSlug } from '$lib/content/drivers';
@@ -101,7 +101,7 @@
 			{@const d = journey.fresh}
 			<div class="toast" role="status" style="--ink:{INK[d]};--fam:{FAM[d]}" in:fly={{ y: 16, duration: still ? 0 : 280, delay: 700 }} onpointerenter={() => clearTimeout(timer)} onpointerleave={arm}>
 				<p class="toast__h">{t.toast} <b>{name(d)}</b></p>
-				<p>{moments[d].did[lang]} {moments[d].trick[lang]}</p>
+				<p>{momentOf(d, journey.from[d]).did[lang]} {momentOf(d, journey.from[d]).trick[lang]}</p>
 				<button type="button" aria-label={t.close} onclick={() => journey.next()}>×</button>
 			</div>
 			{/key}
@@ -126,8 +126,8 @@
 						<div>
 							<h3>{name(d)}</h3>
 							{#if on}
-								<p>{moments[d].did[lang]}</p>
-								<p class="trick">{moments[d].trick[lang]}</p>
+								<p>{momentOf(d, journey.from[d]).did[lang]}</p>
+								<p class="trick">{momentOf(d, journey.from[d]).trick[lang]}</p>
 							{:else}
 								<p>{moments[d].clue[lang]} <a href={`/${lang}${moments[d].href}`} onclick={() => dlg?.close()}>{t.go} →</a></p>
 							{/if}

@@ -17,6 +17,8 @@ class Journey {
 	/** El que la persona dice que la hizo seguir. Lo decide ella. */
 	mine = $state<DriverSlug | null>(null);
 	off = $state(false);
+	/** En qué tema de la guía ocurrió (vacío si fue en la portada). */
+	from = $state<Partial<Record<DriverSlug, string>>>({});
 	/** Momentos recién ocurridos que aún no se han avisado. */
 	queue = $state<DriverSlug[]>([]);
 	/** La persona está en medio de algo: los avisos esperan. */
@@ -33,6 +35,7 @@ class Journey {
 			const d = JSON.parse(localStorage.getItem(KEY) ?? '{}');
 			this.seen = Array.isArray(d.seen) ? d.seen : [];
 			this.mine = d.mine ?? null;
+			this.from = d.from && typeof d.from === 'object' ? d.from : {};
 			this.off = !!d.off;
 		} catch {
 			/* sin almacenamiento, la capa funciona sólo en esta visita */
@@ -41,15 +44,16 @@ class Journey {
 	}
 	save() {
 		try {
-			localStorage.setItem(KEY, JSON.stringify({ seen: this.seen, mine: this.mine, off: this.off }));
+			localStorage.setItem(KEY, JSON.stringify({ seen: this.seen, mine: this.mine, from: this.from, off: this.off }));
 		} catch {
 			/* ídem */
 		}
 	}
-	moved(d: DriverSlug) {
+	moved(d: DriverSlug, from?: string) {
 		this.load();
 		if (this.off || this.seen.includes(d)) return;
 		this.seen = [...this.seen, d];
+		if (from) this.from = { ...this.from, [d]: from };
 		this.queue = [...this.queue, d];
 		this.save();
 	}
@@ -74,6 +78,7 @@ class Journey {
 	}
 	clear() {
 		this.seen = [];
+		this.from = {};
 		this.mine = null;
 		this.queue = [];
 		this.save();

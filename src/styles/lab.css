@@ -1,0 +1,129 @@
+/* Piezas comunes de los ejercicios de la guía (.lb). Violetas y neutros: los
+   colores de familia quedan para los drivers. */
+.lb {
+	background: var(--c-surface);
+	border: 1px solid var(--c-rule);
+	border-radius: var(--r-md);
+	box-shadow: var(--shadow-lg);
+	padding: clamp(1.1rem, 3vw, 2rem);
+	color: var(--c-ink);
+}
+.lb p {
+	margin: 0;
+	line-height: 1.55;
+}
+.lb-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(1rem, 3vw, 2rem);
+}
+.lb-title {
+	font-family: var(--f-display);
+	font-weight: 700;
+	font-size: var(--t-md);
+	line-height: 1.3;
+}
+.lb-small {
+	font-size: var(--t-sm);
+	color: var(--c-ink-mid);
+}
+.lb-btn {
+	min-height: 2.9rem;
+	padding: 0.6rem 1.2rem;
+	border: 0;
+	border-radius: var(--r-pill);
+	background: var(--c-ember);
+	color: #fff;
+	font-family: var(--f-display);
+	font-weight: 600;
+	font-size: var(--t-base);
+	line-height: 1.2;
+	cursor: pointer;
+	touch-action: manipulation;
+	transition: background var(--d-fast), transform var(--d-fast);
+}
+.lb-btn:hover {
+	background: var(--c-ember-lift);
+}
+.lb-btn:active {
+	transform: translateY(2px);
+}
+.lb-btn:disabled {
+	background: #e6e1f4;
+	color: var(--c-ink-soft);
+	cursor: default;
+	transform: none;
+}
+.lb-btn--soft {
+	background: #ece8f7;
+	color: var(--c-ember-lift);
+}
+.lb-btn--soft:hover {
+	background: #ddd6f0;
+}
+.lb-opts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	list-style: none;
+}
+.lb-opt {
+	min-height: 2.75rem;
+	padding: 0.5rem 1rem;
+	border: 2px solid var(--c-rule);
+	border-radius: var(--r-sm);
+	background: var(--c-surface);
+	color: var(--c-ink);
+	font: inherit;
+	font-size: var(--t-sm);
+	line-height: 1.35;
+	text-align: left;
+	cursor: pointer;
+	transition: border-color var(--d-fast), background var(--d-fast);
+}
+.lb-opt:hover {
+	border-color: var(--c-lila);
+}
+.lb-opt[aria-pressed='true'] {
+	border-color: var(--c-ember);
+	background: #f0ecfa;
+	font-weight: 600;
+}
+.lb-out {
+	margin-top: var(--s-md);
+	padding: clamp(1rem, 2.5vw, 1.5rem);
+	border-radius: var(--r-sm);
+	background: #f3f0fb;
+}
+.lb-out strong {
+	font-family: var(--f-display);
+	font-size: var(--t-lg);
+	line-height: 1.3;
+}
+.lb-note {
+	margin-top: var(--s-sm) !important;
+	font-size: var(--t-xs);
+	color: var(--c-ink-soft);
+}
+.lb-pop {
+	animation: lb-pop 420ms var(--e-spring, ease-out);
+}
+@keyframes lb-pop {
+	from {
+		transform: scale(0.85);
+		opacity: 0;
+	}
+}
+@media (max-width: 720px) {
+	.lb-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.lb-pop {
+		animation: none;
+	}
+}
