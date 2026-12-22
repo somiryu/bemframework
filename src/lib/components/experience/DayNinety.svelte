@@ -11,7 +11,7 @@
 	import type { DriverSlug } from '$lib/content/drivers';
 	import { journey } from '$lib/journey.svelte';
 	import PieceIcon from './PieceIcon.svelte';
-	import Scene from './Scene.svelte';
+	import Idea from './Idea.svelte';
 
 	let { lang = 'es', level = 3 }: { lang?: 'es' | 'en'; level?: 2 | 3 } = $props();
 
@@ -391,7 +391,7 @@
 			{#each gameCases as c}
 				<li>
 					<button type="button" onclick={() => take(c.id)}>
-						<Scene id={c.scene} />
+						<Idea id={c.scene} {lang} caption={false} replay={false} />
 						<span class="cases__who">{c.who[lang]}</span>
 						<strong>{c.name[lang]}</strong>
 						<span class="cases__p">{c.problem[lang]}</span>
@@ -403,7 +403,7 @@
 	{:else if step === 'build' && kase}
 		{#if invited}<p class="invited">{t.invited}</p>{/if}
 		<div class="brief">
-			<div class="brief__art"><Scene id={kase.scene} /></div>
+			<div class="brief__art"><Idea id={kase.scene} {lang} caption={false} replay={false} /></div>
 			<div>
 				<svelte:element this={H} class="ask" tabindex="-1" data-focus>{t.build}</svelte:element>
 				<p><strong>{kase.name[lang]}.</strong> {kase.problem[lang]}</p>
@@ -616,8 +616,11 @@
 	.cases button > :global(*) {
 		margin-inline: 1rem;
 	}
-	.cases button > :global(svg) {
+	.cases button > :global(.idea) {
 		margin: 0;
+	}
+	.cases button > :global(.idea .stage) {
+		border-radius: 0;
 	}
 	.cases button:hover,
 	.cases button:focus-visible {

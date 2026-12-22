@@ -6,7 +6,7 @@
 	Contenido en $lib/content/games.ts.
 -->
 <script lang="ts">
-	import Scene from '$lib/components/experience/Scene.svelte';
+	import Idea from '$lib/components/experience/Idea.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import { liveGames, academy } from '$lib/content/games';
@@ -231,7 +231,7 @@
 <section class="section--tight" id="dia-90">
 	<div class="container">
 		<a class="ninety" href={`/${lang}/games/day-90`}>
-			<div class="ninety__pic"><Scene id="P1" /></div>
+			<div class="ninety__pic"><Idea id="dia90" {lang} caption={false} replay={false} /></div>
 			<div class="ninety__txt">
 				<h2>{lang === 'es' ? 'Día 90' : 'Day 90'}</h2>
 				<p>{lang === 'es' ? 'Tienes presupuesto para tres piezas y sesenta personas que atender. Arma un sistema, apaga los premios y mira quién sigue ahí.' : 'You have a budget for three pieces and sixty people to look after. Build a system, switch the prizes off and see who is still there.'}</p>
@@ -700,8 +700,13 @@
 	.ninety:hover .ninety__go {
 		translate: 6px 0;
 	}
-	.ninety__pic :global(svg) {
-		height: 100%;
+	.ninety__pic {
+		display: grid;
+		align-items: center;
+		background: #e6e1f4;
+	}
+	.ninety__pic :global(.stage) {
+		border-radius: 0;
 	}
 	.ac__img {
 		width: 100%;

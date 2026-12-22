@@ -1,6 +1,5 @@
 <script lang="ts">
-	import Scene from '$lib/components/experience/Scene.svelte';
-	import type { PageData } from './$types';
+		import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import { CREDENTIALS, type Lang } from '$lib/content/site';
 
@@ -126,7 +125,10 @@
 	<div class="container">
 		<div class="split">
 			<div class="split__aside">
-				<div class="pic"><Scene id="consultoria" /></div>
+				<figure class="board">
+					<img src="/media/real/pizarra.webp" alt={lang === 'es' ? 'Pizarra con el heptágono de BEM dibujado a mano, con sus siete drivers' : 'Whiteboard with the BEM heptagon drawn by hand, its seven drivers labelled in Spanish'} loading="lazy" width="1200" height="900" />
+					<figcaption>{lang === 'es' ? 'El heptágono de BEM en la pizarra de una sesión de trabajo, en 2019.' : 'The BEM heptagon on the whiteboard of a working session, in 2019.'}</figcaption>
+				</figure>
 			</div>
 			<div class="split__main">
 				<h2>{t.introTitle}</h2>
@@ -163,6 +165,21 @@
 </section>
 
 <style>
+	.board {
+		margin: 0;
+	}
+	.board img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--r-md);
+	}
+	.board figcaption {
+		margin-top: 0.6rem;
+		font-size: var(--t-sm);
+		line-height: 1.5;
+		color: var(--c-ink-soft);
+	}
 	.hero {
 		padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
 	}

@@ -8,6 +8,7 @@ import { glossary, GLOSSARY_SYNCED_AT } from '$lib/content/brain/glossary.genera
 import { compareOrder, compareEntries, bemRow } from '$lib/content/compare';
 import { blogData } from '$lib/content/blogData';
 import { CREDENTIALS } from '$lib/content/site';
+import { fiveNots } from '$lib/content/fiveNots';
 
 export function llmsIndex(o: string): string {
 	const f = framework.es;
@@ -65,6 +66,10 @@ export function llmsFull(o: string): string {
 	}
 	out.push(`## ${f.faqTitle}\n\n` + f.faq.map((q) => `### ${q.q}\n\n${q.a}`).join('\n\n'));
 
+	out.push(
+		`## ${fiveNots.es.title}\n\nFuente: video de Javier Velásquez en ${o}/es\n\n` +
+			fiveNots.es.items.map((i) => `- **${i.name}:** ${i.text}`).join('\n')
+	);
 	out.push(
 		`## Casos públicos leídos con BEM\n\n` +
 			caseFiles

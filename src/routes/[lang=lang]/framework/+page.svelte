@@ -5,7 +5,7 @@
 	sub-pregunta con su propia respuesta, FAQ visible + FAQPage en JSON-LD.
 -->
 <script lang="ts">
-	import Scene from '$lib/components/experience/Scene.svelte';
+	import Idea from '$lib/components/experience/Idea.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import { framework, driverEntries, families, FRAMEWORK_REVIEWED_AT } from '$lib/content/framework';
@@ -100,7 +100,7 @@
 					<dl class="points" class:points--five={s.points.length === 5}>
 						{#each s.points as p, i2}
 							<div class="point">
-								{#if s.points.length === 3 && /^(Behavior|Experience|Meaning|Comport|Experien|Sentido)/i.test(p.term)}<div class="pic point__pic"><Scene id={'BEM'[i2]} /></div>{/if}
+								{#if s.points.length === 3 && /^(Behavior|Experience|Meaning|Comport|Experien|Sentido)/i.test(p.term)}<div class="point__pic"><Idea id={'BEM'[i2]} {lang} /></div>{/if}
 								<dt>{p.term}</dt>
 								<dd>{p.text}</dd>
 							</div>
@@ -387,6 +387,18 @@
 		margin-top: auto;
 	}
 
+	/* Con ilustración, cada tarjeta necesita más ancho para leerse. */
+	.points:has(.point__pic) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	@media (max-width: 1010px) {
+		.points:has(.point__pic) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.points:has(.point__pic) .point {
+			max-width: 34rem;
+		}
+	}
 	.point__pic {
 		margin-bottom: 0.9rem;
 	}

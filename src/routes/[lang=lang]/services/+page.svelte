@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Scene from '$lib/components/experience/Scene.svelte';
+	import Idea from '$lib/components/experience/Idea.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import { servicesPage } from '$lib/content/services';
@@ -38,7 +38,7 @@
 		<div class="roles">
 			{#each services[lang] as role}
 				<article class="role">
-					<div class="pic role__pic"><Scene id={role.slug} /></div>
+					<div class="role__pic"><Idea id={role.slug} {lang} /></div>
 					<h3 class="role__title">{role.title}</h3>
 					<p class="role__pitch">{role.pitch}</p>
 					<p class="role__when">
@@ -63,7 +63,7 @@
 			{#each t.models.items as m}
 				<article class="model">
 					<div class="model__aside">
-						<div class="pic"><Scene id={m.code} /></div>
+						<Idea id={m.code} {lang} />
 					</div>
 					<div class="model__body">
 						<h3 class="model__name">{m.name}</h3>
@@ -130,7 +130,7 @@
 		<ul class="domains">
 			{#each domains[lang] as d}
 				<li class="domain">
-					<div class="pic domain__pic"><Scene id={d.slug} /></div>
+					<div class="domain__pic"><Idea id={d.slug} {lang} /></div>
 					<h3 class="domain__name">{d.name}</h3>
 					<p class="domain__desc">{d.desc}</p>
 				</li>
@@ -551,7 +551,7 @@
 	}
 	.domains {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
 		gap: 1.6rem;
 	}
 	.domain {

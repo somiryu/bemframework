@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Scene from '$lib/components/experience/Scene.svelte';
+	import Idea from '$lib/components/experience/Idea.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
 	import { cases } from '$lib/content/cases';
@@ -93,7 +93,7 @@
 					<p class="u-label case__domain">{c.domain}</p>
 					<h2 class="case__title">{c.title}</h2>
 				</div>
-				<div class="pic"><Scene id={c.slug} /></div>
+				<Idea id={c.slug} {lang} />
 			</header>
 
 			<div class="case__grid">

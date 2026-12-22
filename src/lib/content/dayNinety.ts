@@ -42,7 +42,7 @@ export interface Case {
 export const gameCases: Case[] = [
 	{
 		id: 'course',
-		scene: 'formacion',
+		scene: 'p-curso',
 		name: { es: 'Un curso que nadie termina', en: 'A course nobody finishes' },
 		who: { es: 'Formación', en: 'Training' },
 		problem: {
@@ -55,7 +55,7 @@ export const gameCases: Case[] = [
 	},
 	{
 		id: 'team',
-		scene: 'rrhh',
+		scene: 'p-equipo',
 		name: { es: 'Una herramienta que se usa por obligación', en: 'A tool people only use when told to' },
 		who: { es: 'Equipo de trabajo', en: 'Work team' },
 		problem: {
@@ -68,7 +68,7 @@ export const gameCases: Case[] = [
 	},
 	{
 		id: 'app',
-		scene: 'producto-saas',
+		scene: 'p-app',
 		name: { es: 'Una app que se descarga y se olvida', en: 'An app people download and forget' },
 		who: { es: 'Producto digital', en: 'Digital product' },
 		problem: {
@@ -81,7 +81,7 @@ export const gameCases: Case[] = [
 	},
 	{
 		id: 'community',
-		scene: 'eventos',
+		scene: 'p-comunidad',
 		name: { es: 'Una comunidad en silencio', en: 'A silent community' },
 		who: { es: 'Comunidad', en: 'Community' },
 		problem: {

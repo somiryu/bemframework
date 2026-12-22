@@ -1,6 +1,11 @@
 <script lang="ts">
 	import DayNinety from '$lib/components/experience/DayNinety.svelte';
-	import Scene from '$lib/components/experience/Scene.svelte';
+	import Idea from '$lib/components/experience/Idea.svelte';
+	import FiveNots from '$lib/components/experience/FiveNots.svelte';
+	import RealWork from '$lib/components/experience/RealWork.svelte';
+	import { fiveNots } from '$lib/content/fiveNots';
+	import { page } from '$app/state';
+	import { ids } from '$lib/seo/schema';
 	import { journey } from '$lib/journey.svelte';
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
@@ -27,6 +32,8 @@
 				labTitle: 'Siente la diferencia en un minuto',
 				labLede: 'El mismo reto con tres tipos de feedback. Al final comparas tus propios resultados: qué aprendiste con puntos y qué aprendiste con información.',
 				labMore: 'Cómo funciona el modelo GFR',
+				realTitle: 'De la pizarra a la mesa',
+				realLede: 'Así nace una pieza. Son fotos y pantallas de talleres y proyectos distintos.',
 				wheelTitle: 'Siete motivos para moverse, y ninguno es ganar puntos',
 				wheelLede: 'Toca la rueda. Un mismo objeto, un libro, puede hablarle a cualquiera de los siete.'
 			},
@@ -37,14 +44,29 @@
 				labTitle: 'Feel the difference in one minute',
 				labLede: 'The same challenge with three kinds of feedback. At the end you compare your own results: what you learned from points and what you learned from information.',
 				labMore: 'How the GFR model works',
+				realTitle: 'From the whiteboard to the table',
+				realLede: 'This is how a piece comes to life. Photos and screens from different workshops and projects.',
 				wheelTitle: 'Seven reasons to act, and none of them is earning points',
 				wheelLede: 'Touch the wheel. One and the same object, a book, can speak to any of the seven.'
 			}
 		}[lang]
 	);
+	const video = $derived({
+		'@type': 'VideoObject',
+		'@id': `${page.url.origin}/${lang}#cinco`,
+		name: fiveNots[lang].title,
+		description: fiveNots[lang].items.map((i) => `${i.name}: ${i.text}`).join(' '),
+		thumbnailUrl: `${page.url.origin}/media/real/javier-cinco.webp`,
+		contentUrl: `${page.url.origin}/media/real/javier-cinco.mp4`,
+		uploadDate: '2026-12-22T00:00:00-05:00',
+		duration: 'PT3M45S',
+		inLanguage: 'es',
+		creator: { '@id': ids.person(page.url.origin) },
+		hasPart: fiveNots[lang].items.map((i, n, all) => ({ '@type': 'Clip', name: i.name, startOffset: Math.floor(i.at), endOffset: Math.floor(all[n + 1]?.at ?? 225) }))
+	});
 </script>
 
-<SEO {...t.seo} {lang} />
+<SEO {...t.seo} {lang} schema={video} />
 
 <!-- ═══════════════ 1. HERO — la tesis ═══════════════ -->
 <section class="hero">
@@ -97,7 +119,7 @@
 	<div class="container">
 		<div class="split">
 			<div class="split__aside">
-				<div class="pic problem__pic"><Scene id="cinta" /></div>
+				<div class="problem__pic"><Idea id="cinta" {lang} /></div>
 			</div>
 			<div class="split__main">
 				<h2>{t.problem.title}</h2>
@@ -108,6 +130,11 @@
 				</div>
 				<blockquote class="pullquote">{t.problem.pullquote}</blockquote>
 			</div>
+		</div>
+
+		<div class="nots">
+			<h3>{fiveNots[lang].title}</h3>
+			<FiveNots {lang} />
 		</div>
 	</div>
 </section>
@@ -147,7 +174,7 @@
 		<ol class="beats">
 			{#each t.method.beats as beat}
 				<li class="beat" use:reveal>
-					<div class="beat__pic pic"><Scene id={beat.letter} /></div>
+					<div class="beat__pic"><Idea id={beat.letter} {lang} /></div>
 					<div class="beat__body">
 						<h3 class="beat__name"><span class="beat__mark" aria-hidden="true">{beat.letter}</span>{beat.name}</h3>
 						<p class="beat__question">{beat.question}</p>
@@ -201,7 +228,7 @@
 		<div class="services">
 			{#each services[lang] as service}
 				<article class="service">
-					<div class="service__pic pic"><Scene id={service.slug} /></div>
+					<div class="service__pic"><Idea id={service.slug} {lang} /></div>
 					<header class="service__head">
 						<h3 class="service__title">{service.title}</h3>
 					</header>
@@ -226,6 +253,17 @@
 	</div>
 </section>
 
+<!-- ═══════════════ 5b. MATERIAL REAL ═══════════════ -->
+<section class="section" id="material">
+	<div class="container">
+		<div class="show" use:reveal>
+			<h2>{x.realTitle}</h2>
+			<p class="u-lede">{x.realLede}</p>
+		</div>
+		<RealWork {lang} />
+	</div>
+</section>
+
 <!-- ═══════════════ 6. DOMINIOS ═══════════════ -->
 <section class="section">
 	<div class="container">
@@ -242,7 +280,7 @@
 		<ul class="domains">
 			{#each domains[lang] as domain}
 				<li class="domain">
-					<div class="pic domain__pic"><Scene id={domain.slug} /></div>
+					<div class="domain__pic"><Idea id={domain.slug} {lang} /></div>
 					<h3 class="domain__name">{domain.name}</h3>
 					<p class="domain__desc">{domain.desc}</p>
 				</li>
@@ -316,7 +354,7 @@
 		<div class="cases">
 			{#each cases[lang] as c}
 				<article class="case">
-					<div class="case__pic"><Scene id={c.slug} /></div>
+					<div class="case__pic"><Idea id={c.slug} {lang} /></div>
 					<p class="case__domain u-label">{c.domain}</p>
 					<h3 class="case__title">{c.title}</h3>
 
@@ -902,10 +940,19 @@
 		position: sticky;
 		top: 6rem;
 	}
+	.nots {
+		margin-top: clamp(2.5rem, 6vw, 4.5rem);
+	}
+	.nots h3 {
+		margin-bottom: 1.2rem;
+		font-size: var(--t-xl);
+		letter-spacing: -0.02em;
+	}
 	.beats {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: clamp(1.5rem, 3vw, 2.5rem);
+		border: 0;
 	}
 	.beat {
 		display: block;
@@ -914,6 +961,20 @@
 	}
 	.beat__pic {
 		margin-bottom: 1.1rem;
+	}
+	/* En tableta, tres columnas dejarían las ilustraciones ilegibles. */
+	@media (min-width: 621px) and (max-width: 1000px) {
+		.beats {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.beat {
+			display: grid;
+			grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+			gap: 1.8rem;
+		}
+		.beat__pic {
+			margin: 0;
+		}
 	}
 	.beat__name {
 		display: flex;
@@ -938,6 +999,11 @@
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: clamp(1.2rem, 2.4vw, 2rem);
+	}
+	@media (min-width: 761px) and (max-width: 1260px) {
+		.domains {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 	.domain {
 		border: 0;
@@ -987,8 +1053,6 @@
 		font-family: var(--f-display);
 	}
 	.case__pic {
-		border-radius: 12px;
-		overflow: hidden;
 		margin-bottom: 1.1rem;
 	}
 	.sealed {
@@ -1044,6 +1108,7 @@
 		}
 		.problem__pic {
 			position: static;
+			max-width: 30rem;
 		}
 		.conversion__grid {
 			grid-template-columns: minmax(0, 1fr);
