@@ -555,17 +555,21 @@ select {
 }
 
 .reviewed {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.45rem;
+	display: block;
+	line-height: 1.7;
 	margin-top: var(--s-sm);
 	font-family: var(--f-mono);
 	font-size: var(--t-xs);
 	letter-spacing: 0.04em;
 	color: var(--c-ink-soft);
 }
+.reviewed time {
+	white-space: nowrap;
+}
 .reviewed::before {
 	content: '';
+	display: inline-block;
+	margin-right: 0.45rem;
 	width: 0.5rem;
 	height: 0.5rem;
 	border-radius: 50%;

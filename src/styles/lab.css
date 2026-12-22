@@ -109,11 +109,11 @@
 	color: var(--c-ink-soft);
 }
 .lb-pop {
-	animation: lb-pop 420ms var(--e-spring, ease-out);
+	animation: lb-pop 320ms var(--e-out, ease-out);
 }
 @keyframes lb-pop {
 	from {
-		transform: scale(0.85);
+		transform: translateY(10px);
 		opacity: 0;
 	}
 }

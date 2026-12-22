@@ -57,7 +57,7 @@ export const guideMoments: Record<string, { did: T; trick: T }> = {
 	},
 	feedback: {
 		did: { es: 'Lanzaste el mismo dado tres veces.', en: 'You rolled the same die three times.' },
-		trick: { es: 'La regla era idéntica. Lo que se sintió mejor fue la respuesta del dado.', en: 'The rule was identical. What felt better was the way the die answered.' }
+		trick: { es: 'La probabilidad era idéntica. Lo que cambió fue la espera, y con ella las ganas de ver el número.', en: 'The odds were identical. What changed was the wait, and with it how much you wanted to see the number.' }
 	},
 	loops: {
 		did: { es: 'Resolviste el último caso en un solo paso.', en: 'You solved the last case in a single step.' },

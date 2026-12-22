@@ -117,7 +117,7 @@
 			min-height: 0;
 		}
 		.opts .lb-opt {
-			flex-basis: 100%;
+			flex-basis: 8.5rem;
 		}
 		a {
 			max-width: 20rem;
