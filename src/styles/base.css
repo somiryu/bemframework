@@ -630,3 +630,16 @@ select {
 .family-dot--rojo {
 	background: var(--c-rojo);
 }
+
+/* Aparición al hacer scroll (src/lib/components/experience/reveal.ts) */
+.rv {
+	opacity: 0;
+	transform: translateY(28px);
+	transition:
+		opacity 700ms var(--e-out),
+		transform 700ms var(--e-out);
+}
+.rv-in {
+	opacity: 1;
+	transform: none;
+}

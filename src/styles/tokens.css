@@ -161,3 +161,19 @@
 	background-color: var(--c-ink-deep);
 	color: var(--c-on-deep);
 }
+
+/* Isla clara dentro de una zona .on-deep: devuelve los tokens de lectura. */
+.on-deep .light {
+	--c-paper: #f7f6fb;
+	--c-surface: #ffffff;
+	--c-rule: #e0dcec;
+	--c-ember: #5e4e9d;
+	--c-ember-lift: #4a3d80;
+	--c-system: #4a3d80;
+}
+.on-deep .light .file,
+.on-deep .light .tabs .is-active {
+	--c-ink: #2a2540;
+	--c-ink-mid: #4f4968;
+	--c-ink-soft: #6b6680;
+}

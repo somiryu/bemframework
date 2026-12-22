@@ -24,6 +24,13 @@
 		'Emma Wagner': '/taller/sala/mentor-emma.webp'
 	};
 
+	const cast = $derived([
+		{ id: 'sara', name: 'Sara Arbeláez' },
+		{ id: 'kira', name: 'Kira' },
+		{ id: 'wilkins', name: 'John Wilkins' },
+		{ id: 'emma', name: 'Emma Wagner' }
+	]);
+
 	const t = $derived(
 		{
 			es: {
@@ -71,7 +78,6 @@
 		provider: { '@id': ids.org(origin) },
 		creator: { '@id': ids.person(origin) },
 		about: { '@id': ids.framework(origin) },
-		numberOfCredits: undefined,
 		hasCourseInstance: {
 			'@type': 'CourseInstance',
 			courseMode: 'blended',
@@ -139,6 +145,18 @@
 
 	<section class="section">
 		<div class="container">
+			<ul class="cast">
+				{#each cast as m}
+					<li>
+						<picture>
+							<source srcset={`/taller/sala/mentor-${m.id}.webp`} media="(prefers-reduced-motion: reduce)" />
+							<img src={`/media/mentor-${m.id}.webp`} alt={m.name} loading="lazy" width="200" height="200" />
+						</picture>
+						<strong>{m.name}</strong>
+						<span>{lang === 'es' ? 'Misiones' : 'Missions'} {ac.worlds.filter((w) => w.mentor === m.name).map((w) => w.n).join(', ')}</span>
+					</li>
+				{/each}
+			</ul>
 			<h2 class="q">{t.missionsTitle}</h2>
 			<ol class="worlds">
 				{#each ac.worlds as w}
@@ -267,6 +285,32 @@
 		color: var(--c-ink-mid);
 		font-size: var(--t-sm);
 		line-height: 1.55;
+	}
+	.cast {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 var(--s-xl);
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+		gap: var(--s-md);
+	}
+	.cast img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+		border-radius: var(--r-md);
+		box-shadow: var(--shadow-md);
+	}
+	.cast strong {
+		display: block;
+		margin-top: 0.6rem;
+		font-family: var(--f-display);
+	}
+	.cast span {
+		font-size: var(--t-sm);
+		color: var(--c-ink-mid);
 	}
 	.worlds {
 		list-style: none;

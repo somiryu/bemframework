@@ -2,6 +2,7 @@
    markdown) para motores de respuesta. Se construyen desde los mismos
    módulos de contenido que las páginas, así nunca se desalinean. */
 import { framework, driverEntries, families, FRAMEWORK_REVIEWED_AT } from '$lib/content/framework';
+import { caseFiles, driverDetails } from '$lib/content/experience';
 import { liveGames, academy } from '$lib/content/games';
 import { glossary, GLOSSARY_SYNCED_AT } from '$lib/content/brain/glossary.generated';
 import { compareOrder, compareEntries } from '$lib/content/compare';
@@ -62,6 +63,20 @@ export function llmsFull(o: string): string {
 		);
 	}
 	out.push(`## ${f.faqTitle}\n\n` + f.faq.map((q) => `### ${q.q}\n\n${q.a}`).join('\n\n'));
+
+	out.push(
+		`## Casos públicos leídos con BEM\n\n` +
+			caseFiles
+				.map(
+					(c) =>
+						`### ${c.name}: ${c.principle.es}\n\n${c.situation.es}\n\n**Lo que pasó:** ${c.happened.es}\n\n**Lectura BEM:** ${c.lens.es}\n\n**Otra forma de diseñarlo:** ${c.alternative.es}\n\nFuentes: ${c.sources.map((x) => `[${x.label}](${x.url})`).join(', ')}`
+				)
+				.join('\n\n')
+	);
+	out.push(
+		`## Qué rompe cada driver\n\n` +
+			driverEntries.map((d) => `- **${d.name.es}:** ${driverDetails[d.slug].design.es} ${driverDetails[d.slug].breaks.es}`).join('\n')
+	);
 
 	out.push(`# Juegos de aprendizaje BEM\n\nFuente: ${o}/es/games`);
 	for (const g of liveGames.es) {

@@ -1,7 +1,12 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 	import SEO from '$lib/components/SEO.svelte';
-	import EngagementCurve from '$lib/components/home/EngagementCurve.svelte';
+	import CrowdSim from '$lib/components/experience/CrowdSim.svelte';
+	import CaseFiles from '$lib/components/experience/CaseFiles.svelte';
+	import DriverWheel from '$lib/components/experience/DriverWheel.svelte';
+	import FeedbackLab from '$lib/components/experience/FeedbackLab.svelte';
+	import Explainer from '$lib/components/experience/Explainer.svelte';
+	import { reveal } from '$lib/components/experience/reveal';
 	import { landing } from '$lib/content/landing';
 	import { services, domains, clients, clientLabel, CREDENTIALS, type Lang } from '$lib/content/site';
 	import { cases } from '$lib/content/cases';
@@ -11,6 +16,30 @@
 	let { data }: { data: PageData } = $props();
 	const lang = $derived(data.lang as Lang);
 	const t = $derived(landing[lang]);
+	const x = $derived(
+		{
+			es: {
+				heroPlay: 'Juega un caso real',
+				playTitle: 'Tres sistemas reales que se torcieron. ¿Tú qué habrías hecho?',
+				playLede: 'Elige primero. Después te contamos qué pasó, por qué y cómo se podía diseñar de otra forma.',
+				labTitle: 'Siente la diferencia en un minuto',
+				labLede: 'El mismo reto con tres tipos de feedback. Al final comparas tus propios resultados: qué aprendiste con puntos y qué aprendiste con información.',
+				labMore: 'Cómo funciona el modelo GFR',
+				wheelTitle: 'Siete motivos para moverse, y ninguno es ganar puntos',
+				wheelLede: 'Toca la rueda. Un mismo objeto, un libro, puede hablarle a cualquiera de los siete.'
+			},
+			en: {
+				heroPlay: 'Play a real case',
+				playTitle: 'Three real systems that went wrong. What would you have done?',
+				playLede: 'Choose first. Then we tell you what happened, why, and how it could have been designed differently.',
+				labTitle: 'Feel the difference in one minute',
+				labLede: 'The same challenge with three kinds of feedback. At the end you compare your own results: what you learned from points and what you learned from information.',
+				labMore: 'How the GFR model works',
+				wheelTitle: 'Seven reasons to act, and none of them is earning points',
+				wheelLede: 'Touch the wheel. One and the same object, a book, can speak to any of the seven.'
+			}
+		}[lang]
+	);
 </script>
 
 <SEO {...t.seo} {lang} />
@@ -23,13 +52,13 @@
 			<h1>{t.hero.title}</h1>
 			<p class="hero__lede">{t.hero.lede}</p>
 			<div class="hero__actions">
-				<a href={`/${lang}/contact`} class="btn btn--primary btn--lg">{t.hero.ctaPrimary}</a>
-				<a href={`/${lang}/services`} class="btn btn--secondary btn--lg">{t.hero.ctaSecondary}</a>
+				<a href={`/${lang}/contact`} class="btn btn--primary">{t.hero.ctaPrimary}</a>
+				<a href="#juega" class="btn btn--secondary">{x.heroPlay}</a>
 			</div>
 		</div>
 
 		<div class="hero__figure">
-			<EngagementCurve {lang} />
+			<CrowdSim {lang} />
 		</div>
 	</div>
 </section>
@@ -81,6 +110,17 @@
 	</div>
 </section>
 
+<!-- ═══════════════ 3b. EXPEDIENTES — jugar antes de leer ═══════════════ -->
+<section class="section on-deep" id="juega">
+	<div class="container">
+		<div class="show" use:reveal>
+			<h2>{x.playTitle}</h2>
+			<p class="u-lede">{x.playLede}</p>
+		</div>
+		<div class="light" use:reveal={120}><CaseFiles {lang} /></div>
+	</div>
+</section>
+
 <!-- ═══════════════ 4. EL MÉTODO ═══════════════ -->
 <section class="section" id="metodo">
 	<div class="container">
@@ -95,13 +135,16 @@
 		</div>
 
 		<div class="whatis">
-			<h3 class="whatis__q">{framework[lang].title}</h3>
-			<p class="answer">{framework[lang].answer}</p>
+			<div>
+				<h3 class="whatis__q">{framework[lang].title}</h3>
+				<p class="answer">{framework[lang].answer}</p>
+			</div>
+			<Explainer {lang} />
 		</div>
 
 		<ol class="beats">
 			{#each t.method.beats as beat}
-				<li class="beat">
+				<li class="beat" use:reveal>
 					<div class="beat__mark" aria-hidden="true">{beat.letter}</div>
 					<div class="beat__body">
 						<h3 class="beat__name">{beat.name}</h3>
@@ -115,6 +158,28 @@
 		<p class="method__link">
 			<a href={`/${lang}/framework`} class="u-arrow">{t.method.linkText}</a>
 		</p>
+	</div>
+</section>
+
+<!-- ═══════════════ 4b. LABORATORIO Y RUEDA ═══════════════ -->
+<section class="section section--alt" id="laboratorio">
+	<div class="container duo">
+		<div class="show" use:reveal>
+			<h2>{x.labTitle}</h2>
+			<p class="u-lede">{x.labLede}</p>
+			<p><a class="u-arrow" href={`/${lang}/framework#gfr`}>{x.labMore}</a></p>
+		</div>
+		<div use:reveal={120}><FeedbackLab {lang} /></div>
+	</div>
+</section>
+
+<section class="section" id="drivers">
+	<div class="container">
+		<div class="show" use:reveal>
+			<h2>{x.wheelTitle}</h2>
+			<p class="u-lede">{x.wheelLede}</p>
+		</div>
+		<DriverWheel {lang} />
 	</div>
 </section>
 
@@ -318,13 +383,13 @@
 
 	/* ═══════════════ HERO ═══════════════ */
 	.hero {
-		padding-block: clamp(3.5rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem);
+		padding-block: clamp(2.5rem, 5vw, 4.5rem);
 		border-bottom: 1px solid var(--c-rule);
 	}
 
 	.hero__grid {
 		display: grid;
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
 		gap: clamp(2.5rem, 6vw, 5rem);
 		align-items: center;
 	}
@@ -334,7 +399,8 @@
 	}
 
 	.hero h1 {
-		max-width: 13ch;
+		max-width: 15ch;
+		font-size: clamp(2.3rem, 4.3vw, 3.7rem);
 	}
 
 	.hero__lede {
@@ -748,7 +814,32 @@
 	}
 	/* ── ¿Qué es BEM? y juegos ── */
 	.whatis {
-		margin-top: var(--s-lg);
+		margin-block: var(--s-xl);
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+		gap: clamp(1.5rem, 4vw, 3.5rem);
+		align-items: center;
+	}
+	.show {
+		margin-bottom: var(--s-lg);
+	}
+	.show h2 {
+		max-width: 22ch;
+	}
+	.show > * + * {
+		margin-top: var(--s-sm);
+	}
+	.duo {
+		display: grid;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+		gap: clamp(1.5rem, 5vw, 5rem);
+		align-items: center;
+	}
+	@media (max-width: 900px) {
+		.whatis,
+		.duo {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 	.whatis__q {
 		font-size: var(--t-lg);

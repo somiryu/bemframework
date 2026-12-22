@@ -11,6 +11,8 @@
 	import { liveGames, academy } from '$lib/content/games';
 	import { ids } from '$lib/seo/schema';
 	import { page } from '$app/state';
+	import LiveDemo from '$lib/components/experience/LiveDemo.svelte';
+	import { reveal } from '$lib/components/experience/reveal';
 	import type { Lang } from '$lib/content/site';
 
 	let { data }: { data: PageData } = $props();
@@ -231,7 +233,10 @@
 		<h2 class="q">{t.liveTitle}</h2>
 		<p class="answer answer--plain">{t.liveAnswer}</p>
 
-		<ol class="screens">
+		<h3 class="demo__title" id="prueba">{lang === 'es' ? 'Juega una ronda ahora' : 'Play a round now'}</h3>
+		<LiveDemo {lang} />
+
+		<ol class="screens" use:reveal>
 			{#each t.screens as s}
 				<li>
 					<span class="screens__n u-mono">{s.n}</span>
@@ -243,7 +248,7 @@
 
 		<div class="grid">
 			{#each games as g}
-				<a class="card" href={`/${lang}/games/${g.slug}`}>
+				<a class="card" use:reveal href={`/${lang}/games/${g.slug}`}>
 					<div class="card__art">
 						{#if g.image}
 							<img src={g.image.src} alt={g.image.alt} loading="lazy" class:is-contain={g.image.fit === 'contain'} />
@@ -335,7 +340,7 @@
 	}
 	@media (max-width: 860px) {
 		.hero__grid {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
@@ -409,13 +414,18 @@
 		margin-block: var(--s-2xs) var(--s-sm);
 	}
 
+	.demo__title {
+		font-size: var(--t-xl);
+		margin: var(--s-lg) 0 var(--s-md);
+	}
+
 	/* ── Tres pantallas ── */
 	.screens {
 		list-style: none;
 		padding: 0;
 		margin: var(--s-md) 0 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
 		gap: var(--s-sm);
 	}
 	.screens li {
@@ -546,7 +556,7 @@
 	}
 	@media (max-width: 560px) {
 		.card {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 		.card__art {
 			height: 10rem;
@@ -562,7 +572,7 @@
 	}
 	@media (max-width: 860px) {
 		.academy {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 	.academy__cta {

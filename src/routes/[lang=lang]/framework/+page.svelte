@@ -10,6 +10,14 @@
 	import { framework, driverEntries, families, FRAMEWORK_REVIEWED_AT } from '$lib/content/framework';
 	import { ids } from '$lib/seo/schema';
 	import { page } from '$app/state';
+	import Explainer from '$lib/components/experience/Explainer.svelte';
+	import FeedbackLab from '$lib/components/experience/FeedbackLab.svelte';
+	import Spectrum from '$lib/components/experience/Spectrum.svelte';
+	import Contrasts from '$lib/components/experience/Contrasts.svelte';
+	import DriverWheel from '$lib/components/experience/DriverWheel.svelte';
+	import CaseFiles from '$lib/components/experience/CaseFiles.svelte';
+	import { reveal } from '$lib/components/experience/reveal';
+	import { driverDetails } from '$lib/content/experience';
 	import type { Lang } from '$lib/content/site';
 
 	let { data }: { data: PageData } = $props();
@@ -19,7 +27,20 @@
 
 	const familyOrder = ['lila', 'verde', 'naranja', 'rojo'] as const;
 
-	const schema = $derived({
+	const video = $derived({
+		'@type': 'VideoObject',
+		'@id': `${origin}/${lang}/framework#video`,
+		name: lang === 'es' ? 'BEM explicado en 46 segundos' : 'BEM explained in 46 seconds',
+		description: t.answer,
+		thumbnailUrl: `${origin}/media/bem-explicado-${lang}.jpg`,
+		contentUrl: `${origin}/media/bem-explicado-${lang}.mp4`,
+		uploadDate: '2026-12-22T00:00:00-05:00',
+		duration: 'PT46S',
+		inLanguage: lang,
+		publisher: { '@id': ids.org(origin) }
+	});
+
+	const article = $derived({
 		'@type': 'Article',
 		'@id': `${origin}/${lang}/framework#article`,
 		headline: t.title,
@@ -40,7 +61,7 @@
 	ogType="article"
 	modified={FRAMEWORK_REVIEWED_AT}
 	faq={t.faq.map((f) => ({ question: f.q, answer: f.a }))}
-	{schema}
+	schema={[article, video]}
 	breadcrumbs={[
 		{ name: 'BEM', path: `/${lang}` },
 		{ name: 'Framework', path: `/${lang}/framework` }
@@ -56,6 +77,8 @@
 			<p class="reviewed">
 				{t.reviewed} · <time datetime={FRAMEWORK_REVIEWED_AT}>{FRAMEWORK_REVIEWED_AT}</time>
 			</p>
+
+			<div class="film"><Explainer {lang} /></div>
 
 			<nav class="toc" aria-label={lang === 'es' ? 'En esta página' : 'On this page'}>
 				{#each t.sections as s}
@@ -82,6 +105,25 @@
 						{/each}
 					</dl>
 				{/if}
+				{#if s.id === 'paradigmas'}
+					<h3 class="try">{lang === 'es' ? 'El mismo encargo, diseñado de dos maneras' : 'The same brief, designed two ways'}</h3>
+					<div use:reveal><Contrasts {lang} /></div>
+				{:else if s.id === 'gfr'}
+					<div class="labrow">
+						<div>
+							<h3 class="try">{lang === 'es' ? 'Pruébalo: para en tres segundos' : 'Try it: stop at three seconds'}</h3>
+							<p>{lang === 'es'
+								? 'La meta es la misma en las tres rondas. Sólo cambia el feedback. Fíjate en cuál de las tres te ayuda a mejorar, y en qué momento sientes satisfacción de verdad.'
+								: 'The goal is the same in all three rounds. Only the feedback changes. Notice which one helps you improve, and when you feel real satisfaction.'}</p>
+						</div>
+						<div use:reveal><FeedbackLab {lang} /></div>
+					</div>
+				{:else if s.id === 'mcpft'}
+					<Spectrum {lang} />
+				{:else if s.id === 'principios'}
+					<h3 class="try">{lang === 'es' ? 'Cuando los principios se rompen: tres casos reales' : 'When the principles break: three real cases'}</h3>
+					<div use:reveal><CaseFiles {lang} /></div>
+				{/if}
 			</div>
 		</section>
 	{/each}
@@ -91,6 +133,7 @@
 		<div class="container">
 			<h2 class="q">{t.driversTitle}</h2>
 			<p class="answer answer--plain">{t.driversAnswer}</p>
+			<div class="wheelbox"><DriverWheel {lang} link={false} /></div>
 
 			{#each familyOrder as fam}
 				{@const list = driverEntries.filter((d) => d.family === fam)}
@@ -105,6 +148,7 @@
 							<article class="driver" id={`driver-${d.slug}`}>
 								<h4 class="driver__name">{d.name[lang]}</h4>
 								<p class="driver__text">{d.summary[lang]}</p>
+								<p class="driver__text">{driverDetails[d.slug].design[lang]} {driverDetails[d.slug].breaks[lang]}</p>
 								<p class="driver__arch">
 									<span class="u-label">{t.archetypesLabel}</span>
 									{d.archetypes[lang]}
@@ -183,6 +227,30 @@
 	.toc a:hover {
 		border-color: var(--c-lila);
 		color: var(--c-lila-ink);
+	}
+
+	.film {
+		max-width: 56rem;
+		margin-top: var(--s-lg);
+	}
+	.try {
+		font-size: var(--t-xl);
+		margin: var(--s-xl) 0 var(--s-sm);
+	}
+	.labrow {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+		gap: clamp(1.5rem, 4vw, 4rem);
+		align-items: center;
+		margin-top: var(--s-lg);
+	}
+	.wheelbox {
+		margin-block: var(--s-xl);
+	}
+	@media (max-width: 860px) {
+		.labrow {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 
 	.q {

@@ -1,0 +1,67 @@
+<!doctype html><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#000}canvas{display:block}</style><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+/* Explicador BEM de 46 s. Determinista: draw(t, lang) pinta el cuadro t. */
+const c=document.getElementById('c').getContext('2d'),W=1920,H=1080,DUR=46;
+const INK='#2a2540',PAPER='#f7f6fb',V='#5e4e9d',DEEP='#241d3f',MID='#6b6680';
+const LI=['#5e4e9d','#4a3d80','#dcd6ef'],VE=['#3aab49','#237530','#d3eed7'],NA=['#f59928','#9a5606','#fde3c0'],RO=['#e9434b','#c22d35','#fbd3d5'];
+const FAM=[LI,VE,NA,RO,RO,NA,VE]; // mismo orden que el logo
+const L={es:{s1:'Pones puntos y la gente llega.',s2:'Pasa la novedad y la gente se va.',s3a:'El problema no eran los puntos.',s3b:'Era lo que había debajo.',
+ b:[['B','Behavior','¿Por qué lo haría alguien por voluntad propia?'],['E','Experience','¿Cómo se siente minuto a minuto?'],['M','Meaning','¿Qué se lleva la persona al terminar?']],
+ g:['Meta','Feedback','Recompensa'],gc:['La meta da dirección.','El feedback dice qué ajustar.','La recompensa ocurre dentro de la persona.'],
+ d:['Propósito','Descubrir','Maestría','Eficiencia','Placer','Vínculo','Control'],dt:'Siete motivos distintos para moverse.',ds:'No a todos nos mueve lo mismo.',
+ end:'Diseña lo que queda cuando se apagan los premios.'},
+en:{s1:'You add points and people show up.',s2:'The novelty fades and people leave.',s3a:'The points were not the problem.',s3b:'What lay beneath them was.',
+ b:[['B','Behavior','Why would anyone do this of their own free will?'],['E','Experience','How does it feel, minute by minute?'],['M','Meaning','What does the person take away at the end?']],
+ g:['Goal','Feedback','Reward'],gc:['The goal gives direction.','Feedback says what to adjust.','The reward happens inside the person.'],
+ d:['Purpose','Discovery','Mastery','Efficiency','Pleasure','Bonds','Control'],dt:'Seven different reasons to act.',ds:'We are not all moved by the same thing.',
+ end:'Design what remains when the prizes are switched off.'}};
+const logo=new Image();
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),out=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const s=1.5;return 1+(s+1)*Math.pow(x-1,3)+s*Math.pow(x-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const P=Array.from({length:90},()=>({a:rnd()*6.283,r:.35+rnd()*.65,d:rnd(),s:9+rnd()*7,w:(rnd()<.5?-1:1)*(.12+rnd()*.22),l:rnd()}));
+function txt(s,x,y,size,{w=700,col=INK,al='left',a=1,max=0,it=false,lh=1.18}={}){c.globalAlpha=cl(a);c.fillStyle=col;c.textAlign=al;c.textBaseline='alphabetic';c.font=`${it?'italic ':''}${w} ${size}px Poppins`;c.letterSpacing=`${w>=700?-size*.025:0}px`;
+ let lines=[s];if(max){lines=[];let l='';for(const p of s.split(' ')){const n=l?l+' '+p:p;if(c.measureText(n).width>max&&l){lines.push(l);l=p}else l=n}lines.push(l)}
+ lines.forEach((l,i)=>c.fillText(l,x,y+i*size*lh));c.globalAlpha=1;c.letterSpacing='0px';return lines.length}
+function fade(t,a,b,f=.5){return Math.min(cl((t-a)/f),cl((b-t)/f))}
+const bg=k=>{c.fillStyle=k;c.fillRect(0,0,W,H)};
+function crowd(t){ // 0..13
+ const cx=1330,cy=540,off=t>6.6;bg(PAPER);
+ for(const p of P){const inn=out((t-.3-p.d*3.4)/1.6),lv=io((t-7-p.l*3.4)/2.4),an=p.a+t*p.w,R=170+p.r*250;
+  let x=cx+Math.cos(an)*R,y=cy+Math.sin(an)*R;const ex=cx+Math.cos(p.a)*1500,ey=cy+Math.sin(p.a)*1150;x=lerp(ex,x,inn);y=lerp(ey,y,inn);x=lerp(x,ex,lv);y=lerp(y,ey,lv);
+  c.globalAlpha=cl((x-820)/110);c.fillStyle='#8b85a3';c.beginPath();c.arc(x,y,p.s,0,7);c.fill();c.globalAlpha=1;
+  if(!off&&inn>.98){const ph=(t*.55+p.l*9)%3;if(ph<.5)txt('+10',x,y-20-ph*50,26,{al:'center',a:1-ph*2,w:600})}}
+ const k=back((t-.1)/.8),dead=io((t-6.6)/.8);c.save();c.translate(cx,cy);c.scale(k,k);c.globalAlpha=1-dead*.55;c.lineWidth=6;c.strokeStyle=INK;c.fillStyle=dead>.5?PAPER:INK;c.setLineDash(dead>.5?[14,14]:[]);c.beginPath();c.arc(0,0,118,0,7);c.fill();c.stroke();c.setLineDash([]);c.restore();
+ txt(dead>.5?'0':'+10',cx,cy+30,86,{al:'center',col:dead>.5?INK:'#fff',a:k*(1-dead*.4)});
+ txt(L[lang].s1,150,500,84,{max:720,a:fade(t,.6,6.5)});txt(L[lang].s2,150,500,84,{max:720,a:fade(t,7,12.9)})}
+function s3(t){bg(DEEP);txt(L[lang].s3a,W/2,500,92,{al:'center',col:'#fff',a:fade(t,.3,4.6,.6)});txt(L[lang].s3b,W/2,650,92,{al:'center',col:'#b9aff0',a:fade(t,1.7,4.6,.6)})}
+function bem(t){const i=Math.min(2,Math.floor(t/3.4)),u=t-i*3.4,cols=[V,'#4a3d80','#3a2f68'];bg(cols[i]);
+ if(u<.6&&i){const k=out(u/.6);bg(cols[i-1]);c.fillStyle=cols[i];c.beginPath();c.arc(430,540,k*1800,0,7);c.fill()}
+ const [l,n,q]=L[lang].b[i],e=back((u-.05)/.7);c.save();c.translate(430,540);c.scale(e,e);txt(l,0,230,640,{al:'center',col:'#fff'});c.restore();
+ txt(n,830,440,64,{col:'#d2cbf7',a:cl((u-.35)/.4),w:600});txt(q,830,550,84,{max:940,col:'#fff',a:cl((u-.6)/.5)});
+ for(let k=0;k<3;k++){c.globalAlpha=k<=i?1:.3;c.fillStyle='#fff';c.fillRect(830+k*130,900,110,8)}c.globalAlpha=1}
+function gfr(t){bg(PAPER);const cx=1290,cy=560,R=290,A=[-Math.PI/2,Math.PI/6,5*Math.PI/6],dr=out(t/1.3);
+ c.lineWidth=8;c.strokeStyle='#dcd6ef';c.beginPath();c.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+dr*6.2832);c.stroke();
+ const pr=cl((t-1)/6),an=-Math.PI/2+pr*6.2832;c.strokeStyle=V;c.beginPath();c.arc(cx,cy,R,-Math.PI/2,an);c.stroke();
+ const on=pr<1/3?0:pr<2/3?1:2;
+ A.forEach((a,i)=>{const k=back((t-.25-i*.2)/.6)*(i===on?1.12:1),x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;c.fillStyle=i<=on&&t>1?V:'#fff';c.strokeStyle=V;c.lineWidth=6;c.beginPath();c.arc(x,y,Math.max(0,118*k),0,7);c.fill();c.stroke();txt(L[lang].g[i],x,y+12,L[lang].g[i].length>9?31:36,{al:'center',col:i<=on&&t>1?'#fff':INK,a:cl(k),w:600})});
+ c.fillStyle=INK;c.beginPath();if(t>1&&pr<1)c.arc(cx+Math.cos(an)*R,cy+Math.sin(an)*R,20,0,7);c.fill();
+ L[lang].gc.forEach((g,i)=>{const s=1+i*2,e=i===2?8.5:1+(i+1)*2;txt(g,150,500,84,{max:760,a:fade(t,s,e,.3)})})}
+function wheel(t,shrink=0){const cx=lerp(1330,W/2,shrink),cy=lerp(540,430,shrink),sc=1-shrink*.45,rot=shrink*1.2;c.save();c.translate(cx,cy);c.rotate(rot);c.scale(sc,sc);
+ const hi=Math.floor((t-2.2)/.5);
+ for(let i=0;i<7;i++){const k=back((t-.2-i*.17)/.6);if(k<=0)continue;const m=-Math.PI/2+i*2*Math.PI/7,s=m-Math.PI/7+.02,e=m+Math.PI/7-.02,pu=(1-k)*500+(hi===i?26:0);c.save();c.translate(Math.cos(m)*pu,Math.sin(m)*pu);c.globalAlpha=cl(k);
+  c.beginPath();c.arc(0,0,430,s,e);c.arc(0,0,220,e,s,true);c.closePath();const f=hi===i||shrink>0;c.fillStyle=f?(shrink>0?FAM[i][0]:FAM[i][1]):FAM[i][2];c.fill();c.strokeStyle=FAM[i][0];c.lineWidth=5;c.stroke();
+  if(shrink<.2)txt(L[lang].d[i],Math.cos(m)*325,Math.sin(m)*325+11,33,{al:'center',col:f?'#fff':FAM[i][1],w:600,a:cl(k)*(1-shrink*5)});c.restore();c.globalAlpha=1}
+ c.restore()}
+function seven(t){bg(PAPER);wheel(t);txt(L[lang].dt,150,480,84,{max:660,a:fade(t,.5,7.2)});txt(L[lang].ds,150,800,42,{w:400,col:MID,a:fade(t,2,7.2)})}
+function end(t){bg(PAPER);const k=io(t/1);c.globalAlpha=1-cl((t-.7)/.5);if(t<1.25)wheel(9,k);c.globalAlpha=1;
+ const e=back((t-.75)/.7);if(e>0){const s=440*e;c.save();c.translate(W/2,430);c.rotate((1-cl((t-.75)/.9))*-1.2);c.globalAlpha=cl(e);c.drawImage(logo,-s/2,-s/2,s,s);c.restore()}
+ txt(L[lang].end,W/2,800,64,{al:'center',max:1200,a:cl((t-1.4)/.6)});txt('BEM Framework',W/2,1000,34,{al:'center',w:600,col:V,a:cl((t-1.9)/.6)})}
+let lang='es';
+function draw(t,l){lang=l;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;
+ if(t<13)crowd(t);else if(t<17.8)s3(t-13);else if(t<28)bem(t-17.8);else if(t<35.6)gfr(t-28);else if(t<42)seven(t-35.6);else end(t-42+0);}
+async function ready(src){logo.src=src;await logo.decode();for(const f of ['400 20px Poppins','600 20px Poppins','700 20px Poppins'])await document.fonts.load(f,'áé¿');return document.fonts.check('700 20px Poppins')}
+const shot=(t,l)=>{draw(t,l);return document.getElementById('c').toDataURL('image/jpeg',.93).slice(23)};
+</script>
