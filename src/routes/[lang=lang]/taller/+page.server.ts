@@ -1,5 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
+import { setAdminSession, clearAdminSession } from '$lib/server/adminSession';
 import { db, DB_MODE } from '$lib/server/db';
 import { supabase } from '$lib/supabase';
 import { WORKSHOP_ID, WORKSHOP_TITLE } from '$lib/content/talleres/quienTieneLaCabeza';
@@ -93,13 +94,8 @@ export const actions: Actions = {
 		if (!ok || !isSuper)
 			return fail(400, { hostError: 'Credenciales de facilitador incorrectas.' });
 
-		cookies.set('super_user_email', email, {
-			path: '/',
-			maxAge: 60 * 60 * 24 * 7,
-			httpOnly: true,
-			sameSite: 'lax',
-			secure: process.env.NODE_ENV === 'production'
-		});
+		if (!setAdminSession(cookies, email))
+			return fail(500, { hostError: 'El servidor no pudo abrir la sesión. Falta configurar su secreto.' });
 		return { hostOk: true };
 	},
 
@@ -155,7 +151,7 @@ export const actions: Actions = {
 	},
 
 	hostLogout: async ({ cookies }) => {
-		cookies.delete('super_user_email', { path: '/' });
+		clearAdminSession(cookies);
 		return { loggedOut: true };
 	}
 };

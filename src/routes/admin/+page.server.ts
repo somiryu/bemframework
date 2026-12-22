@@ -1,16 +1,18 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Cookies } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { getSubscribers } from '$lib/server/subscribers';
+import { getSubscribers, type Subscriber } from '$lib/server/subscribers';
+import { getLeads, type Lead } from '$lib/server/leads';
+import { readAdminSession, setAdminSession, clearAdminSession } from '$lib/server/adminSession';
 import { sendNewsletter, isBrevoConfigured } from '$lib/server/mailer';
 import { db, DB_MODE } from '$lib/server/db';
 import { supabase } from '$lib/supabase';
 
 // Re-validates the session cookie against the database on every mutating action.
-// The cookie alone is not proof of privilege — it must still resolve to a row
-// in super_user via the same RPC the page load uses.
+// The signed cookie alone is not proof of privilege — it must still resolve to
+// a row in super_user via the same RPC the page load uses.
 async function requireSuperUser(cookies: Cookies): Promise<string | null> {
-	const superUserEmail = cookies.get('super_user_email') || null;
+	const superUserEmail = readAdminSession(cookies);
 	if (!superUserEmail) return null;
 
 	const { data: isSuper } = await db.rpc('is_super_user', { email_to_check: superUserEmail });
@@ -18,12 +20,12 @@ async function requireSuperUser(cookies: Cookies): Promise<string | null> {
 }
 
 export const load: PageServerLoad = async ({ cookies }) => {
-	const subscribers = await getSubscribers();
-	
-	// Read super_user_email from cookies to check session
-	const superUserEmail = cookies.get('super_user_email') || null;
+	const superUserEmail = readAdminSession(cookies);
 	let isSuperUser = false;
-	
+
+	// Datos personales: sólo se cargan con la sesión comprobada.
+	let subscribers: Subscriber[] = [];
+	let leads: Lead[] = [];
 	let courseWorlds: any[] = [];
 	let courseInstances: any[] = [];
 	let coursePlayers: any[] = [];
@@ -35,6 +37,7 @@ export const load: PageServerLoad = async ({ cookies }) => {
 
 		if (isSuper) {
 			isSuperUser = true;
+			[subscribers, leads] = await Promise.all([getSubscribers(), getLeads()]);
 
 			// Fetch BEM course data
 			const { data: worlds } = await db
@@ -65,6 +68,7 @@ export const load: PageServerLoad = async ({ cookies }) => {
 
 	return {
 		subscribers,
+		leads,
 		isBrevoConfigured,
 		isSuperUser,
 		superUserEmail,
@@ -77,7 +81,10 @@ export const load: PageServerLoad = async ({ cookies }) => {
 
 export const actions: Actions = {
 	// Original Newsletter Admin action preserved
-	sendNewsletter: async ({ request }) => {
+	sendNewsletter: async ({ request, cookies }) => {
+		if (!(await requireSuperUser(cookies))) {
+			return fail(401, { success: false, message: 'No autorizado.' });
+		}
 		try {
 			const formData = await request.formData();
 			const subject = (formData.get('subject') as string) || '';
@@ -189,20 +196,15 @@ export const actions: Actions = {
 			}
 		}
 
-		// Set secure cookie using the sanitized email
-		cookies.set('super_user_email', cleanEmail, {
-			path: '/',
-			maxAge: 60 * 60 * 24 * 7, // 7 days
-			httpOnly: true,
-			sameSite: 'lax',
-			secure: process.env.NODE_ENV === 'production'
-		});
+		if (!setAdminSession(cookies, cleanEmail)) {
+			return fail(500, { success: false, message: 'El servidor no pudo abrir la sesión. Falta configurar su secreto.' });
+		}
 
 		return { success: true, message: 'Sesión iniciada con éxito como administrador.' };
 	},
 
 	logoutAdmin: async ({ cookies }) => {
-		cookies.delete('super_user_email', { path: '/' });
+		clearAdminSession(cookies);
 		return { success: true, message: 'Sesión cerrada con éxito.' };
 	},
 

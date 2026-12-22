@@ -25,7 +25,8 @@ function ensureLocalDb() {
 
 // Read subscribers from local JSON
 export function getLocalSubscribers(): Subscriber[] {
-	ensureLocalDb();
+	// En Netlify el disco es de sólo lectura: sin archivo no hay respaldo que leer.
+	if (!fs.existsSync(LOCAL_DB_PATH)) return [];
 	try {
 		const data = fs.readFileSync(LOCAL_DB_PATH, 'utf-8');
 		return JSON.parse(data) as Subscriber[];
@@ -37,8 +38,8 @@ export function getLocalSubscribers(): Subscriber[] {
 
 // Write subscribers to local JSON
 export function saveLocalSubscribers(subscribers: Subscriber[]): boolean {
-	ensureLocalDb();
 	try {
+		ensureLocalDb();
 		fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(subscribers, null, 2), 'utf-8');
 		return true;
 	} catch (error) {

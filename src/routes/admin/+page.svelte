@@ -7,7 +7,7 @@
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 
 	// Active tab inside administrative dashboard
-	let activeTab = $state('newsletter'); // 'newsletter', 'worlds', 'classes'
+	let activeTab = $state('newsletter'); // 'newsletter', 'leads', 'worlds', 'classes'
 
 	// --- 1. NEWSLETTER STATE & ACTIONS (Preserved) ---
 	let searchSubscribers = $state('');
@@ -211,6 +211,13 @@
 				>
 					📰 Newsletter
 				</button>
+				<button
+					class="tab-btn"
+					class:active={activeTab === 'leads'}
+					onclick={() => activeTab = 'leads'}
+				>
+					✉️ Contactos ({data.leads.length})
+				</button>
 				<button 
 					class="tab-btn" 
 					class:active={activeTab === 'worlds'} 
@@ -381,6 +388,35 @@
 						</form>
 					</section>
 				</div>
+			{/if}
+
+			<!-- ---------------------------------------------------- -->
+			<!-- CONTACTOS: solicitudes del formulario /contact       -->
+			<!-- ---------------------------------------------------- -->
+			{#if activeTab === 'leads'}
+				<section class="glass-card leads" in:fade>
+					<div class="card-header">
+						<h2>✉️ Solicitudes del formulario de contacto</h2>
+						<span class="sub-count">{data.leads.length} total</span>
+					</div>
+					{#if !data.isBrevoConfigured}
+						<p class="leads-note">El aviso por correo está apagado: falta la clave de Brevo en el servidor. Las solicitudes se guardan aquí de todas formas.</p>
+					{/if}
+					{#each data.leads as lead (lead.id ?? lead.created_at)}
+						<article class="lead">
+							<h3>{lead.name}{lead.company ? ` · ${lead.company}` : ''}</h3>
+							<p class="lead-meta">
+								<a href={`mailto:${lead.email}`}>{lead.email}</a>
+								<span>{new Date(lead.created_at).toLocaleString('es-CO')}</span>
+								{#if lead.domain}<span>{lead.domain}</span>{/if}
+								<span>{lead.lang === 'en' ? 'Inglés' : 'Español'}</span>
+							</p>
+							<p class="lead-text">{lead.message}</p>
+						</article>
+					{:else}
+						<div class="empty-list"><p>Todavía no hay solicitudes.</p></div>
+					{/each}
+				</section>
 			{/if}
 
 			<!-- ---------------------------------------------------- -->
@@ -1854,4 +1890,36 @@
 	.ml-2 { margin-left: 0.5rem; }
 	.mt-1 { margin-top: 0.25rem; }
 	.whitespace-nowrap { whitespace-nowrap: nowrap; }
+
+	.leads {
+		padding: 1.5rem;
+	}
+	.leads-note {
+		margin: 0 0 1rem;
+		opacity: 0.8;
+	}
+	.lead {
+		padding: 1.1rem 0;
+		border-top: 1px solid rgba(128, 128, 128, 0.3);
+	}
+	.lead h3 {
+		margin: 0;
+	}
+	.lead-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1rem;
+		margin: 0.3rem 0 0.7rem;
+		font-size: 0.85rem;
+		opacity: 0.85;
+	}
+	.lead-meta a {
+		text-decoration: underline;
+	}
+	.lead-text {
+		margin: 0;
+		max-width: 70ch;
+		line-height: 1.6;
+		white-space: pre-wrap;
+	}
 </style>

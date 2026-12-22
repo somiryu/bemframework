@@ -1,13 +1,13 @@
 /* =========================================================================
    Captura de leads del formulario de contacto
    =========================================================================
-   Sigue el mismo patrón de doble escritura que subscribers.ts: intenta
-   guardar en la base de datos y siempre respalda en JSON local, para que
-   una solicitud nunca se pierda aunque la base no esté disponible.
+   Cada solicitud se guarda en la tabla contact_leads y se lee en /admin,
+   pestaña «Contactos». En desarrollo también queda en data/leads.json; en
+   Netlify el disco es de sólo lectura, así que ese respaldo no existe.
 
-   Además notifica por correo. Si Brevo no está configurado, el mailer cae
-   en modo simulación y deja el HTML en disco — el lead ya quedó guardado,
-   así que un fallo de correo nunca implica perder la solicitud.
+   Además avisa por correo. A la persona sólo se le dice «recibido» si la
+   solicitud quedó en la base o si el correo salió de verdad: el modo
+   simulación del mailer no cuenta como envío.
    ========================================================================= */
 
 import fs from 'fs';
@@ -37,7 +37,7 @@ function ensureLocalDb() {
 }
 
 function readLocal(): Lead[] {
-	ensureLocalDb();
+	if (!fs.existsSync(LOCAL_DB_PATH)) return [];
 	try {
 		return JSON.parse(fs.readFileSync(LOCAL_DB_PATH, 'utf-8')) as Lead[];
 	} catch (err) {
@@ -48,6 +48,7 @@ function readLocal(): Lead[] {
 
 function appendLocal(lead: Lead): boolean {
 	try {
+		ensureLocalDb();
 		const all = readLocal();
 		all.unshift(lead);
 		fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(all, null, 2), 'utf-8');
@@ -106,7 +107,7 @@ export async function createLead(input: {
 	domain?: string | null;
 	message: string;
 	lang: string;
-}): Promise<{ success: boolean; stored: 'db' | 'local' | 'none' }> {
+}): Promise<{ success: boolean; stored: 'db' | 'local' | 'mail' | 'none' }> {
 	const lead: Lead = {
 		name: input.name.trim(),
 		email: input.email.trim().toLowerCase(),
@@ -118,7 +119,7 @@ export async function createLead(input: {
 		source: 'local'
 	};
 
-	let stored: 'db' | 'local' | 'none' = 'none';
+	let stored: 'db' | 'local' | 'mail' | 'none' = 'none';
 
 	// 1. Base de datos
 	try {
@@ -141,25 +142,38 @@ export async function createLead(input: {
 			lead.id = data.id;
 			lead.source = 'db';
 			stored = 'db';
+		} else {
+			console.error('[leads] la base no guardó la solicitud:', error?.message ?? 'sin datos');
 		}
 	} catch (err) {
-		console.error('[leads] la base rechazó la inserción, se usa respaldo local:', err);
+		console.error('[leads] la base no respondió:', err);
 	}
 
-	// 2. Respaldo local — siempre, incluso si la base funcionó
-	const localOk = appendLocal(lead);
-	if (stored === 'none' && localOk) stored = 'local';
+	// 2. Respaldo local — sólo si la base falló
+	if (stored === 'none' && appendLocal(lead)) stored = 'local';
 
 	// 3. Notificación — nunca debe tumbar la petición
 	try {
-		await sendNewsletter({
+		const mail = await sendNewsletter({
 			to: [NOTIFY_TO],
 			subject: `[BEM] ${lead.name}${lead.company ? ` · ${lead.company}` : ''}`,
 			htmlContent: buildNotification(lead)
 		});
+		if (mail.success && !mail.isSimulation && stored === 'none') stored = 'mail';
+		if (!mail.success) console.error('[leads] el aviso por correo no salió:', mail.message);
 	} catch (err) {
 		console.error('[leads] no se pudo enviar la notificación:', err);
 	}
 
 	return { success: stored !== 'none', stored };
+}
+
+/** Solicitudes recibidas, de la más reciente a la más antigua. Sólo para /admin. */
+export async function getLeads(): Promise<Lead[]> {
+	const { data, error } = await db.from('contact_leads').select('*').order('created_at', { ascending: false });
+	if (error) console.error('[leads] no se pudieron leer las solicitudes:', error.message);
+	const saved = ((data as Lead[] | null) ?? []).map((l) => ({ ...l, source: 'db' as const }));
+	return [...saved, ...readLocal().filter((l) => l.source === 'local')].sort(
+		(a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+	);
 }

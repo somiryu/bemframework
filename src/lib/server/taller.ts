@@ -12,6 +12,7 @@
 // so nobody can peek at the distribution before voting (caja negra per case).
 
 import type { Cookies } from '@sveltejs/kit';
+import { readAdminSession } from '$lib/server/adminSession';
 import { db } from '$lib/server/db';
 import { SLIDES, CASES, type TallerView } from '$lib/content/talleres/quienTieneLaCabeza';
 import { WORKSHOP_ID as SALA_ID } from '$lib/content/talleres/salaDeCrisis';
@@ -75,7 +76,7 @@ export async function getSession(code: string): Promise<TallerSession | null> {
 }
 
 export async function getHostEmail(cookies: Cookies): Promise<string | null> {
-	const email = cookies.get('super_user_email') || null;
+	const email = readAdminSession(cookies);
 	if (!email) return null;
 	const { data: isSuper } = await db.rpc('is_super_user', { email_to_check: email });
 	return isSuper ? email : null;
