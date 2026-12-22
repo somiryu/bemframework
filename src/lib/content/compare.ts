@@ -9,8 +9,8 @@
      crítica. `myth` corrige la lectura injusta más común.
    · Los límites llevan fuente, o se marcan como lectura de BEM.
    · `bridge` traduce conceptos a drivers. Octalysis y SDT siguen
-     01_conceptos_core/mapeo_adjetivos.md del BEM Brain; MDA y Hexad la
-     completan (ver notas en cada ficha).
+     01_conceptos_core/mapeo_adjetivos.md del BEM Brain; las de MDA y
+     Hexad las aprobó Javier Velásquez el 2026-12-22.
    · `brief` es un encargo ilustrativo, el mismo para todos.
    · «Recompensa» sólo en sentido neurológico. El «variable reward» de Eyal se
      cita con su nombre original.
