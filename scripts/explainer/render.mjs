@@ -1,7 +1,7 @@
 // Renderiza static/media/bem-explicado-{es,en}.mp4 desde scene.html.
 // Uso: node scripts/explainer/render.mjs es [--stills 3,9,15]
 // Necesita Google Chrome y ffmpeg instalados.
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -39,3 +39,5 @@ if (stills) {
 	writeFileSync(join(outDir, `bem-explicado-${lang}.jpg`), Buffer.from(await run(`shot(40.4,'${lang}')`), 'base64'));
 }
 ws.close(); chrome.kill();
+// La música y los efectos se mezclan después: el render sale mudo.
+if (!stills && !process.argv[5]) execFileSync('node', [join(here, 'sound.mjs'), lang], { stdio: 'inherit' });
