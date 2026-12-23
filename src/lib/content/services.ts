@@ -28,35 +28,35 @@ export const servicesPage = {
 		seo: {
 			title: 'Servicios de gamificación para empresas | Free to Play — BEM',
 			description:
-				'Diseño de sistemas, experiencias y talleres, proyectos end-to-end y acompañamiento por ciclos. Cinco formas de contratar diseño de gamificación con el framework BEM.',
+				'Diseñamos sistemas gamificados, experiencias y talleres, y acompañamos proyectos completos. Cinco formas de contratar diseño de gamificación con el framework BEM.',
 			keywords:
 				'servicios de gamificación, consultoría de gamificación, talleres de gamificación empresas, diseño de engagement, Free to Play, framework BEM'
 		},
 		hero: {
 			eyebrow: 'Servicios',
-			title: 'Diseño de sistemas de comportamiento, no capas de puntos',
-			lede: 'Cuatro formas de trabajar y cinco formas de contratarlo. Todo empieza por la misma conversación de diagnóstico, que sirve para saber cuál de las dos listas te corresponde.',
+			title: '¿Qué necesitas: un diseño, un taller o que te acompañemos en todo?',
+			lede: 'No hace falta que lo sepas todavía. Empezamos con una conversación de 45 minutos en la que me cuentas qué está pasando, y de ahí sale qué tiene sentido hacer y cómo contratarlo.',
 			cta: 'Agenda un diagnóstico'
 		},
 
 		roles: {
 			label: 'Cómo trabajo',
-			title: 'Cuatro papeles según lo que necesites',
-			lede: 'La diferencia no es el tamaño del proyecto, es quién sostiene el criterio de diseño cuando hay que decidir.'
+			title: 'Lo que puedo hacer en tu proyecto',
+			lede: 'A veces diseño yo, a veces reviso lo que ya hicieron, y a veces lo mejor que puedo hacer es enseñarle a tu equipo y quitarme de en medio.'
 		},
 
 		models: {
 			label: 'Cómo se contrata',
-			title: 'Cinco modelos',
-			lede: 'Cada uno responde a un punto distinto del camino. No hace falta empezar por el primero: la mayoría de los proyectos entran por el segundo o el tercero.',
+			title: 'Cinco formas de contratarnos',
+			lede: 'Van desde un taller de una tarde hasta un proyecto completo con arte y desarrollo. No hay que hacerlos en orden, y de hecho la mayoría de los proyectos empiezan por el segundo o el tercero.',
 			includesLabel: 'Incluye',
-			fitLabel: 'Encaja si',
+			fitLabel: 'Te sirve si',
 			items: [
 				{
 					code: 'P1',
 					name: 'Diseño de sistema',
-					desc: 'La arquitectura completa, entregable por entregable: mecánicas y ciclos de aprendizaje, retroalimentación y sistemas atencionales, macrociclos de progreso, mockup de interfaz y modelo de analítica.',
-					fit: 'Ya sabes qué comportamiento buscas y necesitas el diseño para que tu equipo lo construya.',
+					desc: 'Te entregamos el juego diseñado de principio a fin: qué hace la gente, qué le responde el sistema, cómo progresa con las semanas, cómo se ve la interfaz y qué datos hay que mirar para saber si funciona.',
+					fit: 'Sabes qué quieres lograr y tienes un equipo que puede construirlo.',
 					includes: [
 						'Documento de diseño por entregable',
 						'Matriz de drivers y subarquetipos',
@@ -67,11 +67,11 @@ export const servicesPage = {
 				{
 					code: 'P2',
 					name: 'Experiencia o taller',
-					desc: 'Una experiencia gamificada concreta — presencial, virtual o híbrida — en tres niveles de producción, desde el experimento económico hasta la experiencia completa con arte propio y componentes producidos.',
-					fit: 'Tienes una fecha, una audiencia y una sala que llenar.',
+					desc: 'Un taller, un evento o un juego hecho para una ocasión, presencial, virtual o híbrido. Puede ser un experimento barato con papel y marcadores, o una experiencia completa con arte propio y componentes impresos.',
+					fit: 'Tienes una fecha encima y un grupo de gente que no quieres dormir.',
 					includes: [
 						'Tres niveles: experimento, experiencia a la medida, experiencia completa',
-						'Talleres de arquitectura de 3 a 4 horas',
+						'Talleres de diseño de 3 a 4 horas',
 						'Facilitación en vivo',
 						'Materiales de trabajo'
 					]
@@ -79,8 +79,8 @@ export const servicesPage = {
 				{
 					code: 'P3',
 					name: 'Proyecto end-to-end',
-					desc: 'Del diagnóstico a la implementación: diseño, arte, producción de componentes, desarrollo y prueba piloto con grupo real antes de escalar.',
-					fit: 'Quieres una sola contraparte respondiendo por el resultado, no coordinar tres proveedores.',
+					desc: 'Nos encargamos de todo, desde la primera conversación hasta que la gente lo está usando. Incluye diseño, arte, producción, desarrollo y una prueba con un grupo real antes de abrirlo para todo el mundo.',
+					fit: 'No quieres andar coordinando a tres proveedores distintos.',
 					includes: [
 						'Todo lo de P1 más producción',
 						'Arte, ilustración y componentes',
@@ -91,20 +91,20 @@ export const servicesPage = {
 				{
 					code: 'P4',
 					name: 'Acompañamiento por ciclos',
-					desc: 'Un ritmo mensual de entregables en vez de un proyecto cerrado. El sistema se ajusta con datos reales de uso mientras está vivo.',
-					fit: 'El sistema ya está en producción y necesita evolucionar, no relanzarse.',
+					desc: 'Trabajamos mes a mes sobre algo que ya está funcionando. Miramos cómo lo usa la gente, decidimos qué cambiar y lo cambiamos, como hace cualquier videojuego en línea con sus temporadas.',
+					fit: 'Lo que tienes ya está andando y quieres que siga mejorando.',
 					includes: [
 						'Ciclos mensuales con entregables semanales',
 						'Iteración sobre datos de uso',
-						'Gobierno de diseño continuo',
+						'Revisión continua del diseño',
 						'Equipo de arte y desarrollo según ciclo'
 					]
 				},
 				{
 					code: 'P5',
 					name: 'Propuesta técnica o continuidad',
-					desc: 'Para licitaciones, comités de compras y renovaciones: el alcance formalizado con el detalle técnico que ese proceso exige.',
-					fit: 'Tu organización compra por proceso formal, o ya trabajamos juntos y hay que renovar.',
+					desc: 'Si tu organización compra por licitación o el proyecto tiene que pasar por un comité, preparamos la propuesta con todo el detalle técnico que te van a pedir.',
+					fit: 'Hay un proceso formal de compras de por medio, o ya trabajamos juntos y toca renovar.',
 					includes: [
 						'Alcance y entregables formalizados',
 						'Detalle técnico y supuestos',
@@ -117,64 +117,64 @@ export const servicesPage = {
 
 		process: {
 			label: 'El proceso',
-			title: 'Cómo transcurre un proyecto',
-			lede: 'Igual en los cinco modelos. Cambia la profundidad de cada paso, no el orden.',
+			title: 'Cómo es trabajar con nosotros',
+			lede: 'Los cinco modelos siguen estos pasos, y lo que varía es cuánto tiempo le dedicamos a cada uno.',
 			steps: [
 				{
 					name: 'Diagnóstico',
 					time: '45 minutos',
-					desc: 'Identificamos el dominio, leemos por qué el sistema actual no sostiene y decidimos si tiene sentido seguir. Sin coste.'
+					desc: 'Me cuentas qué está pasando y miramos juntos si vale la pena seguir. A veces la respuesta es que no necesitas gamificación, y es mejor saberlo ahí. No tiene costo.'
 				},
 				{
-					name: 'Discovery',
+					name: 'Entender el caso',
 					time: '1–2 semanas',
-					desc: 'Brief, audiencia, restricciones reales de producción y el comportamiento concreto que buscamos. Aquí es donde se descartan las malas ideas baratas, antes de que se vuelvan caras.'
+					desc: 'Estudiamos quién va a usar el sistema, revisamos el presupuesto y la tecnología que hay, y definimos qué queremos que pase. Es el mejor momento para botar ideas, porque todavía no han costado nada.'
 				},
 				{
-					name: 'Arquitectura',
+					name: 'Diseño',
 					time: '2–4 semanas',
-					desc: 'Drivers, metas, bucles y feedback. Es la parte que no se ve y la que determina si el sistema aguanta cuando pase la novedad.'
+					desc: 'Escogemos los drivers, definimos las metas y armamos los ciclos de acción y feedback. Casi nadie va a notar este trabajo, aunque de él depende que la gente siga ahí cuando se acabe la novedad.'
 				},
 				{
 					name: 'Documento de diseño',
 					time: 'entrega',
-					desc: 'Un GDD que tu equipo puede construir sin mí, con dos rondas de corrección incluidas por entregable.'
+					desc: 'Todo queda escrito en un GDD (el documento con el que se construye un juego), para que tu equipo pueda trabajar sin tener que llamarme. Cada entregable incluye dos rondas de corrección.'
 				},
 				{
-					name: 'Piloto e iteración',
+					name: 'Piloto y ajustes',
 					time: 'según alcance',
-					desc: 'Prototipo con un grupo real, medición, corrección. Ningún diseño sobrevive intacto al primer contacto con usuarios, y ese es el punto.'
+					desc: 'Lo ponemos a prueba con un grupo real, medimos y corregimos. Siempre hay sorpresas (alguien hace algo que a nadie se le había ocurrido), y prefiero que aparezcan con veinte personas que con dos mil.'
 				}
 			]
 		},
 
 		pricing: {
 			label: 'Inversión',
-			title: 'Qué mueve el precio',
-			lede: 'No publico tarifa fija porque no la tengo: el mismo entregable no cuesta lo mismo para una fundación que para un banco, ni para 200 personas que para 13.500. Estos son los factores que lo determinan, para que llegues a la conversación con expectativas reales.',
+			title: '¿De qué depende el precio?',
+			lede: 'No tengo una tarifa fija, porque diseñar para 200 personas y diseñar para 13.500 son trabajos muy distintos, así el documento se llame igual. Estas son las cuatro cosas que más pesan, para que llegues a la conversación con una idea.',
 			factors: [
 				{
 					name: 'Alcance',
-					desc: 'Cuántos entregables y cuántos sistemas de juego se integran. Para un primer experimento recomiendo no pasar de dos o tres.'
+					desc: 'Cuántos entregables necesitas y cuántos sistemas de juego hay que conectar entre sí. Si es tu primer experimento, yo no pasaría de dos o tres.'
 				},
 				{
-					name: 'Tamaño de la población',
-					desc: 'Un diseño para un equipo y uno para toda la organización no valen lo mismo aunque el entregable se llame igual.'
+					name: 'Cuánta gente',
+					desc: 'Un juego para un equipo de quince se puede arreglar sobre la marcha. Uno para toda la organización tiene que aguantar a gente muy distinta desde el primer día.'
 				},
 				{
-					name: 'Nivel de producción',
-					desc: 'Desde mecánicas adaptadas con materiales simples hasta arte propio, ilustración y componentes producidos.'
+					name: 'Producción',
+					desc: 'Se puede hacer mucho con fichas y papel impreso. También se puede hacer con ilustración propia y componentes de fábrica, que se ven increíbles y cuestan más.'
 				},
 				{
-					name: 'Madurez del equipo',
-					desc: 'Un equipo que empieza necesita los talleres de arquitectura. Sube el total y sube bastante la probabilidad de que el proyecto funcione.'
+					name: 'La experiencia de tu equipo',
+					desc: 'Si es la primera vez que tu equipo trabaja con gamificación, recomiendo incluir los talleres de diseño. Suben el total, y también ayudan mucho a que el proyecto salga bien.'
 				}
 			],
 			fineprint: [
-				'Todas las cifras se presentan con el IVA explícito, nunca incluido en silencio.',
-				'Dos rondas de corrección incluidas por entregable; las adicionales se cotizan aparte.',
-				'La infraestructura recurrente (hosting, dominio, base de datos) se factura aparte o la asume el cliente.',
-				'Si hay descuento, hay contraparte: decisión antes de una fecha, contratación de dos fases o un caso publicable.'
+				'En la cotización el IVA siempre va aparte y a la vista.',
+				'Cada entregable incluye dos rondas de corrección. Si hacen falta más, se cotizan aparte.',
+				'Los costos mensuales de tecnología (hosting, dominio, base de datos) se facturan aparte o los asumes tú directamente.',
+				'Podemos hablar de un descuento si decides antes de una fecha, contratas dos fases o nos dejas publicar el caso.'
 			]
 		},
 
@@ -185,44 +185,44 @@ export const servicesPage = {
 				{
 					question: '¿Cuánto cuesta un proyecto de gamificación?',
 					answer:
-						'Depende del alcance, del tamaño de la población impactada, del nivel de producción y de la madurez del equipo. No publico tarifa fija porque el mismo entregable no cuesta lo mismo en contextos distintos. Después de la conversación de diagnóstico envío una cotización con el alcance detallado y el IVA explícito.'
+						'Depende de cuánto haya que diseñar, para cuánta gente, con qué nivel de producción y de qué tanta experiencia tenga tu equipo. Después de la conversación de diagnóstico te mando una cotización con el alcance detallado y el IVA a la vista, para que sepas exactamente qué estás pagando.'
 				},
 				{
 					question: '¿Necesito tener ya un producto o un curso funcionando?',
 					answer:
-						'No. Si todavía no hay sistema, entramos por diseño (P1). Si ya lanzaste algo y los números no aguantan, entramos por diagnóstico y auditoría estructural. Los dos caminos empiezan por la misma conversación.'
+						'No, y de hecho es más fácil cuando todavía no hay nada construido, porque diseñamos desde el comienzo (P1). Si ya lanzaste algo y la gente se está yendo, primero revisamos qué está pasando y después decidimos qué cambiar.'
 				},
 				{
 					question: 'Ya tenemos puntos, medallas y una tabla de clasificación. ¿Hay que tirarlo todo?',
 					answer:
-						'Casi nunca. Los puntos no son el problema en sí mismos: el problema es que se apoyen sobre una estructura que no era interesante. Lo habitual es conservar la capa visible y rediseñar lo que hay debajo — metas, bucles y feedback — para que deje de depender del incentivo.'
+						'Casi nunca. Lo más común es dejar los puntos donde están y trabajar en lo que hay debajo: qué metas tiene la gente, qué puede hacer para alcanzarlas y qué le responde el sistema. Cuando eso se pone interesante, muchas veces los mismos puntos empiezan a servir para algo.'
 				},
 				{
 					question: '¿Entregas sólo el diseño o también la implementación?',
 					answer:
-						'Ambos, según el modelo. En P1 entrego el documento de diseño para que lo construya tu equipo. En P3 me encargo también de arte, producción, desarrollo y prueba piloto.'
+						'Las dos cosas, según lo que necesites. En P1 te entrego el documento de diseño y lo construye tu equipo. En P3 nos encargamos también del arte, la producción, el desarrollo y la prueba piloto.'
 				},
 				{
 					question: '¿Trabajas fuera de Colombia y en remoto?',
 					answer:
-						'Sí. He trabajado con instituciones internacionales y buena parte del proceso — discovery, arquitectura, revisiones — funciona igual en remoto. Los talleres y las experiencias presenciales se coordinan según la fecha y el lugar.'
+						'Sí. He trabajado con instituciones internacionales, y casi todo el proceso de diseño funciona igual de bien por videollamada. Para los talleres y eventos presenciales nos ponemos de acuerdo con la fecha y el lugar.'
 				},
 				{
 					question: '¿Cuánto tarda?',
 					answer:
-						'El diagnóstico son 45 minutos. Discovery suele tomar una o dos semanas y la arquitectura entre dos y cuatro, según el alcance. Los proyectos end-to-end con producción y piloto son más largos y se planifican por fases.'
+						'La primera conversación dura 45 minutos. Entender bien el caso suele tomar una o dos semanas, y el diseño entre dos y cuatro más. Si además hay que producir, desarrollar y hacer un piloto, lo planeamos por fases.'
 				},
 				{
 					question: '¿En qué se diferencia BEM de Octalysis o del Hexad?',
 					answer:
-						'Octalysis y Hexad son excelentes para entender y clasificar motivaciones. BEM se ocupa del paso siguiente: convertir esa lectura en arquitectura concreta — metas, bucles, señales de feedback y progresión — sin recurrir a mecánicas coercitivas. Suelen combinarse bien.'
+						'Octalysis y Hexad son muy buenos para entender qué mueve a la gente, y se pueden usar junto con BEM sin problema. Donde BEM se detiene más es en lo que viene después: con esa información en la mano, qué metas pones, qué feedback das y cómo haces que la dificultad crezca sin presionar a nadie.'
 				}
 			]
 		},
 
 		cta: {
-			title: '¿Cuál de los cinco es el tuyo?',
-			lede: 'Normalmente se sabe en los primeros veinte minutos de la conversación. Si tu caso no es para mí, te lo digo y te oriento igual.',
+			title: '¿Todavía no sabes cuál te sirve?',
+			lede: 'Normalmente lo sabemos a los veinte minutos de estar hablando. Y si creo que no soy la persona indicada, te lo digo y trato de orientarte.',
 			button: 'Agenda un diagnóstico'
 		}
 	},
@@ -231,35 +231,35 @@ export const servicesPage = {
 		seo: {
 			title: 'Gamification services for companies | Free to Play — BEM',
 			description:
-				'System design, experiences and workshops, end-to-end projects and ongoing cycles. Five ways to engage gamification design built on the BEM framework.',
+				'We design gamified systems, experiences and workshops, and stay with you through full projects. Five ways to hire gamification design with the BEM framework.',
 			keywords:
 				'gamification services, gamification consulting, corporate gamification workshops, engagement design, Free to Play, BEM framework'
 		},
 		hero: {
 			eyebrow: 'Services',
-			title: 'Behaviour system design, not a layer of points',
-			lede: 'Four ways of working and five ways of engaging them. Everything starts with the same diagnosis conversation, which tells us which of the two lists applies to you.',
+			title: 'What do you need: a design, a workshop or someone to take care of it all?',
+			lede: 'You don’t have to know yet. We start with a 45-minute conversation where you tell me what is going on, and that tells us what makes sense to do and how to set it up.',
 			cta: 'Book a diagnosis'
 		},
 
 		roles: {
 			label: 'How I work',
-			title: 'Four roles depending on what you need',
-			lede: 'The difference is not project size, it is who holds the design standard when decisions have to be made.'
+			title: 'What I can do in your project',
+			lede: 'Sometimes I do the design, sometimes I review what you already made, and sometimes the best thing I can do is teach your team and get out of the way.'
 		},
 
 		models: {
 			label: 'How to engage',
-			title: 'Five models',
-			lede: 'Each answers a different point along the way. You do not have to start with the first: most projects enter at the second or third.',
+			title: 'Five ways to hire us',
+			lede: 'They go from an afternoon workshop to a full project with art and development. You don’t have to take them in order, and in fact most projects start with the second or the third.',
 			includesLabel: 'Includes',
-			fitLabel: 'Fits if',
+			fitLabel: 'It helps if',
 			items: [
 				{
 					code: 'P1',
 					name: 'System design',
-					desc: 'The full architecture, deliverable by deliverable: mechanics and learning cycles, feedback and attentional systems, progress macrocycles, interface mockup and analytics model.',
-					fit: 'You know which behaviour you are after and need the design so your team can build it.',
+					desc: 'You get the game designed from start to finish: what people do, how the system answers them, how they progress over the weeks, what the interface looks like and which data you need to look at to know whether it works.',
+					fit: 'You know what you want to achieve and you have a team that can build it.',
 					includes: [
 						'Design document per deliverable',
 						'Driver and sub-archetype matrix',
@@ -270,11 +270,11 @@ export const servicesPage = {
 				{
 					code: 'P2',
 					name: 'Experience or workshop',
-					desc: 'A specific gamified experience — on-site, remote or hybrid — at three production levels, from the lean experiment to the full experience with bespoke art and produced components.',
-					fit: 'You have a date, an audience and a room to fill.',
+					desc: 'A workshop, an event or a game made for one occasion, on-site, remote or hybrid. It can be a cheap experiment with paper and markers, or a full experience with its own art and printed components.',
+					fit: 'You have a date coming up and a group of people you would rather not put to sleep.',
 					includes: [
 						'Three levels: experiment, tailored experience, full experience',
-						'Architecture workshops of 3 to 4 hours',
+						'Design workshops of 3 to 4 hours',
 						'Live facilitation',
 						'Working materials'
 					]
@@ -282,8 +282,8 @@ export const servicesPage = {
 				{
 					code: 'P3',
 					name: 'End-to-end project',
-					desc: 'From diagnosis to implementation: design, art, component production, development and a pilot with a real group before scaling.',
-					fit: 'You want one counterpart answering for the outcome, not three vendors to coordinate.',
+					desc: 'We take care of everything, from the first conversation until people are using it. It includes design, art, production, development and a test with a real group before opening it to everyone.',
+					fit: 'You would rather not spend your time coordinating three different vendors.',
 					includes: [
 						'Everything in P1 plus production',
 						'Art, illustration and components',
@@ -294,20 +294,20 @@ export const servicesPage = {
 				{
 					code: 'P4',
 					name: 'Ongoing cycles',
-					desc: 'A monthly delivery rhythm instead of a closed project. The system gets adjusted against real usage data while it is live.',
-					fit: 'The system is already in production and needs to evolve, not relaunch.',
+					desc: 'We work month by month on something that is already running. We look at how people use it, decide what to change and change it, the way any online game does with its seasons.',
+					fit: 'What you have is up and running and you want it to keep getting better.',
 					includes: [
 						'Monthly cycles with weekly deliverables',
 						'Iteration on usage data',
-						'Continuous design governance',
+						'Ongoing design review',
 						'Art and development capacity per cycle'
 					]
 				},
 				{
 					code: 'P5',
 					name: 'Technical or continuity proposal',
-					desc: 'For tenders, procurement committees and renewals: scope formalised with the technical detail those processes require.',
-					fit: 'Your organisation buys through a formal process, or we already worked together and it is time to renew.',
+					desc: 'If your organisation buys through tenders or the project has to go past a committee, we prepare the proposal with all the technical detail they are going to ask you for.',
+					fit: 'There is a formal procurement process involved, or we already work together and it is time to renew.',
 					includes: [
 						'Formalised scope and deliverables',
 						'Technical detail and assumptions',
@@ -320,64 +320,64 @@ export const servicesPage = {
 
 		process: {
 			label: 'The process',
-			title: 'How a project runs',
-			lede: 'The same across all five models. What changes is the depth of each step, not the order.',
+			title: 'What it is like to work with us',
+			lede: 'All five models follow these steps, and what varies is how much time we spend on each one.',
 			steps: [
 				{
 					name: 'Diagnosis',
 					time: '45 minutes',
-					desc: 'We identify the domain, read why the current system does not hold, and decide whether it makes sense to continue. Free.'
+					desc: 'You tell me what is going on and we work out together whether it is worth carrying on. Sometimes the answer is that you don’t need gamification, and it is better to find out there. It is free.'
 				},
 				{
-					name: 'Discovery',
+					name: 'Understanding the case',
 					time: '1–2 weeks',
-					desc: 'Brief, audience, real production constraints and the specific behaviour we are after. This is where bad ideas get discarded cheaply, before they get expensive.'
+					desc: 'We study who is going to use the system, go over the budget and the technology you have, and define what we want to happen. It is the best moment to throw ideas away, because they haven’t cost anything yet.'
 				},
 				{
-					name: 'Architecture',
+					name: 'Design',
 					time: '2–4 weeks',
-					desc: 'Drivers, goals, loops and feedback. The part nobody sees, and the one that decides whether the system holds once novelty wears off.'
+					desc: 'We choose the drivers, define the goals and put together the loops of action and feedback. Hardly anyone will notice this work, although it decides whether people are still there once the novelty is gone.'
 				},
 				{
 					name: 'Design document',
 					time: 'delivery',
-					desc: 'A GDD your team can build from without me, with two correction rounds included per deliverable.'
+					desc: 'Everything is written down in a GDD (the document you build a game from), so your team can work without having to call me. Each deliverable includes two rounds of corrections.'
 				},
 				{
-					name: 'Pilot and iteration',
+					name: 'Pilot and adjustments',
 					time: 'scope dependent',
-					desc: 'Prototype with a real group, measure, correct. No design survives first contact with users intact, and that is the point.'
+					desc: 'We test it with a real group, measure and correct. There are always surprises (somebody does something nobody had thought of), and I would rather have them with twenty people than with two thousand.'
 				}
 			]
 		},
 
 		pricing: {
 			label: 'Investment',
-			title: 'What moves the price',
-			lede: 'I do not publish a fixed rate because I do not have one: the same deliverable does not cost the same for a foundation as for a bank, nor for 200 people as for 13,500. These are the factors that determine it, so you arrive at the conversation with real expectations.',
+			title: 'What does the price depend on?',
+			lede: 'I don’t have a fixed rate, because designing for 200 people and designing for 13,500 are very different jobs, even if the document has the same name. These are the four things that weigh the most, so that you come to the conversation with an idea.',
 			factors: [
 				{
 					name: 'Scope',
-					desc: 'How many deliverables and how many game systems get integrated. For a first experiment I recommend no more than two or three.'
+					desc: 'How many deliverables you need and how many game systems have to be connected. If it is your first experiment, I wouldn’t go beyond two or three.'
 				},
 				{
-					name: 'Population size',
-					desc: 'A design for one team and one for the whole organisation are not worth the same, even if the deliverable has the same name.'
+					name: 'How many people',
+					desc: 'A game for a team of fifteen can be fixed as you go. One for the whole organisation has to cope with very different people from day one.'
 				},
 				{
-					name: 'Production level',
-					desc: 'From adapted mechanics with simple materials to bespoke art, illustration and produced components.'
+					name: 'Production',
+					desc: 'You can do a lot with counters and printed paper. You can also do it with original illustration and factory-made components, which look amazing and cost more.'
 				},
 				{
-					name: 'Team maturity',
-					desc: 'A team starting out needs the architecture workshops. It raises the total and raises the odds the project works by considerably more.'
+					name: 'Your team’s experience',
+					desc: 'If it is your team’s first time working with gamification, I recommend including the design workshops. They raise the total, and they also help a lot for the project to turn out well.'
 				}
 			],
 			fineprint: [
-				'All figures are presented with VAT stated explicitly, never silently included.',
-				'Two correction rounds included per deliverable; additional ones are quoted separately.',
-				'Recurring infrastructure (hosting, domain, database) is billed separately or assumed by the client.',
-				'If there is a discount, there is something in return: a decision before a date, engaging two phases, or a publishable case.'
+				'In the quote, VAT is always shown separately.',
+				'Each deliverable includes two rounds of corrections. If more are needed, they are quoted separately.',
+				'Monthly technology costs (hosting, domain, database) are billed separately or paid by you directly.',
+				'We can talk about a discount if you decide before a certain date, book two phases or let us publish the case.'
 			]
 		},
 
@@ -388,44 +388,44 @@ export const servicesPage = {
 				{
 					question: 'How much does a gamification project cost?',
 					answer:
-						'It depends on scope, the size of the population involved, the production level and the team’s maturity. I do not publish a fixed rate because the same deliverable does not cost the same in different contexts. After the diagnosis conversation I send a quote with detailed scope and VAT stated explicitly.'
+						'It depends on how much there is to design, for how many people, at what production level and on how much experience your team has. After the diagnosis conversation I send you a quote with the scope in detail and VAT shown separately, so you know exactly what you are paying for.'
 				},
 				{
 					question: 'Do I need a product or course already running?',
 					answer:
-						'No. If there is no system yet, we enter through design (P1). If you already shipped and the numbers do not hold, we enter through diagnosis and a structural audit. Both paths start with the same conversation.'
+						'No, and in fact it is easier when nothing has been built yet, because we design from the start (P1). If you already launched something and people are leaving, we first look at what is happening and then decide what to change.'
 				},
 				{
 					question: 'We already have points, badges and a leaderboard. Do we throw it all away?',
 					answer:
-						'Almost never. Points are not the problem in themselves: the problem is that they sit on a structure that was never interesting. The usual move is to keep the visible layer and redesign what is underneath — goals, loops and feedback — so it stops depending on the incentive.'
+						'Almost never. What usually happens is that the points stay where they are and we work on what lies underneath: which goals people have, what they can do to reach them and how the system answers. Once that gets interesting, the same points often start to be good for something.'
 				},
 				{
 					question: 'Do you deliver only the design, or the implementation too?',
 					answer:
-						'Both, depending on the model. In P1 I deliver the design document for your team to build. In P3 I also handle art, production, development and the pilot.'
+						'Either, depending on what you need. In P1 I hand over the design document and your team builds it. In P3 we also take care of the art, the production, the development and the pilot.'
 				},
 				{
 					question: 'Do you work outside Colombia and remotely?',
 					answer:
-						'Yes. I have worked with international institutions, and much of the process — discovery, architecture, reviews — works the same remotely. On-site workshops and experiences are coordinated around the date and location.'
+						'Yes. I have worked with international institutions, and almost all of the design process works just as well over a video call. For on-site workshops and events we agree on the date and the place.'
 				},
 				{
 					question: 'How long does it take?',
 					answer:
-						'The diagnosis is 45 minutes. Discovery usually takes one or two weeks and architecture between two and four, depending on scope. End-to-end projects with production and a pilot run longer and are planned in phases.'
+						'The first conversation takes 45 minutes. Understanding the case properly usually takes one or two weeks, and the design another two to four. If there is also production, development and a pilot, we plan it in phases.'
 				},
 				{
 					question: 'How is BEM different from Octalysis or the Hexad?',
 					answer:
-						'Octalysis and Hexad are excellent for understanding and classifying motivation. BEM handles the next step: turning that reading into concrete architecture — goals, loops, feedback signals and progression — without resorting to coercive mechanics. They combine well.'
+						'Octalysis and Hexad are very good for understanding what moves people, and you can use them together with BEM without any trouble. Where BEM spends more time is on what comes next: once you have that information, which goals you set, what feedback you give and how you let the difficulty grow without pushing anyone.'
 				}
 			]
 		},
 
 		cta: {
-			title: 'Which of the five is yours?',
-			lede: 'You usually know within the first twenty minutes of the conversation. If your case is not for me, I will say so and point you somewhere useful.',
+			title: 'Still not sure which one you need?',
+			lede: 'We usually know twenty minutes into the conversation. And if I think I am not the right person, I tell you and try to point you somewhere useful.',
 			button: 'Book a diagnosis'
 		}
 	}

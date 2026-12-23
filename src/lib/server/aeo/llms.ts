@@ -166,7 +166,7 @@ export function llmsFull(o: string): string {
 	for (const s of domainOrder) {
 		const p = domainPages.es[s];
 		out.push(
-			`## ${p.title}\n\nFuente: ${o}/es/services/${s} · Revisado: ${domainReviewedAt(s)}\n\n${p.answer}${p.status ? `\n\n${p.status}` : ''}\n\n### ${p.choice.title}\n\n` +
+			`## ${p.title}\n\nFuente: ${o}/es/services/${s} · Revisado: ${domainReviewedAt(s)}\n\n${p.answer}\n\n### ${p.choice.title}\n\n` +
 				p.choice.options.map((x) => `- **${x.label}: ${x.head}.** ${x.text} ${x.do.join('. ')}.`).join('\n') +
 				`\n\n### ${p.phasesTitle}\n\n${p.phases.map((x, i) => `${i + 1}. **${x.name}.** ${x.text}`).join('\n')}${s === 'formacion' ? courseText() : ''}\n\n### Errores que se repiten\n\n${p.avoid.map((x) => `- **${x.term}:** ${x.text}`).join('\n')}\n\n` +
 				p.faq.map((q) => `**${q.q}** ${q.a}`).join('\n\n')

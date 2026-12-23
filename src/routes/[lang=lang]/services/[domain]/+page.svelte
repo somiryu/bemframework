@@ -28,8 +28,8 @@
 	const path = $derived(`/${lang}/services/${slug}`);
 	const t = $derived(
 		{
-			es: { up: 'Servicios', reviewed: 'Revisado contra el BEM Brain', avoid: '¿Qué errores se repiten?', faq: 'Preguntas frecuentes', topics: '¿Qué decisiones hay que cuidar?', blog: 'En el blog', others: 'Otros contextos', cta: '¿Este es tu caso?', ctaText: 'Cuéntame qué está pasando. En 45 minutos vemos si tiene sentido diseñar algo y por dónde empezar.', btn: 'Agenda un diagnóstico' },
-			en: { up: 'Services', reviewed: 'Reviewed against the BEM Brain', avoid: 'Which mistakes keep coming back?', faq: 'Frequently asked questions', topics: 'Which decisions need care?', blog: 'On the blog', others: 'Other contexts', cta: 'Is this your case?', ctaText: 'Tell me what is going on. In 45 minutes we can see whether it makes sense to design something and where to start.', btn: 'Book a diagnosis' }
+			es: { up: 'Servicios', reviewed: 'Actualizado', avoid: 'Errores que vemos una y otra vez', faq: 'Lo que suelen preguntarnos', topics: 'Para profundizar', blog: 'En el blog', others: 'Otros contextos', cta: '¿Te suena a lo que te está pasando?', ctaText: 'Cuéntame cómo va tu proyecto. Hablamos 45 minutos, miramos si vale la pena diseñar algo y te digo por dónde empezaría yo.', btn: 'Agenda un diagnóstico' },
+			en: { up: 'Services', reviewed: 'Updated', avoid: 'Mistakes we see again and again', faq: 'What people usually ask us', topics: 'Going deeper', blog: 'On the blog', others: 'Other contexts', cta: 'Does this sound like your project?', ctaText: 'Tell me how it is going. We talk for 45 minutes, see whether it is worth designing something and I tell you where I would start.', btn: 'Book a diagnosis' }
 		}[lang]
 	);
 	const schema = $derived([
@@ -78,7 +78,6 @@
 				<nav class="crumbs" aria-label="Breadcrumb"><a href={`/${lang}/services`}>{t.up}</a><span aria-hidden="true">/</span><span>{name}</span></nav>
 				<h1 class="page-hero__title">{c.title}</h1>
 				<p class="answer">{c.answer}</p>
-				{#if c.status}<p class="status">{c.status}</p>{/if}
 				<p class="reviewed">{t.reviewed} · <time datetime={reviewedAt}>{reviewedAt}</time></p>
 			</div>
 			<div class="pic">{#key slug}<Idea id={slug} {lang} />{/key}</div>
@@ -156,12 +155,6 @@
 	.q {
 		font-size: var(--t-2xl);
 		max-width: 24ch;
-	}
-	.status {
-		margin-top: 0.9rem;
-		max-width: 62ch;
-		font-size: var(--t-base);
-		color: var(--c-ink-mid);
 	}
 	.intro {
 		margin: 0.7rem 0 var(--s-md);

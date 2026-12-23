@@ -13,47 +13,47 @@
 				seoDesc:
 					'Meet the Free to Play team behind the BEM framework: Javier Velásquez, Natalia Bedoya, Lina Parra and Hernán Velásquez.',
 				eyebrow: 'About',
-				title: 'A lab that tests hypotheses, not a lab that predicts behaviour',
-				lede: 'Most frameworks try to make hard predictions about what motivates people. We take the game designer’s approach instead: propose a system, test it against real users, and let the result correct the theory — not the other way around.',
-				introTitle: 'Why hypotheses, not predictions',
+				title: 'We design games to understand why people do what they do',
+				lede: 'I come from game design, and there you learn early on that nobody plays the way you imagined. So at Free to Play we work the way you make a game: we propose something, put it in front of real people and fix whatever didn’t work, including the parts of BEM that needed fixing.',
+				introTitle: 'Every design is a bet',
 				introText1:
-					'What works in one context can fail spectacularly in another. A mechanic that drives a sales team can alienate a classroom; a loop that works for teenagers can insult a board of directors. Every design choice has to be an informed bet, not a template applied on faith.',
+					'The same mechanic that gets a sales team going can empty a classroom, and what a group of teenagers loves could make a board of directors feel they are being treated like children. That is why we distrust recipes. BEM helps us place better bets, and then we have to go and see what happens.',
 				introText2:
-					'We have spent 12+ years studying and testing gamification designs across product, learning, culture and loyalty — learning as much from what failed as from what won 4 international awards.',
-				introLink: 'What the BEM framework is',
+					'We have been doing this for more than 12 years, with products, courses, company culture and loyalty programmes. Some of those designs won awards (four international ones) and others didn’t work out, and we probably learned more from the second group.',
+				introLink: 'See what BEM is',
 				teamTitle: 'The team',
 				team: [
 					{
 						name: 'Javier Velásquez',
 						role: 'BEM Designer',
-						desc: 'With 12+ years of experience and 4 Gamicon awards, Javier studies the nuances of human motivation and game design to build a flexible framework that solves real design problems.',
+						desc: 'Created BEM. Has spent more than 12 years between game design and behavioural science, with 4 Gamicon awards along the way.',
 						badge: 'Founder / Lead Architect',
 						colorVar: '--c-dr-identity'
 					},
 					{
 						name: 'Natalia Bedoya',
 						role: 'Art Director',
-						desc: 'Her background in gameful interfaces for both digital and analogue products makes her the right ally for UX/UI challenges.',
+						desc: 'Gives the games their look, on screen and on the table. If an interface is clear and also a pleasure to use, Natalia probably had something to do with it.',
 						badge: 'Gamified UI',
 						colorVar: '--c-dr-discovery'
 					},
 					{
 						name: 'Lina Parra',
 						role: 'Storyteller & Producer',
-						desc: 'A heavy background in product and event management, with a sensible instinct for storytelling. Lina builds narrative frameworks and the logistics that hold them up.',
+						desc: 'Writes the stories and then makes sure everything arrives on time and in the right place, which at a live event is almost the harder part.',
 						badge: 'Narrative & Logistics',
 						colorVar: '--c-dr-mastery'
 					},
 					{
 						name: 'Hernán Velásquez',
 						role: 'Senior Developer',
-						desc: 'With 30+ years as a developer, he has worked with startups across Silicon Valley and Canadian companies.',
+						desc: 'More than 30 years writing software, with startups in Silicon Valley and companies in Canada. Turns the prototypes into something that works.',
 						badge: 'Prototype Architect',
 						colorVar: '--c-system'
 					}
 				],
-				ctaTitle: 'Talk to the person who designs, not an account manager',
-				ctaLede: 'Javier runs the diagnosis conversation himself. No handoff to a sales team afterwards.',
+				ctaTitle: 'Shall we talk?',
+				ctaLede: 'The first conversation is with me, without going through a sales team.',
 				ctaButton: 'Book a diagnosis'
 			},
 			es: {
@@ -61,47 +61,47 @@
 				seoDesc:
 					'Conoce al equipo de Free to Play detrás del marco BEM: Javier Velásquez, Natalia Bedoya, Lina Parra y Hernán Velásquez.',
 				eyebrow: 'Sobre mí',
-				title: 'Un laboratorio que prueba hipótesis, no que predice comportamiento',
-				lede: 'La mayoría de los marcos intentan hacer predicciones rígidas sobre qué motiva a las personas. Nosotros adoptamos el enfoque del diseñador de juegos: proponer un sistema, probarlo contra usuarios reales, y dejar que el resultado corrija la teoría — no al revés.',
-				introTitle: 'Por qué hipótesis, no predicciones',
+				title: 'Diseñamos juegos para entender por qué la gente hace lo que hace',
+				lede: 'Vengo del diseño de juegos, y ahí uno aprende muy pronto que nadie juega como uno se lo imaginó. Por eso en Free to Play trabajamos como se hace un juego: proponemos algo, se lo ponemos al frente a gente real y corregimos lo que no funcionó, incluidas las partes de BEM que tocó corregir.',
+				introTitle: 'Cada diseño es una apuesta',
 				introText1:
-					'Lo que funciona en un contexto puede fallar espectacularmente en otro. Una mecánica que impulsa a un equipo de ventas puede alienar a un aula; un bucle que funciona con adolescentes puede resultar insultante para una junta directiva. Cada decisión de diseño tiene que ser una apuesta informada, no una plantilla aplicada por fe.',
+					'La misma mecánica que prende a un equipo de ventas puede desocupar un salón de clases, y lo que a un grupo de adolescentes le encanta podría hacer sentir a una junta directiva que la están tratando como a niños. Por eso desconfiamos de las recetas. BEM nos ayuda a apostar mejor, y después toca ir a ver qué pasa.',
 				introText2:
-					'Llevamos más de 12 años estudiando y probando diseños de gamificación en producto, formación, cultura y lealtad — aprendiendo tanto de lo que falló como de lo que ganó 4 premios internacionales.',
-				introLink: 'Qué es el framework BEM',
+					'Llevamos más de 12 años en esto, con productos, cursos, cultura de empresa y programas de lealtad. Algunos de esos diseños ganaron premios (cuatro internacionales) y otros no salieron bien, y probablemente aprendimos más de los segundos.',
+				introLink: 'Ver qué es BEM',
 				teamTitle: 'El equipo',
 				team: [
 					{
 						name: 'Javier Velásquez',
 						role: 'Diseñador BEM',
-						desc: 'Con más de 12 años de experiencia y 4 premios Gamicon, Javier estudia los matices de la motivación humana y el diseño de juegos para construir un marco flexible que resuelve problemas de diseño reales.',
+						desc: 'Creó BEM. Lleva más de 12 años entre el diseño de juegos y las ciencias del comportamiento, con 4 premios Gamicon por el camino.',
 						badge: 'Fundador / Arquitecto principal',
 						colorVar: '--c-dr-identity'
 					},
 					{
 						name: 'Natalia Bedoya',
 						role: 'Directora de Arte',
-						desc: 'Su experiencia en interfaces lúdicas, tanto en producto digital como analógico, la convierte en la aliada indicada para los retos de UX/UI.',
+						desc: 'Les da cara a los juegos, en pantalla y en la mesa. Si una interfaz se entiende y además da gusto usarla, seguramente Natalia tuvo algo que ver.',
 						badge: 'UI Lúdica',
 						colorVar: '--c-dr-discovery'
 					},
 					{
 						name: 'Lina Parra',
 						role: 'Narrativa y Producción',
-						desc: 'Una sólida trayectoria en gestión de producto y eventos, con un instinto sensible para la narrativa. Lina construye marcos narrativos y la logística que los sostiene.',
+						desc: 'Escribe las historias y después se encarga de que todo llegue a tiempo y al lugar correcto, que en un evento en vivo es casi lo más difícil.',
 						badge: 'Narrativa y Logística',
 						colorVar: '--c-dr-mastery'
 					},
 					{
 						name: 'Hernán Velásquez',
 						role: 'Desarrollador Senior',
-						desc: 'Con más de 30 años de experiencia como desarrollador, ha trabajado con startups en Silicon Valley y empresas canadienses.',
+						desc: 'Más de 30 años escribiendo software, con startups en Silicon Valley y empresas en Canadá. Convierte los prototipos en algo que funciona.',
 						badge: 'Arquitecto de Prototipos',
 						colorVar: '--c-system'
 					}
 				],
-				ctaTitle: 'Habla con quien diseña, no con un ejecutivo de cuenta',
-				ctaLede: 'Javier lleva él mismo la conversación de diagnóstico. Sin traspaso a un equipo comercial después.',
+				ctaTitle: '¿Hablamos?',
+				ctaLede: 'La primera conversación la tienes conmigo, sin pasar por un equipo comercial.',
 				ctaButton: 'Agenda un diagnóstico'
 			}
 		}[lang]

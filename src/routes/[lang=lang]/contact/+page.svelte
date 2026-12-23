@@ -27,17 +27,17 @@
 			es: {
 				seoTitle: 'Contacto | Diagnóstico de gamificación — Javier Velásquez',
 				seoDesc:
-					'Agenda una conversación de diagnóstico de 45 minutos. Salimos con el dominio identificado y una recomendación de por dónde entrar.',
+					'Hablemos 45 minutos, sin costo. Me cuentas qué está pasando y te digo por dónde empezaría yo.',
 				eyebrow: 'Contacto',
-				title: 'Cuéntame qué dejó de funcionar',
-				lede: 'Una conversación de 45 minutos, sin coste y sin compromiso. Sirve para identificar el dominio, leer por qué el sistema actual no sostiene y recomendarte por dónde entrar — trabajes conmigo o no.',
+				title: 'Cuéntame qué está pasando',
+				lede: 'Hablamos 45 minutos, sin costo y sin compromiso. Puedes venir con un proyecto andando, con uno que ya se cayó o apenas con una idea. Te digo qué veo y por dónde empezaría yo, aunque después lo hagas con otra persona.',
 				expect: [
-					'Respondo personalmente, no un formulario automático.',
-					'Menos de 48 horas hábiles.',
-					'Si tu caso no es para mí, te lo digo y te oriento igual.'
+					'Leo y respondo yo mismo cada mensaje.',
+					'Me demoro menos de 48 horas hábiles.',
+					'Si creo que no soy la persona indicada, te lo digo y trato de orientarte.'
 				],
-				expectLabel: 'Qué esperar',
-				directLabel: 'O directamente',
+				expectLabel: 'Qué pasa cuando escribes',
+				directLabel: 'O búscame directamente',
 				fName: 'Nombre',
 				fEmail: 'Correo',
 				fCompany: 'Empresa u organización',
@@ -46,30 +46,30 @@
 				fDomainAny: 'Todavía no lo tengo claro',
 				fMessage: '¿Qué está pasando?',
 				fMessageHint:
-					'Qué construiste, qué esperabas que ocurriera y qué ocurre en su lugar. Con dos líneas basta para empezar.',
+					'Cuéntame qué hicieron, qué esperaban que pasara y qué está pasando. Con dos líneas me alcanza para empezar.',
 				fConsent:
 					'Acepto que se guarde este mensaje y mis datos de contacto con el único fin de responderme.',
-				submit: 'Enviar solicitud',
+				submit: 'Enviar mensaje',
 				submitting: 'Enviando…',
-				okTitle: 'Recibido.',
+				okTitle: '¡Listo, me llegó!',
 				okBody:
-					'Te respondo personalmente en menos de 48 horas hábiles. Si es urgente, escríbeme directo al correo de abajo.',
-				okAgain: 'Enviar otra solicitud'
+					'Te respondo en menos de 48 horas hábiles. Si es urgente, escríbeme directo al correo de abajo.',
+				okAgain: 'Enviar otro mensaje'
 			},
 			en: {
 				seoTitle: 'Contact | Gamification diagnosis — Javier Velásquez',
 				seoDesc:
-					'Book a 45-minute diagnosis conversation. We come out with the domain identified and a recommendation on where to start.',
+					'Let’s talk for 45 minutes, free of charge. You tell me what is going on and I tell you where I would start.',
 				eyebrow: 'Contact',
-				title: 'Tell me what stopped working',
-				lede: 'A 45-minute conversation, free and with no commitment. It serves to identify the domain, read why the current system does not hold, and recommend where to start — whether you work with me or not.',
+				title: 'Tell me what is going on',
+				lede: 'We talk for 45 minutes, free of charge and with no commitment. You can bring a project that is running, one that already fell over or just an idea. I tell you what I see and where I would start, even if you end up doing it with someone else.',
 				expect: [
-					'I answer personally, not an autoresponder.',
-					'Within 48 working hours.',
-					'If your case is not for me, I will say so and point you somewhere useful.'
+					'I read and answer every message myself.',
+					'It takes me less than 48 working hours.',
+					'If I think I am not the right person, I tell you and try to point you somewhere useful.'
 				],
-				expectLabel: 'What to expect',
-				directLabel: 'Or directly',
+				expectLabel: 'What happens when you write',
+				directLabel: 'Or find me directly',
 				fName: 'Name',
 				fEmail: 'Email',
 				fCompany: 'Company or organisation',
@@ -78,15 +78,15 @@
 				fDomainAny: 'Not sure yet',
 				fMessage: 'What is happening?',
 				fMessageHint:
-					'What you built, what you expected to happen and what happens instead. Two lines are enough to start.',
+					'Tell me what you did, what you expected to happen and what is happening. Two lines are enough to get started.',
 				fConsent:
 					'I agree to my message and contact details being stored for the sole purpose of replying to me.',
-				submit: 'Send request',
+				submit: 'Send message',
 				submitting: 'Sending…',
-				okTitle: 'Received.',
+				okTitle: 'Got it, thank you!',
 				okBody:
-					'I will answer personally within 48 working hours. If it is urgent, write straight to the address below.',
-				okAgain: 'Send another request'
+					'I will get back to you within 48 working hours. If it is urgent, write straight to the address below.',
+				okAgain: 'Send another message'
 			}
 		}[lang]
 	);

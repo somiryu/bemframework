@@ -43,7 +43,7 @@
 					<h3 class="role__title">{role.title}</h3>
 					<p class="role__pitch">{role.pitch}</p>
 					<p class="role__when">
-						<span class="u-label">{lang === 'es' ? 'Cuándo' : 'When'}</span>{role.forWhom}
+						<span class="u-label">{lang === 'es' ? 'Te sirve si' : 'It helps if'}</span>{role.forWhom}
 					</p>
 				</article>
 			{/each}
@@ -125,8 +125,8 @@
 <section class="section" id="contextos">
 	<div class="container">
 		<header class="head">
-			<p class="u-label u-label--ember">{lang === 'es' ? 'Dominios' : 'Domains'}</p>
-			<h2>{lang === 'es' ? 'Siete contextos, siete metodologías' : 'Seven contexts, seven methodologies'}</h2>
+			<p class="u-label u-label--ember">{lang === 'es' ? 'Contextos' : 'Contexts'}</p>
+			<h2>{lang === 'es' ? '¿Dónde lo quieres usar?' : 'Where do you want to use it?'}</h2>
 		</header>
 		<ul class="domains">
 			{#each domains[lang] as d}

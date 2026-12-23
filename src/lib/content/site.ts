@@ -79,8 +79,8 @@ export const services = {
 			label: 'Diseño',
 			title: 'Diseño del sistema',
 			pitch:
-				'Diseño la arquitectura completa: metas, bucles, feedback y progresión. Entrego un documento de diseño que tu equipo puede construir.',
-			forWhom: 'Cuando tienes un problema de comportamiento y todavía no hay sistema.',
+				'Diseñamos el sistema completo, desde las metas hasta lo que la persona ve cuando se equivoca, y te lo entregamos en un documento con el que tu equipo puede construirlo.',
+			forWhom: 'Tienes claro qué quieres que pase y todavía no hay nada construido.',
 			deliverable: 'Documento de diseño de juego (GDD) + matriz de drivers'
 		},
 		{
@@ -88,8 +88,8 @@ export const services = {
 			label: 'Consultoría',
 			title: 'Diagnóstico de un sistema existente',
 			pitch:
-				'Reviso lo que ya construiste, identifico dónde se rompe la motivación y qué cambiar para recuperarla — mientras formo el criterio de tu equipo.',
-			forWhom: 'Cuando ya lanzaste algo y los números no aguantan.',
+				'Reviso lo que ya tienes funcionando, busco en qué momento se pierde la gente y te digo qué cambiaría primero. De paso, tu equipo aprende a verlo.',
+			forWhom: 'Ya lanzaste algo y la gente se está yendo.',
 			deliverable: 'Auditoría estructural + hoja de ruta priorizada'
 		},
 		{
@@ -97,8 +97,8 @@ export const services = {
 			label: 'Talleres',
 			title: 'Formación de tu equipo',
 			pitch:
-				'Talleres donde tu equipo aprende a diseñar sistemas gamificados, no a copiar mecánicas. Presencial, virtual o híbrido.',
-			forWhom: 'Cuando quieres capacidad interna, no dependencia externa.',
+				'Tu equipo aprende a diseñar sistemas gamificados haciendo uno, con prototipos, pruebas y errores incluidos. Puede ser presencial, virtual o híbrido.',
+			forWhom: 'Quieres que tu gente pueda diseñar por su cuenta, sin depender de un consultor.',
 			deliverable: 'Programa a medida + materiales de trabajo'
 		},
 		{
@@ -106,8 +106,8 @@ export const services = {
 			label: 'Dirección',
 			title: 'Dirección de engagement',
 			pitch:
-				'Dirijo equipos de diseño e innovación durante el proyecto, para que las herramientas gamificadas se apliquen con criterio y no por moda.',
-			forWhom: 'Cuando el proyecto es grande y necesita alguien que sostenga el criterio.',
+				'Acompaño a los equipos de diseño e innovación durante todo el proyecto y ayudo a decidir qué entra y qué se queda por fuera, sobre todo cuando aparece la moda del mes.',
+			forWhom: 'El proyecto es grande y necesitas a alguien que cuide el diseño de principio a fin.',
 			deliverable: 'Acompañamiento continuo + gobierno de diseño'
 		}
 	],
@@ -117,8 +117,8 @@ export const services = {
 			label: 'Design',
 			title: 'System design',
 			pitch:
-				'I design the full architecture: goals, loops, feedback and progression. You get a design document your team can build from.',
-			forWhom: 'When you have a behaviour problem and no system yet.',
+				'We design the whole system, from the goals to what people see when they get something wrong, and hand it over in a document your team can build from.',
+			forWhom: 'You know what you want to happen and nothing has been built yet.',
 			deliverable: 'Game design document (GDD) + driver matrix'
 		},
 		{
@@ -126,8 +126,8 @@ export const services = {
 			label: 'Consulting',
 			title: 'Diagnosis of an existing system',
 			pitch:
-				'I review what you already built, find where motivation breaks, and define what to change to recover it — while building your team’s judgement.',
-			forWhom: 'When you already shipped and the numbers do not hold.',
+				'I review what you already have running, look for the moment where you lose people and tell you what I would change first. Your team learns to spot it along the way.',
+			forWhom: 'You already launched something and people are leaving.',
 			deliverable: 'Structural audit + prioritised roadmap'
 		},
 		{
@@ -135,8 +135,8 @@ export const services = {
 			label: 'Workshops',
 			title: 'Training your team',
 			pitch:
-				'Workshops where your team learns to design gamified systems rather than copy mechanics. On-site, remote or hybrid.',
-			forWhom: 'When you want internal capability, not external dependency.',
+				'Your team learns to design gamified systems by making one, prototypes, tests and mistakes included. It can be on-site, remote or hybrid.',
+			forWhom: 'You want your people to be able to design on their own, without depending on a consultant.',
 			deliverable: 'Tailored programme + working materials'
 		},
 		{
@@ -144,8 +144,8 @@ export const services = {
 			label: 'Direction',
 			title: 'Engagement direction',
 			pitch:
-				'I lead design and innovation teams through the project, so gamified tools get applied with judgement instead of by trend.',
-			forWhom: 'When the project is large and needs someone holding the standard.',
+				'I work alongside design and innovation teams throughout the project and help decide what goes in and what stays out, especially when the trend of the month shows up.',
+			forWhom: 'The project is large and you need someone looking after the design from start to finish.',
 			deliverable: 'Ongoing guidance + design governance'
 		}
 	]
@@ -162,74 +162,74 @@ export const domains = {
 		{
 			slug: 'producto-saas',
 			name: 'Producto Digital / SaaS',
-			desc: 'Onboarding, adopción de funciones y retención en producto de uso voluntario.'
+			desc: 'Para que la gente entienda tu producto, descubra lo que puede hacer con él y quiera volver.'
 		},
 		{
 			slug: 'rrhh',
 			name: 'RRHH y Cultura',
-			desc: 'Clima, onboarding, desempeño y gestión del cambio sin vigilancia punitiva.'
+			desc: 'Clima, onboarding, desempeño y gestión del cambio, cuidando que el juego no se vuelva una forma de vigilar a la gente.'
 		},
 		{
 			slug: 'formacion',
 			name: 'Curso y Formación',
-			desc: 'Aprendizaje asincrónico o mixto, estructurado en el tiempo.'
+			desc: 'Cursos virtuales o mixtos en los que hay que practicar, equivocarse y volver a intentar.'
 		},
 		{
 			slug: 'eventos',
 			name: 'Eventos',
-			desc: 'Congresos, lanzamientos y team building presenciales o híbridos.'
+			desc: 'Congresos, lanzamientos y team building donde la gente tiene algo que hacer además de sentarse a escuchar.'
 		},
 		{
 			slug: 'marketing',
 			name: 'Marketing y Demanda',
-			desc: 'Embudos, campañas y lead magnets con lógica de juego, no de bombardeo.'
+			desc: 'Campañas y embudos que a la gente le provoca abrir y jugar.'
 		},
 		{
 			slug: 'lealtad',
 			name: 'Lealtad B2C',
-			desc: 'Retención, programas de puntos y planes de afiliados que no dependen del soborno.'
+			desc: 'Programas de puntos, membresías y afiliados para clientes que vuelven por algo más que el descuento.'
 		},
 		{
 			slug: 'webinars',
 			name: 'Webinar y Clase Virtual',
-			desc: 'Sesiones sincrónicas online que sostienen la atención sin depender del carisma.'
+			desc: 'Sesiones en vivo en las que la audiencia decide cosas y tú dejas de hablarle a un montón de cámaras apagadas.'
 		}
 	],
 	en: [
 		{
 			slug: 'producto-saas',
 			name: 'Digital Product / SaaS',
-			desc: 'Onboarding, feature adoption and retention in voluntary-use products.'
+			desc: 'So that people understand your product, find out what they can do with it and want to come back.'
 		},
 		{
 			slug: 'rrhh',
 			name: 'HR and Culture',
-			desc: 'Climate, onboarding, performance and change management without punitive surveillance.'
+			desc: 'Climate, onboarding, performance and change management, making sure the game doesn’t become a way of watching people.'
 		},
 		{
 			slug: 'formacion',
 			name: 'Course and Training',
-			desc: 'Asynchronous or blended learning, structured over time.'
+			desc: 'Online or blended courses where people have to practise, get it wrong and try again.'
 		},
 		{
 			slug: 'eventos',
 			name: 'Events',
-			desc: 'Conferences, launches and team building, on-site or hybrid.'
+			desc: 'Conferences, launches and team building where people have something to do besides sitting and listening.'
 		},
 		{
 			slug: 'marketing',
 			name: 'Marketing and Demand',
-			desc: 'Funnels, campaigns and lead magnets built on game logic, not bombardment.'
+			desc: 'Campaigns and funnels people actually feel like opening and playing.'
 		},
 		{
 			slug: 'lealtad',
 			name: 'B2C Loyalty',
-			desc: 'Retention, points programmes and affiliate plans that do not rely on bribery.'
+			desc: 'Points programmes, memberships and affiliates for customers who come back for more than the discount.'
 		},
 		{
 			slug: 'webinars',
 			name: 'Webinar and Virtual Class',
-			desc: 'Synchronous online sessions that hold attention without depending on charisma.'
+			desc: 'Live sessions where the audience gets to decide things and you stop talking to a wall of switched-off cameras.'
 		}
 	]
 } as const;

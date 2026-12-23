@@ -31,27 +31,27 @@
 		{
 			es: {
 				heroPlay: 'Diseña un sistema y ponlo a prueba',
-				playTitle: 'Diseña un sistema. Luego mira quién sigue ahí el día 90',
-				playLede: 'Tienes presupuesto para tres piezas y sesenta personas que buscan cosas distintas. El día 60 se apagan los premios.',
-				labTitle: 'Siente la diferencia en un minuto',
-				labLede: 'El mismo reto con tres tipos de feedback. Al final comparas tus propios resultados: qué aprendiste con puntos y qué aprendiste con información.',
+				playTitle: '¿Tu diseño llega al día 90?',
+				playLede: 'Tienes sesenta personas que buscan cosas distintas y presupuesto para tres piezas. Escoge bien, porque el día 60 apagamos los premios.',
+				labTitle: 'Un minuto para probar tres tipos de feedback',
+				labLede: 'Es el mismo reto tres veces. Lo que cambia es lo que el sistema te cuenta después de cada intento, y al final comparas cómo te fue con cada uno.',
 				labMore: 'Cómo funciona el modelo GFR',
-				realTitle: 'De la pizarra a la mesa',
-				realLede: 'Así nace una pieza. Son fotos y pantallas de talleres y proyectos distintos.',
-				wheelTitle: 'Siete motivos para moverse, y ninguno es ganar puntos',
-				wheelLede: 'Toca la rueda. Un mismo objeto, un libro, puede hablarle a cualquiera de los siete.'
+				realTitle: 'Así se ve el proceso',
+				realLede: 'Casi todo empieza en una pizarra llena de tachones y pasa por un prototipo bastante feo. Estas fotos y pantallas son de talleres y proyectos distintos.',
+				wheelTitle: 'Siete razones por las que hacemos las cosas',
+				wheelLede: 'Toca la rueda y mira cómo un mismo objeto, en este caso un libro, le puede interesar a cada persona por una razón distinta.'
 			},
 			en: {
 				heroPlay: 'Design a system and test it',
-				playTitle: 'Design a system. Then see who is still there on day 90',
-				playLede: 'You have a budget for three pieces and sixty people looking for different things. On day 60 the prizes are switched off.',
-				labTitle: 'Feel the difference in one minute',
-				labLede: 'The same challenge with three kinds of feedback. At the end you compare your own results: what you learned from points and what you learned from information.',
+				playTitle: 'Will your design make it to day 90?',
+				playLede: 'You have sixty people looking for different things and a budget for three pieces. Choose well, because on day 60 we switch the prizes off.',
+				labTitle: 'One minute to try three kinds of feedback',
+				labLede: 'It is the same challenge three times. What changes is what the system tells you after each attempt, and at the end you compare how you did with each one.',
 				labMore: 'How the GFR model works',
-				realTitle: 'From the whiteboard to the table',
-				realLede: 'This is how a piece comes to life. Photos and screens from different workshops and projects.',
-				wheelTitle: 'Seven reasons to act, and none of them is earning points',
-				wheelLede: 'Touch the wheel. One and the same object, a book, can speak to any of the seven.'
+				realTitle: 'This is what the process looks like',
+				realLede: 'Almost everything starts on a whiteboard full of crossings-out and goes through a rather ugly prototype. These photos and screens come from different workshops and projects.',
+				wheelTitle: 'Seven reasons why we do things',
+				wheelLede: 'Touch the wheel and see how one object, a book in this case, can interest each person for a different reason.'
 			}
 		}[lang]
 	);
@@ -220,7 +220,7 @@
 <section class="section on-deep" id="guia">
 	<div class="container">
 		<h2>{guideIntro[lang].symptomTitle}</h2>
-		<p class="sym__lede">{lang === 'es' ? 'Escoge lo que más se parezca. Cada tema de la guía explica por qué ocurre, trae un ejercicio y una lista para revisar tu diseño.' : 'Pick the closest one. Each topic in the guide explains why it happens and brings an exercise and a list to review your design.'}</p>
+		<p class="sym__lede">{lang === 'es' ? 'Escoge lo que más se parezca a lo que ves. En cada tema te contamos por qué pasa, con un ejercicio para probarlo y una lista para revisar tu propio diseño.' : 'Pick the one closest to what you are seeing. In each topic we tell you why it happens, with an exercise to try it out and a list to review your own design.'}</p>
 		<ul class="sym">
 			{#each SYMPTOMS as s}
 				<li><a href={`/${lang}/framework/guide/${s}`}><GuideGlyph slug={s} /><strong>{guideMeta[s].symptom[lang]}</strong><span>{guide[lang][s].title}</span></a></li>
@@ -306,7 +306,7 @@
 			{/each}
 			<li class="domain domain--ask">
 				<h3 class="domain__name">{lang === 'es' ? '¿No encuentras el tuyo?' : 'Can’t find yours?'}</h3>
-				<p class="domain__desc">{lang === 'es' ? 'Cuéntame qué dejó de funcionar y vemos juntos dónde encaja.' : 'Tell me what stopped working and we will see together where it fits.'}</p>
+				<p class="domain__desc">{lang === 'es' ? 'Cuéntame de qué se trata y miramos juntos dónde encaja.' : 'Tell me what it is about and we will work out together where it fits.'}</p>
 				<a class="u-arrow" href={`/${lang}/contact`}>{lang === 'es' ? 'Escribirme' : 'Write to me'}</a>
 			</li>
 		</ul>
@@ -323,11 +323,11 @@
 				<p class="u-label u-label--ember">{lang === 'es' ? 'Juegos de aprendizaje' : 'Learning games'}</p>
 			</div>
 			<div class="split__main">
-				<h2>{lang === 'es' ? 'BEM también se aprende jugando' : 'BEM is also learned by playing'}</h2>
+				<h2>{lang === 'es' ? 'BEM también se aprende jugando' : 'You can also learn BEM by playing'}</h2>
 				<p class="u-lede">
 					{lang === 'es'
-						? 'Juegos de votación en vivo para clases, talleres y charlas, y un curso gamificado de siete misiones. Se juegan aquí mismo, con un código y un celular.'
-						: 'Live voting games for classes, workshops and talks, and a seven-mission gamified course. They are played right here, with a code and a phone.'}
+						? 'Tenemos juegos de votación en vivo para clases, talleres y charlas, y un curso gamificado de siete misiones. Se juegan aquí mismo, con un código y el celular de cada quien.'
+						: 'We have live voting games for classes, workshops and talks, and a gamified course with seven missions. You play them right here, with a code and your own phone.'}
 				</p>
 			</div>
 		</div>

@@ -46,40 +46,40 @@ export const cases: Record<'es' | 'en', CaseStudy[]> = {
 			domain: 'Eventos',
 			title: 'Un juego de realidad alternativa dentro de un congreso ajeno',
 			challenge:
-				'Posicionar a una escuela de negocios ante decanos y directores de programa, con un único bloque oficial de 3 horas dentro de un congreso de 3 días — y sin competir con la agenda del anfitrión.',
+				'Una escuela de negocios quería que la conocieran los decanos y directores de programa que iban a un congreso de tres días. Tenía un solo espacio oficial, de tres horas, y no podía competir con la agenda del anfitrión.',
 			approach:
-				'Una capa de misterio e investigación corriendo en paralelo al congreso. Siete roles, cada uno anclado a un driver distinto, para que perfiles de directivo muy diferentes encontraran su propia vía de entrada a la misma narrativa.',
+				'Armamos un misterio que corría en paralelo al congreso. Había siete roles, uno por cada driver, para que un decano muy analítico y otro que sólo quería conversar pudieran entrar a la misma historia por puertas distintas.',
 			insight:
-				'Cuando el tiempo oficial de contacto es mínimo, extender el bucle motivacional a los momentos no oficiales — pausas, pasillos — sostiene el enganche sin invadir la agenda de nadie.',
-			status: 'Diseñado y ejecutado. Dos iteraciones documentadas.',
+				'Si tienes muy poco tiempo oficial, las pausas y los pasillos son tuyos. Ahí siguió vivo el juego, sin quitarle un minuto a la agenda de nadie.',
+			status: 'Lo diseñamos y se jugó. Hicimos dos versiones.',
 			detail: {
 				context:
-					'Una escuela de negocios y sus aliados querían posicionarse como referentes en gamificación organizacional dentro de un congreso sectorial, y generar networking B2B de alto valor. El problema: el congreso era de otro, la agenda estaba llena, y sólo tenían un bloque oficial de tres horas dentro de un evento de tres días.',
+					'Una escuela de negocios y sus aliados querían que en el congreso del sector los vieran como los que más saben de gamificación organizacional, y de paso conocer a mucha gente. El problema es que el congreso era de otro, la agenda ya estaba llena y tenían un solo espacio de tres horas en tres días.',
 				audience:
-					'Directivos de escuelas de negocios — decanos, vicedecanos y directores de programa. Audiencia de alta autoridad, tiempo muy limitado y bajo apetito por dinámicas infantilizadas.',
+					'Decanos, vicedecanos y directores de programa de escuelas de negocios. Gente con mucha autoridad, muy poco tiempo y ninguna paciencia para que la pongan a hacer una ronda de aplausos.',
 				blocks: [
 					{
-						label: 'Restricciones que definieron el diseño',
+						label: 'Con qué limitaciones empezamos',
 						items: [
-							'Operar “por debajo” de una agenda ajena, sin interferir en sesiones de terceros.',
-							'Diferenciarse frente a otras escuelas presentes en el mismo congreso.',
-							'Evento internacional con limitaciones de viaje y logística, resuelto con un nivel de producción intermedio en lugar de infraestructura pesada.'
+							'El juego tenía que correr por debajo de una agenda ajena, sin interrumpir las sesiones de nadie.',
+							'Había otras escuelas en el mismo congreso, y la nuestra tenía que notarse.',
+							'Era un evento internacional, con límites de viaje y de logística, así que escogimos una producción intermedia en lugar de montar algo pesado.'
 						]
 					},
 					{
-						label: 'Arquitectura',
+						label: 'Lo que construimos',
 						items: [
-							'Meta-estructura de juego de realidad alternativa: una capa de misterio e investigación en paralelo a la agenda oficial, con metáforas organizacionales y cifrados.',
-							'Siete roles de participante, cada uno anclado a un driver distinto — de criptoarqueólogos a diplomáticos de la red — para que cada perfil de directivo encontrara su propia vía de enganche.',
-							'Bucle asíncrono fuera del bloque oficial: desclasificar expedientes narrativos resolviendo retos ligados a los patrocinadores, con feedback cualitativo (fragmentos de historia) en vez de barras de progreso numéricas.',
-							'Bucle inmersivo dentro del bloque de tres horas: co-creación en talleres progresivamente segmentados, con fallo no punitivo en cada iteración.'
+							'Un juego de realidad alternativa que corría en paralelo al congreso, con un misterio, mensajes cifrados y metáforas sobre las organizaciones.',
+							'Siete roles, uno por driver, que iban desde criptoarqueólogos hasta diplomáticos de la red, para que cada quien encontrara el suyo.',
+							'Fuera del espacio oficial, la gente desclasificaba expedientes resolviendo retos ligados a los patrocinadores. El avance se veía en los pedazos de la historia que iban descubriendo, sin barras de progreso.',
+							'En las tres horas oficiales hicimos talleres de cocreación en grupos cada vez más específicos, donde equivocarse servía para la siguiente ronda.'
 						]
 					},
 					{
-						label: 'La segunda iteración',
+						label: 'La segunda versión',
 						items: [
-							'Una revisión posterior simplificó el sistema original de puesto fijo y tres canales a un modelo más ligero: dos agentes de campo móviles, tarjetas de misión física y un árbol de progresión visual.',
-							'Redujo la fricción logística sin perder la narrativa ni los roles ligados a driver — un ejemplo documentado de cómo iterar un diseño BEM en producción sin rehacer su arquitectura motivacional.'
+							'La primera versión tenía un puesto fijo y tres canales, y operarla era muy pesado. La cambiamos por dos agentes que se movían por el congreso, tarjetas de misión en papel y un árbol donde se veía el progreso.',
+							'Quedó mucho más fácil de operar, y la historia y los siete roles siguieron intactos.'
 						]
 					}
 				]
@@ -90,33 +90,33 @@ export const cases: Record<'es' | 'en', CaseStudy[]> = {
 			domain: 'Eventos',
 			title: 'Convertir un evento de compliance en una expedición',
 			challenge:
-				'Un evento interno de varios días en una multinacional de bebidas, con formato tradicional de conferencias y fatiga evidente, que debía generar compromiso real con el legado y los valores de la compañía.',
+				'Una multinacional de bebidas tenía un evento interno de varios días, de esos con una conferencia detrás de otra, y a la gente ya se le notaba el cansancio. Querían que los asistentes conectaran de verdad con la historia y los valores de la compañía.',
 			approach:
-				'Una expedición arqueológica narrativa: cuatro Órdenes atadas a valores corporativos y drivers distintos, pasaporte físico con coleccionables, y cinco capítulos que cierran en una ceremonia colectiva.',
+				'Lo volvimos una expedición arqueológica. Los asistentes se repartieron en cuatro Órdenes, cada una ligada a un valor de la empresa y a un driver, con un pasaporte físico, coleccionables y cinco capítulos que terminaban en una ceremonia entre todos.',
 			insight:
-				'Un solo esquema narrativo fuerte con cuatro roles por driver permite que quien busca conexión humana y quien busca dominar la historia de marca se enganchen sin fragmentar el evento en actividades paralelas.',
-			status: 'Diseño completo documentado como GDD. Ejecutado en el evento real.',
+				'Con una sola historia bien armada y cuatro roles alcanzó para gente muy distinta. Quien quería conocer a otras personas y quien quería saberse toda la historia de la marca jugaron el mismo juego, sin partir el evento en actividades sueltas.',
+			status: 'Lo diseñamos completo y se jugó en el evento.',
 			detail: {
 				context:
-					'Un evento corporativo interno de varios días que tradicionalmente seguía el formato de compliance: agenda pesada de conferencias y asistencia pasiva. El encargo era convertirlo en una experiencia que registrara participación activa y aprendizaje real sobre la historia y los valores de la compañía.',
+					'La compañía hacía cada tanto un evento interno de varios días, con una agenda pesada de conferencias en la que la gente se sentaba a escuchar. Nos pidieron convertirlo en algo donde participaran de verdad y salieran conociendo la historia y los valores de la empresa.',
 				audience:
-					'Empleados y equipos internos de una multinacional de bebidas, reunidos en un formato presencial e híbrido de varios días.',
+					'Empleados de distintas áreas de una multinacional de bebidas, unos en el lugar y otros conectados.',
 				blocks: [
 					{
-						label: 'Arquitectura',
+						label: 'Lo que construimos',
 						items: [
-							'Género elegido: exploración arqueológica y aventura. Los participantes asumen el rol de agentes en una expedición de descubrimiento y protección del legado corporativo.',
-							'Cuatro “Órdenes” narrativas, cada una vinculada a un valor de la compañía y a un driver distinto.',
-							'Sobres confidenciales con pistas cifradas que exigían colaboración entre áreas para decodificarse.',
-							'Emblemas de validación entregados entre participantes tras completar retos conjuntos — el reconocimiento venía de pares, no del sistema.'
+							'Una aventura arqueológica, al estilo de Indiana Jones. Los participantes eran agentes de una expedición que tenía que encontrar y proteger el legado de la compañía.',
+							'Cuatro Órdenes, cada una con un valor de la compañía y un driver distinto.',
+							'Sobres confidenciales con pistas cifradas que sólo se podían resolver con gente de otras áreas.',
+							'Emblemas que los participantes se entregaban entre ellos después de superar un reto juntos, de manera que el reconocimiento venía de un compañero.'
 						]
 					},
 					{
-						label: 'Bucles',
+						label: 'Cómo se jugaba',
 						items: [
-							'Bucle corto: reto físico o digital → validación in situ → calcomanía de progreso.',
-							'Bucle largo: acumulación de coleccionables a lo largo de cinco capítulos narrativos alineados a los valores corporativos, culminando en un cierre ceremonial colectivo.',
-							'Sistema físico-digital: pasaporte impreso de registro, calcomanías categorizadas por tipo, y una aplicación web para desbloquear fragmentos narrativos.'
+							'Cada reto, físico o digital, se validaba ahí mismo y dejaba una calcomanía en el pasaporte.',
+							'Las calcomanías y los coleccionables se iban juntando durante cinco capítulos, hasta llegar a una ceremonia final con todo el grupo.',
+							'El pasaporte era impreso, las calcomanías venían por categorías y una aplicación web iba abriendo pedazos de la historia.'
 						]
 					}
 				]
@@ -127,36 +127,36 @@ export const cases: Record<'es' | 'en', CaseStudy[]> = {
 			domain: 'Marketing y Demanda',
 			title: 'Un plan de afiliados que no depende de la comisión',
 			challenge:
-				'Una plataforma de venta de boletos necesitaba un plan de afiliados para influenciadores sin caer en el modelo de comisión por venta, que ya estaba generando fatiga y desgastando la confianza de sus audiencias.',
+				'Una plataforma de venta de boletas para conciertos necesitaba un plan de afiliados para influenciadores. El modelo de comisión por venta ya los tenía cansados, y sus audiencias empezaban a desconfiar.',
 			approach:
-				'Los siete drivers mapeados a subarquetipos de afiliado, cada uno con metas y feedback propios: desde paneles limpios para el perfil estético hasta misiones de impacto social para quien se mueve por causa antes que por comisión.',
+				'Diseñamos un perfil de afiliado para cada uno de los siete drivers, con metas y feedback propios. A quien le importa la estética le tocó un panel limpio y bonito, y a quien se mueve por una causa, misiones de impacto social.',
 			insight:
-				'El mismo comportamiento visible puede nacer de motivaciones opuestas. Descomponer al afiliado “genérico” por driver cambió por completo qué tipo de feedback resultaba efectivo con cada uno.',
+				'Dos influenciadores pueden publicar exactamente lo mismo por razones opuestas. Cuando dejamos de hablar del «afiliado» en general y los separamos por driver, cambió todo el feedback que les habíamos diseñado.',
 			status:
-				'Brief de diseño completo con matriz driver por driver. Implementación del cliente pendiente.',
+				'Entregamos el diseño completo, driver por driver. Falta que el cliente lo implemente.',
 			detail: {
 				context:
-					'Una plataforma de venta de boletos de conciertos quería un plan de afiliados que evitara el modelo transaccional genérico de comisión por venta. Ese modelo ya estaba produciendo fatiga en los creadores y deteriorando la confianza de sus audiencias.',
+					'Una plataforma de venta de boletas para conciertos quería un plan de afiliados distinto a la típica comisión por venta. Los creadores ya estaban cansados de ese modelo, y sus seguidores empezaban a desconfiar de cada recomendación.',
 				audience:
-					'Influenciadores y creadores de contenido de tamaños de audiencia muy distintos, actuando como afiliados de venta.',
+					'Influenciadores y creadores de contenido con audiencias de tamaños muy distintos.',
 				blocks: [
 					{
-						label: 'Los siete drivers, mapeados a perfiles de afiliado',
+						label: 'Qué le dimos a cada tipo de afiliado',
 						items: [
-							'Hedonismo — paneles limpios y plantillas visuales personalizables.',
-							'Eficiencia — señales de comisión inmediata y tableros de conversión.',
-							'Vinculación — metas colaborativas entre afiliados y feedback social humano, no automatizado.',
-							'Maestría — retos calibrados y fallo interactivo con sugerencias, en vez de castigo por bajo desempeño.',
-							'Descubrimiento — acceso anticipado a información exclusiva y herramientas tipo sandbox.',
-							'Empoderamiento — clasificaciones segmentadas por nicho y desbloqueo de autonomía operativa: fijar descuentos propios, crear sub-redes.',
-							'Identidad — misiones de impacto social, apoyo a artistas locales y causas, para quien se mueve por propósito antes que por comisión.'
+							'Hedonismo: un panel limpio y plantillas que cada quien puede dejar a su gusto.',
+							'Eficiencia: ver la comisión al instante y un tablero con lo que está convirtiendo.',
+							'Vinculación: metas entre varios afiliados y mensajes escritos por personas.',
+							'Maestría: retos a su nivel y, cuando algo no sale, sugerencias para el siguiente intento.',
+							'Descubrimiento: información antes que nadie y herramientas para experimentar.',
+							'Empoderamiento: clasificaciones dentro de su propio nicho y más libertad a medida que avanza, como fijar sus descuentos o armar su propia red.',
+							'Identidad: misiones para apoyar a artistas locales y causas sociales, pensadas para quien necesita creer en lo que recomienda.'
 						]
 					},
 					{
-						label: 'La salvaguarda',
+						label: 'Lo que quisimos evitar',
 						items: [
-							'El brief incorporó explícitamente la Ley de Goodhart: si el sistema medía sólo volumen bruto de clics, el diseño incentivaría spam.',
-							'La mitigación fue combinar comisión directa con reputación y acceso exclusivo, para sostener comportamiento honesto en el tiempo en lugar de premiar el pico.'
+							'Si sólo contábamos clics, íbamos a recibir spam. Es la famosa Ley de Goodhart: cuando una medida se vuelve la meta, deja de servir como medida.',
+							'Por eso combinamos la comisión con reputación y acceso exclusivo, que se construyen con meses de recomendaciones honestas y se pierden con una semana de spam.'
 						]
 					}
 				]
@@ -170,40 +170,40 @@ export const cases: Record<'es' | 'en', CaseStudy[]> = {
 			domain: 'Events',
 			title: 'An alternate reality game inside someone else’s conference',
 			challenge:
-				'Position a business school in front of deans and programme directors, with a single official 3-hour slot inside a 3-day conference — without competing against the host’s agenda.',
+				'A business school wanted to be noticed by the deans and programme directors attending a three-day conference. It had one official slot of three hours, and it couldn’t compete with the host’s agenda.',
 			approach:
-				'A layer of mystery and investigation running parallel to the conference. Seven roles, each anchored to a different driver, so very different executive profiles could find their own way into the same narrative.',
+				'We put together a mystery that ran alongside the conference. There were seven roles, one for each driver, so that a very analytical dean and another who just wanted to chat could walk into the same story through different doors.',
 			insight:
-				'When official contact time is minimal, extending the motivational loop into unofficial moments — breaks, hallways — sustains engagement without invading anyone’s agenda.',
-			status: 'Designed and executed. Two documented iterations.',
+				'If you have very little official time, the breaks and the hallways are yours. That is where the game stayed alive, without taking a minute from anybody’s agenda.',
+			status: 'We designed it and it was played. We made two versions.',
 			detail: {
 				context:
-					'A business school and its partners wanted to position themselves as references in organisational gamification inside a sector conference, and generate high-value B2B networking. The problem: the conference was someone else’s, the agenda was full, and they had a single official three-hour block inside a three-day event.',
+					'A business school and its partners wanted people at their sector’s conference to see them as the ones who know most about gamification in organisations, and to meet a lot of people along the way. The trouble was that the conference belonged to someone else, the agenda was already full and they had a single three-hour slot in three days.',
 				audience:
-					'Business school executives — deans, vice-deans and programme directors. High-authority audience, very limited time and low appetite for infantilised activities.',
+					'Deans, vice-deans and programme directors from business schools. People with a lot of authority, very little time and no patience at all for being asked to do a clapping circle.',
 				blocks: [
 					{
-						label: 'Constraints that shaped the design',
+						label: 'The constraints we started with',
 						items: [
-							'Operate “underneath” someone else’s agenda, without interfering with third-party sessions.',
-							'Stand out against other schools present at the same conference.',
-							'International event with travel and logistics limits, solved with a mid-tier production level instead of heavy infrastructure.'
+							'The game had to run underneath someone else’s agenda, without interrupting anybody’s sessions.',
+							'There were other schools at the same conference, and ours had to be noticed.',
+							'It was an international event, with limits on travel and logistics, so we chose a mid-range production instead of building something heavy.'
 						]
 					},
 					{
-						label: 'Architecture',
+						label: 'What we built',
 						items: [
-							'Alternate reality game meta-structure: a layer of mystery and investigation parallel to the official agenda, using organisational metaphors and ciphers.',
-							'Seven participant roles, each anchored to a different driver — from crypto-archaeologists to network diplomats — so each executive profile found their own way in.',
-							'Asynchronous loop outside the official block: declassifying narrative files by solving sponsor-linked challenges, with qualitative feedback (story fragments) instead of numeric progress bars.',
-							'Immersive loop inside the three-hour block: co-creation in progressively segmented workshops, with non-punitive failure at each iteration.'
+							'An alternate reality game that ran alongside the conference, with a mystery, coded messages and metaphors about organisations.',
+							'Seven roles, one per driver, that went from crypto-archaeologists to network diplomats, so that everyone could find their own.',
+							'Outside the official slot, people declassified files by solving challenges linked to the sponsors. Progress showed in the pieces of the story they uncovered, with no progress bars.',
+							'In the three official hours we ran co-creation workshops in more and more specific groups, where getting it wrong was useful for the next round.'
 						]
 					},
 					{
-						label: 'The second iteration',
+						label: 'The second version',
 						items: [
-							'A later revision simplified the original fixed-booth, three-channel system into something lighter: two mobile field agents, physical mission cards and a visual progression tree.',
-							'It cut logistical friction without losing the narrative or the driver-bound roles — a documented example of iterating a BEM design in production without rebuilding its motivational architecture.'
+							'The first version had a fixed booth and three channels, and running it was hard work. We replaced it with two agents who moved around the conference, paper mission cards and a tree that showed progress.',
+							'It became much easier to run, and the story and the seven roles stayed as they were.'
 						]
 					}
 				]
@@ -214,33 +214,33 @@ export const cases: Record<'es' | 'en', CaseStudy[]> = {
 			domain: 'Events',
 			title: 'Turning a compliance event into an expedition',
 			challenge:
-				'A multi-day internal event at a beverage multinational, in traditional conference format with visible fatigue, that had to generate genuine commitment to the company’s legacy and values.',
+				'A beverage multinational had an internal event lasting several days, the kind with one talk after another, and people were visibly tired. They wanted attendees to really connect with the history and values of the company.',
 			approach:
-				'A narrative archaeological expedition: four Orders tied to corporate values and distinct drivers, a physical passport with collectibles, and five chapters closing in a collective ceremony.',
+				'We turned it into an archaeological expedition. Attendees were split into four Orders, each tied to a company value and to a driver, with a physical passport, collectibles and five chapters that ended in a ceremony with everyone together.',
 			insight:
-				'One strong narrative frame with four driver-bound roles let the person seeking human connection and the person seeking to master the brand story both engage, without splitting the event into disconnected parallel activities.',
-			status: 'Full design documented as a GDD. Executed at the real event.',
+				'One well-built story with four roles was enough for very different people. Those who wanted to meet others and those who wanted to know everything about the brand’s history played the same game, without splitting the event into loose activities.',
+			status: 'We designed all of it and it was played at the event.',
 			detail: {
 				context:
-					'A multi-day internal corporate event that traditionally ran in compliance format: heavy conference agenda and passive attendance. The brief was to turn it into an experience that registered active participation and real learning about the company’s history and values.',
+					'The company held an internal event lasting several days, with a heavy agenda of talks where people sat and listened. They asked us to turn it into something where people really took part and left knowing the history and values of the company.',
 				audience:
-					'Employees and internal teams of a beverage multinational, gathered in an on-site and hybrid multi-day format.',
+					'Employees from different areas of a beverage multinational, some on site and some connected.',
 				blocks: [
 					{
-						label: 'Architecture',
+						label: 'What we built',
 						items: [
-							'Genre chosen: archaeological exploration and adventure. Participants act as agents on an expedition to discover and protect the corporate legacy.',
-							'Four narrative “Orders”, each tied to a company value and a different driver.',
-							'Confidential envelopes with ciphered clues that required cross-area collaboration to decode.',
-							'Validation emblems handed between participants after completing joint challenges — recognition came from peers, not from the system.'
+							'An archaeological adventure, Indiana Jones style. Participants were agents on an expedition that had to find and protect the company’s legacy.',
+							'Four Orders, each with a company value and a different driver.',
+							'Confidential envelopes with coded clues that could only be solved with people from other areas.',
+							'Emblems that participants gave each other after beating a challenge together, so the recognition came from a colleague.'
 						]
 					},
 					{
-						label: 'Loops',
+						label: 'How it was played',
 						items: [
-							'Short loop: physical or digital challenge → on-site validation → progress sticker.',
-							'Long loop: accumulating collectibles across five narrative chapters aligned to corporate values, culminating in a collective closing ceremony.',
-							'Physical-digital system: printed registration passport, stickers categorised by type, and a web app to unlock narrative fragments.'
+							'Every challenge, physical or digital, was validated on the spot and left a sticker in the passport.',
+							'Stickers and collectibles added up over five chapters, all the way to a final ceremony with the whole group.',
+							'The passport was printed, the stickers came in categories and a web app opened up pieces of the story.'
 						]
 					}
 				]
@@ -251,35 +251,35 @@ export const cases: Record<'es' | 'en', CaseStudy[]> = {
 			domain: 'Marketing and Demand',
 			title: 'An affiliate plan that does not depend on commission',
 			challenge:
-				'A concert ticketing platform needed an affiliate plan for influencers without falling into the commission-per-sale model, which was already causing fatigue and eroding their audiences’ trust.',
+				'A concert ticketing platform needed an affiliate plan for influencers. The commission-per-sale model had already worn them out, and their audiences were starting to lose trust.',
 			approach:
-				'The seven drivers mapped to affiliate sub-archetypes, each with its own goals and feedback: from clean dashboards for the aesthetic profile to social-impact missions for those moved by cause before commission.',
+				'We designed an affiliate profile for each of the seven drivers, with its own goals and feedback. Those who care about aesthetics got a clean, good-looking dashboard, and those who are moved by a cause got social impact missions.',
 			insight:
-				'The same visible behaviour can come from opposite motivations. Breaking the “generic” affiliate down by driver completely changed what kind of feedback worked with each one.',
-			status: 'Complete design brief with a driver-by-driver matrix. Client implementation pending.',
+				'Two influencers can post exactly the same thing for opposite reasons. Once we stopped talking about “the affiliate” in general and separated them by driver, all the feedback we had designed for them changed.',
+			status: 'We delivered the full design, driver by driver. The client still has to implement it.',
 			detail: {
 				context:
-					'A concert ticketing platform wanted an affiliate plan that avoided the generic commission-per-sale model. That model was already producing creator fatigue and eroding their audiences’ trust.',
+					'A concert ticketing platform wanted an affiliate plan different from the usual commission per sale. Creators were already tired of that model, and their followers were starting to distrust every recommendation.',
 				audience:
-					'Influencers and content creators with very different audience sizes, acting as sales affiliates.',
+					'Influencers and content creators with audiences of very different sizes.',
 				blocks: [
 					{
-						label: 'The seven drivers, mapped to affiliate profiles',
+						label: 'What we gave each type of affiliate',
 						items: [
-							'Hedonism — clean dashboards and customisable visual templates.',
-							'Efficiency — immediate commission signals and conversion boards.',
-							'Relatedness — collaborative goals between affiliates and human, non-automated social feedback.',
-							'Mastery — calibrated challenges and interactive failure with suggestions, instead of punishment for low performance.',
-							'Discovery — early access to exclusive information and sandbox-style tools.',
-							'Empowerment — niche-segmented rankings and unlocking operational autonomy: setting own discounts, building sub-networks.',
-							'Identity — social-impact missions supporting local artists and causes, for those moved by purpose before commission.'
+							'Hedonism: a clean dashboard and templates everyone can adapt to their own taste.',
+							'Efficiency: seeing the commission instantly, and a board with what is converting.',
+							'Relatedness: goals shared by several affiliates and messages written by people.',
+							'Mastery: challenges at their level and, when something doesn’t work out, suggestions for the next attempt.',
+							'Discovery: information before anyone else and tools to experiment with.',
+							'Empowerment: rankings within their own niche and more freedom as they move forward, like setting their discounts or building their own network.',
+							'Identity: missions to support local artists and social causes, meant for people who need to believe in what they recommend.'
 						]
 					},
 					{
-						label: 'The safeguard',
+						label: 'What we wanted to avoid',
 						items: [
-							'The brief explicitly built in Goodhart’s Law: if the system measured only raw click volume, the design would incentivise spam.',
-							'The mitigation was combining direct commission with reputation and exclusive access, to sustain honest behaviour over time instead of rewarding the spike.'
+							'If we only counted clicks, we were going to get spam. It is the famous Goodhart’s Law: when a measure becomes the goal, it stops being a good measure.',
+							'That is why we combined commission with reputation and exclusive access, which take months of honest recommendations to build and one week of spam to lose.'
 						]
 					}
 				]

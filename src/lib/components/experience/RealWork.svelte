@@ -11,9 +11,9 @@
 			es: {
 				items: [
 					['Primero, una pizarra', 'Los siete motivos dibujados a mano, en una sesión de trabajo de 2019.', 'Pizarra con el heptágono de BEM dibujado a mano: identidad épica, empoderamiento, vinculación, hedonismo, eficiencia, maestría y descubrimiento'],
-					['Luego, un prototipo feo', 'Marcador sobre plástico. Se hace rápido y nadie sufre al tirarlo.', 'Fichas hexagonales blancas con pájaros, peces, barcos y casas dibujados con marcador'],
+					['Luego, un prototipo feo', 'Marcador sobre plástico. Se hace en un rato y a nadie le duele botarlo.', 'Fichas hexagonales blancas con pájaros, peces, barcos y casas dibujados con marcador'],
 					['Después, algo que se usa', 'Cada robot tiene su carácter, y la persona escoge con cuál correr.', 'Pantalla de una app: se escoge un robot entre varios, cada uno con su descripción'],
-					['Y al final, algo que se guarda', 'Cartas hechas para coleccionarse, no puntos que se borran.', 'Tres cartas ilustradas: una runa flotante, una brújula y un reloj de bolsillo']
+					['Y al final, algo que se guarda', 'Las cartas de un evento, hechas para que la gente las coleccionara.', 'Tres cartas ilustradas: una runa flotante, una brújula y un reloj de bolsillo']
 				],
 				pause: 'Pausar el video',
 				play: 'Reproducir el video'
@@ -23,7 +23,7 @@
 					['First, a whiteboard', 'The seven motives drawn by hand, in a 2019 working session.', 'Whiteboard with the BEM heptagon drawn by hand, its seven drivers labelled in Spanish'],
 					['Then, an ugly prototype', 'Marker on plastic. It is quick to make and nobody minds throwing it away.', 'White hexagonal tiles with birds, fish, boats and houses drawn in marker'],
 					['After that, something people use', 'Each robot has its own character, and the person picks which one to race.', 'App screen: choosing one robot among several, each with its own description'],
-					['And finally, something people keep', 'Cards made to be collected, not points that get wiped.', 'Three illustrated cards: a floating rune, a compass and a pocket watch']
+					['And finally, something people keep', 'Cards from an event, designed for people to collect.', 'Three illustrated cards: a floating rune, a compass and a pocket watch']
 				],
 				pause: 'Pause the video',
 				play: 'Play the video'

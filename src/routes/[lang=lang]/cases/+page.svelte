@@ -14,43 +14,43 @@
 			es: {
 				seoTitle: 'Casos de diseño de gamificación | Free to Play — BEM',
 				seoDesc:
-					'Tres proyectos reales de diseño de gamificación contados con su alcance honesto: eventos B2B, cultura corporativa y planes de afiliados.',
+					'Tres proyectos reales de diseño de gamificación: un misterio dentro de un congreso, un evento de empresa convertido en expedición y un plan de afiliados.',
 				keywords:
 					'casos de gamificación, casos de estudio engagement, gamificación eventos, gamificación corporativa, framework BEM',
 				eyebrow: 'Casos',
-				title: 'Tres proyectos, contados sin inflar',
-				lede: 'Casos anonimizados por acuerdo con los clientes. Cada uno dice hasta dónde llegó de verdad: qué se diseñó, qué se ejecutó y qué quedó pendiente.',
+				title: 'Tres proyectos y lo que aprendimos en cada uno',
+				lede: 'Un misterio que se jugó en los pasillos de un congreso, un evento de empresa convertido en expedición y un plan de afiliados para gente cansada de las comisiones. No nombramos a los clientes porque así lo acordamos con ellos.',
 				honesty:
-					'Aquí no vas a encontrar porcentajes de mejora. Estos proyectos no tuvieron medición publicable, y prefiero decirlo a inventar una cifra que suene bien. Lo que sí puedo mostrar es el razonamiento de diseño, que es lo que se contrata.',
+					'De estos proyectos no publicamos cifras de resultados. Lo que te mostramos es cómo los pensamos: con qué limitaciones empezamos, qué decidimos y hasta dónde llegó cada uno.',
 				clientsLabel: 'Equipos con los que he trabajado',
 				contextLabel: 'Contexto',
 				audienceLabel: 'Audiencia',
 				insightLabel: 'Lo que aprendimos',
-				statusLabel: 'Estado del proyecto',
-				ctaTitle: '¿Tu caso se parece a alguno?',
+				statusLabel: 'Hasta dónde llegó',
+				ctaTitle: '¿El tuyo se parece a alguno?',
 				ctaLede:
-					'Si reconociste tu situación en alguno de los tres, la conversación de diagnóstico es el siguiente paso lógico.',
+					'Cuéntame en qué se parece y en qué no. Hablamos 45 minutos y te digo por dónde empezaría yo.',
 				ctaButton: 'Agenda un diagnóstico'
 			},
 			en: {
 				seoTitle: 'Gamification design cases | Free to Play — BEM',
 				seoDesc:
-					'Three real gamification design projects told with their honest scope: B2B events, corporate culture and affiliate plans.',
+					'Three real gamification design projects: a mystery inside a conference, a corporate event turned into an expedition and an affiliate plan.',
 				keywords:
 					'gamification case studies, engagement case studies, event gamification, corporate gamification, BEM framework',
 				eyebrow: 'Cases',
-				title: 'Three projects, told without inflation',
-				lede: 'Cases anonymised by agreement with the clients. Each states how far it actually went: what was designed, what was executed and what remained pending.',
+				title: 'Three projects and what we learned from each',
+				lede: 'A mystery played out in the hallways of a conference, a company event turned into an expedition and an affiliate plan for people tired of commissions. We don’t name the clients because that is what we agreed with them.',
 				honesty:
-					'You will not find improvement percentages here. These projects had no publishable measurement, and I would rather say so than invent a figure that sounds good. What I can show is the design reasoning, which is what you are actually hiring.',
+					'We don’t publish result figures for these projects. What we show you is how we thought them through: the constraints we started with, what we decided and how far each one got.',
 				clientsLabel: 'Teams I have worked with',
 				contextLabel: 'Context',
 				audienceLabel: 'Audience',
 				insightLabel: 'What we learned',
-				statusLabel: 'Project status',
-				ctaTitle: 'Does your case look like any of these?',
+				statusLabel: 'How far it got',
+				ctaTitle: 'Does yours look like any of these?',
 				ctaLede:
-					'If you recognised your situation in one of the three, the diagnosis conversation is the logical next step.',
+					'Tell me what is similar and what isn’t. We talk for 45 minutes and I tell you where I would start.',
 				ctaButton: 'Book a diagnosis'
 			}
 		}[lang]

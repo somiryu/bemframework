@@ -3,417 +3,416 @@ import type { DomainPage, DomainSlug } from './types';
 
 export const domainEn: Record<DomainSlug, DomainPage> = {
 	'producto-saas': {
-		title: 'How do you gamify a digital product?',
-		desc: 'The BEM method for apps and SaaS: rhythms of use, points that signal real actions, and loops that end where the person’s work ends.',
+		title: 'How do you gamify an app or a SaaS without making it a chore?',
+		desc: 'How we gamify digital products with BEM: how often people need you, which actions are worth pointing out and why a daily streak isn’t for everyone.',
 		answer:
-			'First look at how often people need the product. One used at work, one used daily and one opened twice a month call for different designs. The system accompanies actions that already exist, makes progress visible and doesn’t invent visits nobody needs.',
+			'The first thing we ask is how often people need your product. Duolingo can ask you to come in every day because that is how you learn a language, but if a tax app did the same you would delete it. Once we are clear on that rhythm, we look for the actions that already help the person and design the progress around them.',
 		choice: {
-			title: 'How often do people need your product?',
-			intro: 'Pick the closest case. The recommendation changes quite a bit from one to another.',
+			title: 'How often do people need you?',
+			intro: 'Pick the one closest to your product, because what we recommend changes quite a bit from one to the next.',
 			options: [
 				{
-					label: 'While doing their job',
-					head: 'Follow the work cycle',
-					text: 'This is a CRM or a code editor. People open it when there is a sale, a bug or a delivery, and progress should be measured in those units.',
-					do: ['Measure by finished task, not by day logged in', 'Show which feature would have saved steps in the task they just closed', 'Leave daily streaks out: weekends exist too'],
+					label: 'While they do their job',
+					head: 'Follow the rhythm of the work',
+					text: 'This is what happens with a CRM or a code editor. People come in because they have a sale to close or a bug to fix, so progress should be counted in sales and bugs, which is how they already count their day.',
+					do: ['Celebrate the finished task and forget about days connected', 'When they close a task, show them the feature that would have saved them some steps', 'Leave daily streaks out, people do have weekends'],
 					topic: 'loops'
 				},
 				{
-					label: 'A little every day',
-					head: 'Look after the return',
-					text: 'This is languages or exercise. Consistency does produce the result, so it makes sense to signal it, as long as every visit teaches or solves something.',
-					do: ['Short sessions with a clear ending', 'Signal that someone came back in time to review, as well as that they came back', 'Forgive an absence without erasing what was built'],
+					label: 'A while every day',
+					head: 'Make it worth coming back',
+					text: 'This is the case with languages or exercise, where consistency does do the work. A streak makes sense here, as long as each visit leaves something behind and missing one day doesn’t feel like losing everything.',
+					do: ['Design short sessions that end at some point', 'Tell them if they came back in time to review, which says more than telling them they came back', 'If they miss a day, let them carry on from where they were'],
 					topic: 'feedback'
 				},
 				{
-					label: 'Now and then, to get something done',
-					head: 'Solve it all in one session',
-					text: 'This is a booking or some paperwork. The best visit is a short one. Here play helps people decide and see how much is left, rather than return tomorrow.',
-					do: ['Show progress within the same visit', 'Cut the options down to those people can compare', 'Don’t ask for a habit that serves nobody'],
+					label: 'Now and then, to sort something out',
+					head: 'Let them finish quickly',
+					text: 'Nobody wants to spend the afternoon booking a hotel. The best visit is the shortest one, and game design helps people know how much is left and decide without going round in circles.',
+					do: ['Show how much is left within the same visit', 'Offer only options that can be compared with each other', 'Resist the temptation to ask them to come back tomorrow'],
 					topic: 'goals'
 				},
 				{
 					label: 'Now and then, to create',
-					head: 'Invite discovery',
-					text: 'This is a shared whiteboard or a video editor. Between one use and the next people forget what they knew. The system can give them that ground back and open something new.',
-					do: ['Offer a starting point based on the last thing they did', 'Show one new possibility per session', 'Let them see what others built with the same tools'],
+					head: 'Give them somewhere to pick up',
+					text: 'If you haven’t opened your Civilization save in months, the hardest part is remembering what you were up to. The same goes for a video editor or a collaborative whiteboard, and it helps a lot when the system gets you your bearings and shows you something you haven’t tried yet.',
+					do: ['Offer a starting point based on the last thing they did', 'Show one new possibility in each session', 'Let them see what other people made with the same tools'],
 					topic: 'onboarding'
 				}
 			]
 		},
-		phasesTitle: 'What steps does the design follow?',
+		phasesTitle: 'This is how we work on a digital product',
 		phases: [
-			{ name: 'Classify the use', text: 'The product’s real rhythm is defined with usage data, before proposing any mechanic.' },
-			{ name: 'Check what can be signalled', text: 'Points for repetition only work for actions that already exist and that someone would do anyway. Never for helping another person.' },
-			{ name: 'Choose the unit', text: 'Session, day or task. If the unit doesn’t match the rhythm of use, the system pays for something the product doesn’t need.' },
-			{ name: 'Tie points to the journey', text: 'Each point marks progress the person understands. In learning, reviewing on time is worth more than piling up minutes.' },
-			{ name: 'Design the usage loop', text: 'Less information per screen and more meaningful interactions. Every alert brings something the person wanted to know.' }
+			{ name: 'We look at how it is used today', text: 'Before proposing a single mechanic we go through the data to find out how often people come in and what for. Sometimes the team believes it has a daily product and the data tells another story.' },
+			{ name: 'We look for what is worth pointing out', text: 'Points for repetition work with things people would do anyway. We avoid them for help between users, because a favour paid with five points starts to feel like paperwork.' },
+			{ name: 'We choose the unit', text: 'It can be the session, the day or the finished task. If we choose badly, the system ends up celebrating something that is no use to anyone.' },
+			{ name: 'We give each point a meaning', text: 'People should be able to say why they earned it. In a learning app, for example, reviewing just before you forget is worth more than piling up minutes.' },
+			{ name: 'We put the whole loop together', text: 'We put less information on each screen and more things to do. And when the product interrupts someone with a notification, it should be to tell them something they wanted to know.' }
 		],
 		avoid: [
-			{ term: 'The compulsory streak', text: 'It suits a daily product. In an occasional one it punishes the people who use it well.' },
-			{ term: 'The empty notification', text: 'It brings people back with nothing to show them. Each one spends a little trust.' },
-			{ term: 'Points on their own', text: 'They signal repetition but don’t explain what for. They need a goal and something to do with what was earned.' }
+			{ term: 'The streak for everyone', text: 'It works in a daily product. In one you need twice a month, it tells off precisely the person who is using it well.' },
+			{ term: 'The “we miss you” message', text: 'People open the app because the phone buzzed and find nothing new. By the third time they mute the notifications, including the ones they did care about.' },
+			{ term: 'Points that lead nowhere', text: 'A number goes up and nobody knows what for. There has to be a goal they bring you closer to, or something you can do with them.' }
 		],
 		faq: [
-			{ q: 'Should people get a prize for logging in every day?', a: 'Only if logging in daily produces the result they are after. In a language product it usually does. In an invoicing product, the daily visit helps nobody and the number ends up misleading the team.' },
-			{ q: 'Can you give points for helping other users?', a: 'BEM advises against it. People who help do it to feel useful or to belong. A small payment can turn that gesture into a chore. It is better to show who the help was useful to.' },
-			{ q: 'Where do you start if the product is already on the market?', a: 'With the usage data. It shows whether people get lost on arrival, after achieving something or when they stop needing it. Those are three different problems, and design only fixes the first two.' }
+			{ q: 'Should I give people something for coming in every day?', a: 'Only if coming in every day is good for them. In a language app it usually is. In an invoicing app you will get more visits and the same number of invoices, and the team will think the product got better.' },
+			{ q: 'Can I give points to users who help others?', a: 'We recommend you don’t. People who answer questions in a community do it because they like feeling useful or because they care about that group, and putting a price on it can damage exactly that. We would rather tell them who their answer helped.' },
+			{ q: 'My product is already on the market, where do I start?', a: 'By looking at the moment people leave. They may get lost on the way in, leave after achieving something or simply not need you any more. The first two can be worked on with design, and the third is a conversation about the product.' }
 		]
 	},
 	rrhh: {
-		title: 'How do you gamify company culture without surveillance?',
-		desc: 'The BEM method for HR: who leads, what is voluntary, when to compare areas and how to keep a dashboard from becoming a whip.',
+		title: 'How do you gamify company culture without people feeling watched?',
+		desc: 'How we work with human resources: what part leaders play, what we leave voluntary, when we compare areas and how to stop a dashboard from scaring people.',
 		answer:
-			'Start with who leads and what people get to decide. A board that shows performance without offering choices is felt as surveillance. BEM proposes voluntary participation by default, goals each area recognises as its own, comparisons between similar teams, and short pilots with measures agreed before they begin.',
+			'We start with the leaders and with what people get to decide. A dashboard showing who is behind, in an office where nobody can change the way they work, feels like a camera. That is why we suggest that taking part is voluntary, that each area recognises the goals as its own and that everything starts with a short trial where we have already agreed what we are going to look at.',
 		choice: {
-			title: 'What role will leaders play?',
-			intro: 'This is the decision that weighs most. The more compulsory the programme, the more visible the leaders’ participation has to be.',
+			title: 'What are the leaders going to do?',
+			intro: 'In a World of Warcraft guild, whoever leads the raid fights alongside everyone else. In companies that isn’t always so, and it is what changes the design the most.',
 			options: [
 				{
 					label: 'They run the game',
-					head: 'Leaders facilitate and adjust',
-					text: 'It works when managers know the work up close. They propose challenges, read what is happening and correct the system with their team.',
-					do: ['Teach leaders to run it before the launch', 'Give them room to change challenges without asking permission', 'Keep their game role apart from the annual review'],
+					head: 'Prepare them and give them room',
+					text: 'This is the best scenario, and it needs managers who know their team’s work up close. They do something similar to a game master: they set challenges, watch how people react and adjust as they go.',
+					do: ['Teach them to run the game before the launch', 'Let them change a challenge without asking anyone’s permission', 'Keep this well away from the annual review'],
 					topic: 'ai-adoption'
 				},
 				{
 					label: 'They play with their area',
-					head: 'Leaders take on goals of their own',
-					text: 'The team sees that the rule is for everyone. The leader’s goal is a different one, and it is in plain sight.',
-					do: ['Publish the leaders’ goals first', 'Choose goals that depend on them, such as removing an obstacle', 'Show it when they miss them too'],
+					head: 'Show their goals first',
+					text: 'When the team sees that the boss has a goal too, and that it isn’t easy for them either, the programme stops feeling like something done to the people at the bottom.',
+					do: ['Publish the leaders’ goals before anyone else’s', 'Choose things that depend on them, like removing an obstacle', 'Say so when they don’t meet them, too'],
 					topic: 'goals'
 				},
 				{
 					label: 'They support from outside',
-					head: 'Expect lower adoption',
-					text: 'They appear at the launch and at the awards. People notice and adjust their effort. It can work for something short and light.',
-					do: ['Reduce the scope of the first pilot', 'Ask for at least one visible decision, such as freeing up time', 'Don’t measure as if the commitment were complete'],
+					head: 'Start with something small',
+					text: 'They appear in the launch photo and come back for the awards. People notice, and put about the same effort into the programme. You can still do something short and light that works well.',
+					do: ['Reduce the scope of the first trial', 'Ask them for one decision people can notice, like freeing up two hours a week', 'Adjust what you expect to that level of commitment'],
 					topic: 'metrics'
 				},
 				{
 					label: 'They don’t take part',
-					head: 'Only if it is individual and optional',
-					text: 'A compulsory programme without leaders says the problem belongs to everyone else. A personal, voluntary challenge can live without them.',
-					do: ['Keep it entirely voluntary', 'Avoid boards between areas', 'Show progress only to each person'],
+					head: 'Make it individual and optional',
+					text: 'If the programme is compulsory and the leaders are nowhere to be seen, the message is that everyone else is the problem. A personal challenge that people take on if they want to can live without them.',
+					do: ['Make it truly voluntary', 'Forget about rankings between areas', 'Show progress only to each person'],
 					topic: 'competition'
 				}
 			]
 		},
-		phasesTitle: 'What steps does the design follow?',
+		phasesTitle: 'This is how we work with human resources',
 		phases: [
-			{ name: 'Agree on sponsorship', text: 'Who leads, how much they take part and what they will do differently. Without that answer no mechanic gets drawn.' },
-			{ name: 'Tidy goals and dashboards', text: 'A clear board is a minimum condition: it informs and prevents doubt. It doesn’t motivate on its own, and it shouldn’t treat adults like children.' },
-			{ name: 'Give choices worth having', text: 'People exchange what they earn for autonomy: choosing a shift, a project or a training topic. There is enough for many, and not just for first place.' },
-			{ name: 'Decide how people are compared', text: 'Collaboration within the area and friendly competition between comparable areas. A team of five doesn’t compete with one of fifty.' },
-			{ name: 'Test in short cycles', text: 'Measures are agreed before starting. So is who decides whether the pilot continues, changes or closes.' }
+			{ name: 'We talk to whoever leads', text: 'We want to know how much they are going to take part and what they will do differently. If nobody can answer that, it is still too early to draw any mechanics.' },
+			{ name: 'We tidy up goals and dashboards', text: 'A good dashboard clears up doubts, and for many teams that is already a huge improvement. That said, it doesn’t motivate anyone by itself, and it has to avoid treating adults like primary school children.' },
+			{ name: 'We offer options worth having', text: 'What people earn can be exchanged for autonomy: choosing a shift, a project or a training topic. We try to make it stretch to many people so that first place doesn’t take it all.' },
+			{ name: 'We decide whether there is competition', text: 'Within an area we prefer people to collaborate, a bit like in Pandemic, where everybody wins or nobody does. Areas can compete if they are similar, because a team of five against one of fifty is no fun at all.' },
+			{ name: 'We try it with a small group', text: 'Before starting we write down what we are going to look at and who decides whether the trial continues, changes or closes.' }
 		],
 		avoid: [
-			{ term: 'The electronic whip', text: 'A screen that points out the slowest in public. It can raise speed, and fear along with it.' },
-			{ term: 'Prizes for activity', text: 'Counting logins, clicks or queries. People produce more clicks and the work stays the same.' },
-			{ term: 'The prize for three', text: 'By the second week everyone knows who will win. The rest stop playing.' }
+			{ term: 'The electronic whip', text: 'It is the screen that shows the slowest people in public. Speed may go up, but people start working in fear.' },
+			{ term: 'Counting clicks', text: 'If you measure logins and queries, you will get more logins and more queries. The work will stay more or less where it was.' },
+			{ term: 'The prize for three', text: 'By the second week everyone knows who is going to win, and the rest get on with their lives.' }
 		],
 		faq: [
-			{ q: 'Should participation be compulsory?', a: 'By default, no. The exception is a tool everyone has to use to do their job. In that case the system supports the learning, doesn’t punish those who go slower and isn’t used for surveillance.' },
-			{ q: 'Is a leaderboard between areas useful?', a: 'It is when the areas are similar in size and type of work, and when what is compared is this week’s achievement. If one always wins, the board stops informing and is better replaced by shared goals.' },
-			{ q: 'How long should a pilot last?', a: 'There is no standard length. It depends on how long the behaviour you care about takes to show. What does get fixed beforehand is what will be looked at, by which criteria and who decides the next step.' }
+			{ q: 'Should taking part be compulsory?', a: 'In general, no. The exception is a tool everyone has to use for their work, like a new system. There the game helps people learn it, and you have to make sure it isn’t used to watch them or to punish whoever is slower.' },
+			{ q: 'Is a ranking between areas any use?', a: 'It can be, if the areas are similar in size and type of work, and if you compare this week rather than the running total for the year. When the same one always wins, it is time to replace it with a shared goal.' },
+			{ q: 'How long should a pilot last?', a: 'It depends on how long it takes for what you want to see to show up. A change in the way people greet each other is noticeable in days, and one in the way they give feedback can take months. What we do define beforehand is what we are going to look at and who decides afterwards.' }
 		]
 	},
 	formacion: {
-		title: 'How do you gamify a course so that people learn to do things?',
-		desc: 'The BEM method for courses and training: check the platform first, separate compulsory from voluntary and design sessions where people practise.',
+		title: 'How do you gamify a course so that people actually learn?',
+		desc: 'How we design gamified courses with BEM: what to check in your platform, what to leave optional, how much failure to allow and why the game shouldn’t touch the grade.',
 		answer:
-			'A BEM course is organised around what the person should be able to do by the end. First you check what the platform allows. Then you separate compulsory from voluntary, build sessions where people try, fail and correct, and assess with signals that explain their progress.',
-		status: 'This methodology is under construction. It grew out of a course for teachers that has already run with real participants. That shows it can be put into practice, not that it works better than another, and its newest steps haven’t been tested together yet.',
+			'To gamify a course with BEM we start from what your student should be able to do by the end, and from what they would have to practise (and fail at) to get there. The missions, the challenges and the story of the course come out of that. Points and badges, which are usually the first thing we get asked for, we leave for last, if they turn out to be needed at all.',
 		choice: {
-			title: 'What does your platform allow?',
-			intro: 'The platform decides which practices are possible. Pick the limitation that weighs most on you.',
+			title: 'Let’s start with your platform',
+			intro: 'Moodle, Canvas or whatever your institution uses decides a good part of what you will be able to design. Do any of these sound familiar?',
 			options: [
 				{
-					label: 'No second attempts',
-					head: 'Create a place where mistakes are free',
-					text: 'If every attempt counts towards the grade, nobody tries anything risky. Practice needs a space apart from assessment.',
-					do: ['Open an ungraded rehearsal before each submission', 'Give a hint after the mistake and let people return', 'Grade the final version, not the average of the attempts'],
+					label: 'There is only one attempt',
+					head: 'Open a space for getting it wrong',
+					text: 'In Celeste you die hundreds of times and you are back on the same screen in a second, which is why you dare to jump. If every attempt in your course counts towards the grade, your students will always pick the safe path.',
+					do: ['Add an ungraded rehearsal before each submission', 'When someone fails, give them a hint and let them back in', 'Grade the last version instead of averaging the attempts'],
 					topic: 'failure'
 				},
 				{
 					label: 'Everyone sees the same',
-					head: 'Put the decision in the activity',
-					text: 'Without different paths, content is read in a line. The decision can live in a case, a role or separate material.',
-					do: ['Present cases with two defensible ways out', 'Ask people to choose before you explain', 'Build outside the platform only what the practice demands'],
+					head: 'Put the decisions inside the activity',
+					text: 'When the platform doesn’t allow different paths, the course ends up looking like a very long slide deck with a quiz at the end. But the decision can live in the case you give them or in the role each person gets, and a PDF is enough for that.',
+					do: ['Set cases with two ways out that can both be defended', 'Ask them to choose before you explain the theory', 'If you need a simulator, build it outside and link to it'],
 					topic: 'learning'
 				},
 				{
-					label: 'It forgets what I did',
-					head: 'Make the journey visible',
-					text: 'If every week starts from zero, there is no sense of progress. A product that grows throughout the course can hold that memory.',
-					do: ['Define something the person builds from start to finish', 'Each unit adds a piece to it', 'Go back to the first version at the end'],
+					label: 'Every week starts from zero',
+					head: 'Have them build something that grows',
+					text: 'One of the joys of a role-playing game is opening your character sheet and seeing how much has changed since the first session. A project that gets something new every week does the same job, even if the platform doesn’t remember a thing.',
+					do: ['Choose a product that starts in week one and is handed in on the last', 'Make each unit add a piece to it', 'At the end, ask them to look at their first version again'],
 					topic: 'loops'
 				},
 				{
 					label: 'Nobody sees others’ work',
-					head: 'Open a workshop space',
-					text: 'Seeing how someone else solved the same thing teaches and keeps people company. Many platforms already include a tool for this, and hardly anyone uses it.',
-					do: ['Publish solutions after people try, not before', 'Ask for one useful remark on someone else’s solution', 'Gather common mistakes without naming anyone'],
+					head: 'Open a workshop',
+					text: 'A lot of what you learn designing games comes from seeing how someone else solved the same problem. Check your platform, because it probably has a workshop or peer review tool sitting there unused.',
+					do: ['Show the solutions once they have had a go', 'Ask for one useful comment on someone else’s work', 'Collect the most common mistakes and bring them to class without saying whose they are'],
 					topic: 'feedback'
 				}
 			]
 		},
-		phasesTitle: 'What steps does the design propose?',
+		phasesTitle: 'This is how we design a course',
 		phases: [
-			{ name: 'Check the platform', text: 'Six questions: whether it branches, remembers, unlocks by time and action, records how confident people are, allows retries and shows other people’s work.' },
-			{ name: 'Turn the syllabus into goals', text: 'A story that ties the course together, compulsory main goals and secondary goals that are always voluntary. The difference shows on screen.' },
-			{ name: 'Build the world', text: 'The course’s concepts become places, characters or forces with a conflict of their own.' },
-			{ name: 'Raise the difficulty', text: 'People come in with short, low-risk exercises. Decisions that depend on one another come later, and help is withdrawn little by little.' },
-			{ name: 'Design the session', text: 'Hook, tension, discovery, integration and close. The explanation arrives when the person already needs it.' },
-			{ name: 'Assess with signals', text: 'The grade comes from the usual rubric and the game doesn’t touch it. Beside it go measures the person can use to improve.' },
-			{ name: 'Check the emotion', text: 'You check what someone feels when they get it right, when they fail and when they return. One message doesn’t serve all three.' }
+			{ name: 'We check the platform', text: 'Before promising anything we find out what it can take: whether it allows different paths, remembers what each person did, lets you retry, opens content based on what you have already done, can ask how sure you are of an answer and lets you see other people’s work.' },
+			{ name: 'We turn the syllabus into missions', text: 'The goals of the course become the main missions, the ones you need in order to pass. The side missions are truly optional and, as in any RPG, the screen tells you which is which.' },
+			{ name: 'We build a world around the content', text: 'Concepts become places, characters or forces that want different things. In an ethics course, for instance, each school of thought could be a faction trying to win you over.' },
+			{ name: 'We raise the difficulty bit by bit', text: 'Portal teaches you with very simple rooms and, before you notice, you are solving things that would have looked impossible at the start. We look for that same curve, with short exercises first, chained decisions later and less and less help.' },
+			{ name: 'We design each session', text: 'We open with a problem that hooks people and let the tension build. Theory comes in when the group already needs it, and the close is there to tie together what happened.' },
+			{ name: 'We define how it is assessed', text: 'The grade comes from the rubric you already have. Separately, each student gets information that helps them see what to improve before the next submission.' },
+			{ name: 'We play it in different shoes', text: 'We go through the course as someone who is winning, as someone who has just failed and as someone who vanished for two weeks. Each of them needs to hear something different.' }
 		],
 		avoid: [
-			{ term: 'The varnish', text: 'The same class with points on top. People still listen, and now they count as well.' },
-			{ term: 'The false optional', text: 'A “voluntary” activity that ends up deciding the grade. People find out once and trust doesn’t return.' },
-			{ term: 'Mechanics before the platform', text: 'You promise an experience the institution’s system can’t sustain.' }
+			{ term: 'Adding points to the same old class', text: 'The student is still sitting there listening, just as before, and now has to keep score as well.' },
+			{ term: 'The optional part that wasn’t optional', text: 'You say the activity is voluntary, but nobody gets top marks without it. They find out very quickly, and it takes a long time for them to believe you again.' },
+			{ term: 'Designing without looking at the platform', text: 'You promise a course with paths, decisions and consequences, and two weeks later someone discovers that the institution’s system allows none of it.' }
 		],
 		faq: [
-			{ q: 'Do we need to change platform?', a: 'Hardly ever. Many institutional platforms already allow different paths, retries and visible work. Check that first and build outside only what the practice needs, such as a simulator with live calculations.' },
-			{ q: 'How is it different from a webinar?', a: 'In the goal and the time. A webinar wants someone to discover something in one session. A course wants them to be able to do something they couldn’t before, and that takes repeated practice over weeks.' },
-			{ q: 'Should voluntary activities give extra marks?', a: 'No: in a BEM course the game never gives or takes away marks. It is better if they open something, such as a harder case, a conversation or some material. If they carry marks, they stop being voluntary for anyone worried about their average.' },
-			{ q: 'What if the institution requires a rubric and a number?', a: 'Both stay as they are. Each criterion in the rubric becomes a marker with its own name, without touching its weight, and the grade is handed over with the profile by criterion. That way two people with the same number know what each of them needs to practise.' },
-			{ q: 'How many mistakes are normal in a course?', a: 'No percentage works for everyone. It depends on the type of competence and on the group: you run an ungraded diagnostic, declare how much failure you expect at each stage and tell the students.' }
+			{ q: 'Do I need to change platform?', a: 'Hardly ever. Many institutional platforms already let you unlock content by conditions, allow retries and show work between classmates, so first we get the most out of what is there. We build something outside when the practice asks for it, for example a simulator with live calculations.' },
+			{ q: 'How is it different from a webinar?', a: 'In a webinar you have an hour for someone to discover something and want to know more. In a course you have weeks for them to learn to do something they couldn’t do before, and that has to be practised several times, a little harder each time. That is why the mechanics of one rarely work for the other.' },
+			{ q: 'Can optional missions give extra marks?', a: 'We don’t do it. As soon as a mission adds to the grade, anyone worried about their average feels they have to do it. It works better for us when it opens something: a harder case, a conversation with the teacher or material the others haven’t seen.' },
+			{ q: 'What if my institution requires a rubric and a grade?', a: 'We use them as they are, with their criteria and their weights. What changes is that each criterion is shown to the student as a separate score, so that besides the final number they can see what is going well and what they need to practise.' },
+			{ q: 'How many mistakes are normal in a course?', a: 'It depends on what you are teaching and on the group. Someone learning to work out drug doses has to finish almost without failing, while someone learning to diagnose will always get it wrong now and then. We run an ungraded diagnostic and use the result to tell the group how much failure we expect at each stage.' }
 		]
 	},
 	eventos: {
-		title: 'How do you gamify an event without getting in the way of the agenda?',
-		desc: 'The BEM method for conferences, fairs, launches and team building: four game structures, five moments and a team that runs it live.',
+		title: 'How do you gamify an event without fighting the agenda?',
+		desc: 'How we design games for conferences, trade fairs, launches and team building: which structure suits each event, how to run it live and what is left a week later.',
 		answer:
-			'The game is built on the agenda, not beside it. You define which behaviour matters at each moment, choose a structure for the type of event and design from the invitation to what happens a week later. The rules make sense within a minute, and someone holds them up in the room.',
+			'We design the game on top of the agenda you already have. We look at what people should be doing at each moment (meeting each other, asking questions, resting) and choose a structure according to the type of event. The rules have to be clear within a minute, because nobody is going to read a manual with a coffee in their hand, and there is always someone from the team in the room to help.',
 		choice: {
 			title: 'What kind of event is it?',
-			intro: 'The structure of the game depends on how long it lasts and how people move.',
+			intro: 'To choose the structure we look mostly at how long it lasts and how people move around.',
 			options: [
 				{
 					label: 'Several days',
-					head: 'A mystery running in parallel',
-					text: 'The intrigue lives in breaks and corridors. Those who want to can follow it; those who don’t attend the whole event without missing anything.',
-					do: ['Leave clues that take two people to solve', 'One finding per day, with a shared ending', 'Nothing in the mystery is required for a talk'],
+					head: 'A mystery in the hallways',
+					text: 'The intrigue lives in the breaks, the queues and the hallways. Those who want to can follow it, and those who only came for the talks don’t miss a thing.',
+					do: ['Leave clues that take two people who don’t know each other to solve', 'Plan one discovery a day and an ending for everyone', 'Make sure no talk depends on having played'],
 					topic: 'goals'
 				},
 				{
 					label: 'A closed group',
 					head: 'An adventure in chapters',
-					text: 'It works for team building and internal days. Everyone moves through the same story, and each chapter tests something the team wants to practise.',
-					do: ['Three or four chapters with a clear change between them', 'Roles that need each other', 'A close where the group tells what happened'],
+					text: 'It works for team building and internal days, and it feels a lot like a game of Dungeons & Dragons: everyone lives the same story, and in each chapter the team practises something it was missing.',
+					do: ['Three or four chapters are enough, if something changes in each one', 'Hand out roles that need each other', 'Save time at the end for the group to talk about what happened'],
 					topic: 'learning'
 				},
 				{
-					label: 'Sales or a launch',
+					label: 'Sales or launch',
 					head: 'A short tournament',
-					text: 'There is energy, little time and people who like to measure themselves. Teams should have a chance to win until the end.',
-					do: ['Short rounds with evenly matched teams', 'A last round that can still change the result', 'Some recognition that doesn’t depend on the score'],
+					text: 'There is energy, little time and a lot of people who love to win. Think of Mario Kart, where whoever is last on the final straight still believes something could happen.',
+					do: ['Run short rounds with evenly matched teams', 'Let the last round still change the result', 'Add a recognition that doesn’t depend on the score'],
 					topic: 'competition'
 				},
 				{
-					label: 'A fair or exhibition',
+					label: 'Fair or exhibition',
 					head: 'An open world',
-					text: 'People come and go as they like. The game helps them choose what to see and find what they weren’t looking for.',
-					do: ['A passport always in sight, on paper or on the phone', 'Challenges you can start at any point', 'Stations that ask for a conversation, not a scan'],
+					text: 'People come in, go out and get distracted, like in Zelda when you were heading for the castle and ended up cooking. The game can help them choose what to see and stumble upon something they weren’t looking for.',
+					do: ['Give them a passport they can always see, on paper or on the phone', 'Set challenges that can be started at any point', 'At the stations, ask for a conversation instead of a scan'],
 					topic: 'points'
 				}
 			]
 		},
-		phasesTitle: 'What steps does the design follow?',
+		phasesTitle: 'This is how we design an event',
 		phases: [
-			{ name: 'Read the agenda', text: 'Agenda, floor plan, audience and constraints. From there comes which behaviour matters in each slot.' },
-			{ name: 'Write the story and the roles', text: 'Who the person is within the event and how they live five moments: expectation, emotion, interaction, close and extension.' },
-			{ name: 'Design what people see', text: 'Passport, signs and menus that need no explanation. If people have to queue to ask how to play, something failed.' },
-			{ name: 'Tune goals and loops', text: 'The difficulty is in the challenges. Never in the connection, the code that won’t open or the confusing rule.' },
-			{ name: 'Prepare the operation', text: 'A catalogue of challenges, the timings and the people who run the game in the room. Also a plan to carry on without internet.' }
+			{ name: 'We read the agenda', text: 'We ask for the agenda, the floor plan and the list of who is coming. With that we mark what should happen in each slot, queues and lunches included.' },
+			{ name: 'We write the story and the roles', text: 'We define who the person is within the event and what they live through, from getting the invitation until a week after they are back home.' },
+			{ name: 'We design what people see', text: 'The passport, the signs and the screens have to explain themselves. If there is a queue to ask how to play, the mistake was ours.' },
+			{ name: 'We tune the difficulty', text: 'We want people to put their effort into the challenges. The code that won’t open and the dead wifi are another kind of difficulty, and that one we remove.' },
+			{ name: 'We prepare the team', text: 'We get the challenges, the timings and the people who will run the game in the room ready. Also a plan to keep playing when the internet goes down, because it will.' }
 		],
 		avoid: [
-			{ term: 'The parallel game', text: 'It competes with the talks for the same attention. One of the two loses.' },
-			{ term: 'Collecting codes', text: 'People run from stand to stand scanning without talking to anyone. Visits go up and conversations go down.' },
-			{ term: 'Ending with the awards', text: 'A week later little remains. The extension is designed beforehand: what each person takes away and what they can do with it.' }
+			{ term: 'The game that competes with the talks', text: 'People only have one head. If the challenge happens during the talk, someone is going to end up speaking to themselves.' },
+			{ term: 'The QR code hunt', text: 'Everyone runs from stand to stand scanning and hardly anyone talks. It looks amazing in the report.' },
+			{ term: 'Ending with the awards', text: 'Applause, photo, and a week later nobody remembers. What people take home has to be designed from the start.' }
 		],
 		faq: [
-			{ q: 'Do we need an app?', a: 'Not always. A well-designed paper passport works without a battery and is visible on the table. An app is justified when the game needs to calculate something live or show what the whole audience is doing.' },
-			{ q: 'What about people who don’t want to play?', a: 'They should be able to live the whole event without feeling left out. The game adds a layer. If a talk or a lunch depends on taking part, that layer has stopped being voluntary.' },
-			{ q: 'How many people does it take to run?', a: 'It depends on the space and on the number of simultaneous challenges. What can’t be missing is someone to explain, answer questions and adjust the pace, because no event happens as planned.' }
+			{ q: 'Do I need an app?', a: 'Often you don’t. A well-made paper passport doesn’t run out of battery, sits on the table where people see it and gets someone to ask what it is. An app makes sense when something has to be calculated live or when you want to show what the whole audience is doing.' },
+			{ q: 'What about people who don’t want to play?', a: 'They should be able to enjoy the whole event without feeling they missed something. If you need to have played to get into a talk or a lunch, you have made it compulsory.' },
+			{ q: 'How many people do I need to run it?', a: 'It depends on the space and on how many challenges are going on at once. At the very least you need someone who explains, answers questions and can change the pace, because no event goes exactly as planned.' }
 		]
 	},
 	marketing: {
-		title: 'How do you gamify a campaign without buying clicks?',
-		desc: 'The BEM method for marketing: which game fits each channel, who plays besides the buyer and which actions should never be paid for.',
+		title: 'How do you gamify a campaign so that people want to play it?',
+		desc: 'How we work on campaigns with BEM: which game fits each channel, what each person is after in the same campaign and why we don’t pay for shares.',
 		answer:
-			'Every channel already moves people in a certain way, and it pays to work with it. BEM defines which emotion and which action the campaign is after, chooses a game that fits the channel and ties any prize to something valuable, such as a real purchase. Sharing and saving are inspired, not paid for.',
+			'We first look at which channel your audience is on and what they are doing there, because nobody opens their email in the same frame of mind as TikTok. Then we choose a game that fits that moment and also teaches something about your product. If there is a prize, we tie it to something of value, like a real purchase. Sharing we leave free, so that whoever shares does it because they liked it.',
 		choice: {
 			title: 'Where is your audience?',
-			intro: 'The same game doesn’t work everywhere. Each channel has a rhythm and a reason to stay.',
+			intro: 'A game that works really well on one channel can be unbearable on another. Where are you going to find your people?',
 			options: [
 				{
 					label: 'Instagram or TikTok',
 					head: 'A five-second mystery',
-					text: 'People arrive wanting to discover something or have a good time. The idea is clear at once and pays off soon.',
-					do: ['A visual question you solve by looking', 'A vote that really changes the next piece', 'No points system: the channel can’t sustain it'],
+					text: 'People are swiping and you are the next video. They have to get the question at a glance and want to know the answer.',
+					do: ['Ask a question that can be solved by looking', 'Put something to a vote that really changes the next piece', 'Forget about points, nobody is going to count them here'],
 					topic: 'feedback'
 				},
 				{
 					label: 'YouTube',
-					head: 'A test of judgement',
-					text: 'Someone looking for a long video wants to learn to do something. Let them judge before you show the answer.',
-					do: ['Set out a case and ask people to pause', 'Show two solutions and what changes between them', 'Leave the next level for the next video'],
+					head: 'A case to solve',
+					text: 'Someone looking for a twenty-minute video wants to learn how to do something. Put the problem in front of them and let them choose before you show your answer.',
+					do: ['Set out the case and ask them to pause the video', 'Show two solutions and what changes between them', 'Leave the next level for the next video'],
 					topic: 'learning'
 				},
 				{
 					label: 'LinkedIn',
-					head: 'A decision simulator',
-					text: 'People want to do their job better and to have it noticed. A short case with a hard decision gives them both.',
-					do: ['A real decision from their role, with a cost either way', 'A result they can discuss with the team', 'Ask for details after giving something useful'],
+					head: 'A difficult decision',
+					text: 'People here want to do their job better and, let’s be honest, they also want it to show. A short case where you have to choose the lesser of two evils gives them both.',
+					do: ['Use a real decision from their role, one that costs something either way', 'Give them a result they can discuss with their team', 'Ask for their details after giving them something useful'],
 					topic: 'goals'
 				},
 				{
 					label: 'Email',
 					head: 'An answer in one click',
-					text: 'Nobody opens their email to play. They open it to be done with it. The design respects that hurry.',
-					do: ['A single question with an immediate answer', 'What people choose defines what they get next', 'A clear end to the series'],
+					text: 'You open your inbox to get out of it as fast as you can. A game that respects that fits in one question, and the fun is in seeing what it answers.',
+					do: ['Ask a single question with an immediate answer', 'Use what they chose to decide what you send next', 'Tell them from the start how many emails there are'],
 					topic: 'loops'
 				},
 				{
 					label: 'Forums and reviews',
-					head: 'Give them something to shine with',
-					text: 'Someone who writes a good review is playing for their reputation in that community. Your job is to give them information worth telling.',
-					do: ['Share data or tests that aren’t in the spec sheet', 'Answer criticism in detail', 'Never pay for an opinion'],
+					head: 'Give them something to talk about',
+					text: 'People who write good reviews put their reputation in that community on the line every time they post. A piece of information nobody else has is worth far more to them than any gift from you.',
+					do: ['Share tests or data that aren’t on the product page', 'Answer criticism in detail', 'Never pay for an opinion'],
 					topic: 'incentives'
 				}
 			]
 		},
-		phasesTitle: 'What steps does the design follow?',
+		phasesTitle: 'This is how we work on a campaign',
 		phases: [
-			{ name: 'Choose the type of interface', text: 'Social media, a community, a conversation with an AI or your own platform. The effort of running it has to fit within the product’s margin.' },
-			{ name: 'Read the channel', text: 'What people look for there and what annoys them. The mechanic comes from that reading.' },
-			{ name: 'Separate discovery from trust', text: 'Something simple and surprising attracts. For people to trust you, they need to test, compare and judge.' },
-			{ name: 'Define the route', text: 'An impulse buy fits into minutes. A purchase between companies goes through several people and several weeks.' },
-			{ name: 'Write the story', text: 'The audience has influence, and it shows. If they vote on Monday, Thursday’s piece changes.' },
-			{ name: 'Design for several players', text: 'Those who buy, those who recommend and those who publish want different things from the same campaign.' },
-			{ name: 'Look after the economy', text: 'A draw if the prize costs money, recognition for those who contribute most and nothing in return for sharing. Referrals are tied to a validated purchase.' }
+			{ name: 'We choose where it is going to live', text: 'It can be on social media, in a community, in a conversation with an AI or on your own platform. We check who is going to run it and whether the product’s margin can pay for that.' },
+			{ name: 'We read the channel', text: 'We look at what people do there when nobody is selling them anything, and at what annoys them. Many mechanics are ruled out at this point.' },
+			{ name: 'We separate attracting from convincing', text: 'Something simple and surprising is enough to make someone stop. For them to trust you, you have to let them try, compare and draw their own conclusions.' },
+			{ name: 'We define the journey', text: 'An impulse purchase is decided in minutes. A purchase between companies goes through several people over several weeks, and the game has to last all the way.' },
+			{ name: 'We write the story', text: 'The audience has a say and can see it. If they vote on Monday, Thursday’s piece has to have changed.' },
+			{ name: 'We think about each player', text: 'The person who buys, the one who recommends and the one who posts are playing different things within the same campaign.' },
+			{ name: 'We do the sums', text: 'If the prize costs money we use a draw, and whoever contributes the most gets recognition. Referrals count when there is a confirmed purchase.' }
 		],
 		avoid: [
-			{ term: 'Paying for shares', text: 'You get posts without conviction and people interested in the draw. Those who already shared for pleasure start to wonder what it is worth.' },
-			{ term: 'The game that isn’t about the product', text: 'It is fun and nobody remembers who made it. Playing should teach something about what you sell.' },
-			{ term: 'The discount wheel', text: 'It teaches people to wait for the next spin. The full price starts to look like a mistake.' }
+			{ term: 'Paying for shares', text: 'You get flooded with posts from people who want the draw. And whoever was already recommending you for free starts to wonder why they haven’t been paid.' },
+			{ term: 'The game that isn’t about the product', text: 'Everyone has fun and nobody remembers whose it was. After playing, people should know a bit more about what you sell.' },
+			{ term: 'The discount wheel', text: 'It is very easy to set up, and by the second visit people have worked out that they only need to wait for the next spin to avoid paying full price.' }
 		],
 		faq: [
-			{ q: 'How do you know if a campaign game is worth it?', a: 'There is a useful question: if someone who isn’t going to buy sees this, do they feel like playing? Then check whether those who played understand the product better and move towards buying more than those who didn’t.' },
-			{ q: 'Do referral programmes work?', a: 'They work when the benefit depends on the other person buying and staying. If you pay for each contact, contacts are what you get. It also helps if the person recommending looks good to their friend, and not like a salesperson.' },
-			{ q: 'Can an AI be a channel for play?', a: 'Yes. The brand shares a prompt and the person plays a story inside their assistant. It asks for more effort than watching a video, so it works better with audiences who already enjoy exploring.' }
+			{ q: 'How do I know whether a campaign game is worth it?', a: 'Ask yourself one question: would someone who has no intention of buying from you play it? If the answer is yes, you already have something. Then you need to see whether those who played understand the product better and buy more than those who didn’t.' },
+			{ q: 'Do referral programmes work?', a: 'They do when the benefit arrives because the other person bought and stayed. If you pay per contact, you will get contacts (and little else). You also need to look after the person recommending you, who wants to look good to a friend without sounding like a salesperson.' },
+			{ q: 'Can an AI be used as a game channel?', a: 'Yes. The brand shares a prompt and the person plays a story inside their own assistant. It asks for quite a bit more effort than watching a video, so we would use it with audiences who already enjoy tinkering with these tools.' }
 		]
 	},
 	lealtad: {
-		title: 'How do you design a loyalty programme without relying on discounts?',
-		desc: 'The BEM method for loyalty: separate points from status, offer benefits that aren’t money and run seasons without erasing anything.',
+		title: 'How do you design a loyalty programme that doesn’t depend on discounts?',
+		desc: 'How we design loyalty programmes with BEM: points you spend, levels you don’t lose, benefits that aren’t money and seasons that wipe nothing out.',
 		answer:
-			'You separate two things that usually come mixed. Points are spent and status is kept, because it tells the person’s history with the brand. Then come a short catalogue with benefits that aren’t only money, signals during the wait, and seasons that bring something new without taking away what was earned.',
+			'We separate two things that usually come mixed together: points, which you spend, and your level, which stays with you because it tells your story with the brand. Then we put together a short catalogue with something more than discounts in it, give people reasons to come back between one purchase and the next, and organise seasons with new things where nobody loses what they already had.',
 		choice: {
-			title: 'What is happening to your programme?',
-			intro: 'Pick the complaint you hear most. Each one points to a different piece.',
+			title: 'What do your customers tell you?',
+			intro: 'Pick the complaint you hear the most and we will tell you where we would start.',
 			options: [
 				{
-					label: '“I never reach anything”',
-					head: 'Shorten the first goal',
-					text: 'People add up points for months without seeing anything. An early benefit and signals along the way sustain the wait.',
-					do: ['A first redemption within reach in a few purchases', 'Show pieces of what is coming as they get closer', 'Say how much is left in purchases, not in points'],
+					label: '“I never get to anything”',
+					head: 'Bring the first goal closer',
+					text: 'In a good video game you level up within minutes, and that is why you give it a chance. In many programmes you have to buy for months before you see the first benefit, and by then nobody remembers the card.',
+					do: ['Set a first redemption people can reach in a few purchases', 'Show bits of what is coming as they get closer', 'Tell them how far they are in purchases, points don’t mean anything to them'],
 					topic: 'goals'
 				},
 				{
 					label: '“There’s nothing I want”',
-					head: 'Add benefits that aren’t money',
-					text: 'Early access, exclusive content, a real vote on a decision, direct attention or making something with the brand. They usually cost less than a discount and are harder to copy.',
-					do: ['Choose two or three your team can always deliver', 'Ask your customers before producing them', 'Keep the promise: a vote that changes nothing does harm'],
+					head: 'Offer something that isn’t money',
+					text: 'Getting in before everyone else, voting on a decision, getting a quick answer or making something with the brand. Many of these cost less than a discount, and competitors find them harder to copy.',
+					do: ['Choose two or three your team can always deliver', 'Ask your customers before you produce them', 'If you put something to a vote, act on the result'],
 					topic: 'incentives'
 				},
 				{
 					label: '“There are too many options”',
-					head: 'Offer less, better organised',
-					text: 'A catalogue of a hundred items forces people to compare things that aren’t alike. Many close the page and keep their points.',
-					do: ['Few options per points range', 'Group them by what each one is for', 'Always leave something useful for those with little'],
+					head: 'Offer fewer and sort them better',
+					text: 'Comparing a blender with a cinema voucher and a set of suitcases is tiring. With a hundred items in the catalogue, many people close the page and leave their points where they are.',
+					do: ['Keep just a few options in each points range', 'Group them by what they are for', 'Always have something useful for people with only a few points'],
 					topic: 'points'
 				},
 				{
 					label: '“They only buy on discount”',
-					head: 'Stop making it about price',
-					text: 'If all the programme gives is money off, people learn to wait for it. Status can give things no discount does: priority, access and recognition.',
-					do: ['Save money for a few chosen moments', 'Give status benefits of its own that can’t be bought', 'Measure whether people return without a promotion'],
+					head: 'Give them another reason to return',
+					text: 'If discounts are all the programme has to offer, people learn to wait for them (I would do the same). A level can give priority, access and recognition, which are things no discount gives.',
+					do: ['Keep the money for a few special moments', 'Give levels benefits that can’t be bought', 'Measure how many come back when there is no promotion'],
 					topic: 'metrics'
 				}
 			]
 		},
-		phasesTitle: 'What steps does the design follow?',
+		phasesTitle: 'This is how we design a loyalty programme',
 		phases: [
-			{ name: 'Diagnose', text: 'You look for three signs: too many options, nothing of interest and a very long road to the first redemption.' },
-			{ name: 'Build the catalogue', text: 'It is organised by what moves people. Drivers organise the catalogue and are never used to label customers.' },
-			{ name: 'Separate currency and status', text: 'Currency is spent. Status is neither spent nor lost. With more than three currencies, hardly anyone understands the system.' },
-			{ name: 'Build bridges', text: 'There are weeks between one purchase and the next. Showing what is coming piece by piece keeps the conversation going.' },
-			{ name: 'Organise seasons', text: 'Each season has its own score and comes to an end. Accumulated points aren’t erased.' },
-			{ name: 'Use chance with care', text: 'Odds in plain sight, no unlimited direct spending, and a guaranteed result after a certain number of attempts.' }
+			{ name: 'We look for where it gets stuck', text: 'We check three things: whether there are too many options, whether nothing in there is tempting and whether the first redemption is an eternity away.' },
+			{ name: 'We put the catalogue together', text: 'We use the seven drivers to check that there is something for people who are after different things. They are good for sorting the catalogue, and we don’t stick labels on customers.' },
+			{ name: 'We separate currency and level', text: 'Currency gets spent and the level stays. We try not to go over three currencies, because from there on you need a diagram to explain the system.' },
+			{ name: 'We fill the wait', text: 'Weeks can go by between one purchase and the next. Showing what is coming bit by bit keeps the conversation alive.' },
+			{ name: 'We organise seasons', text: 'They work like in Fortnite: each one brings new things, has its own score and comes to an end. The points people already had are still there.' },
+			{ name: 'We use chance with care', text: 'We show the odds, don’t let anyone spend without limit and guarantee a result after a certain number of tries (video games with random draws call it pity).' }
 		],
 		avoid: [
-			{ term: 'Dropping people a level', text: 'They feel something of theirs was taken. It is a reason to leave just as they were starting to return.' },
-			{ term: 'Points that expire by surprise', text: 'They produce a rushed purchase and an annoyed customer. If something ends, announce it in good time.' },
-			{ term: 'A draw without rules', text: 'When nobody knows their odds, the excitement is short and the distrust is long.' }
+			{ term: 'Moving people down a level', text: 'Imagine going back to your favourite game after a holiday and finding that your character has lost ten levels. You close it, and you were actually looking forward to playing.' },
+			{ term: 'Points that expire without warning', text: 'You get one rushed purchase and one angry customer. If something is going to end, say so in good time.' },
+			{ term: 'The draw without clear rules', text: 'It is exciting the first time. By the fifth, not knowing what their odds were, people start to suspect that nobody ever wins.' }
 		],
 		faq: [
-			{ q: 'How many levels should a programme have?', a: 'As many as people can remember. It matters more that each one changes something visible in how the person is treated. A level that only changes colour gives no reason to move forward.' },
-			{ q: 'Should points expire?', a: 'BEM advises against resetting the currency. If interest needs renewing, use seasons with a separate score. That way there is an ending and nobody loses what they already earned.' },
-			{ q: 'Do random prizes work?', a: 'They can add excitement if the odds are visible and nobody spends without limit to repeat. Guaranteeing a result after several attempts also helps. Check each country’s law before launching them.' }
+			{ q: 'How many levels should my programme have?', a: 'As many as your customers can remember without looking at the page. What we care about most is that each one changes something people notice in how you treat them, because if the only difference is the colour of the card, nobody is going to be in a hurry to move up.' },
+			{ q: 'Should points expire?', a: 'We would rather they didn’t. If you need people to get interested again, use seasons with a separate score. That way there is an exciting ending every so often and nobody has what they earned wiped out.' },
+			{ q: 'Do random prizes work?', a: 'They can add excitement if the odds are in plain sight, nobody can spend without limit and there is something guaranteed after several tries. Before launching them, check the law in your country, because it changes a lot from one place to another.' }
 		]
 	},
 	webinars: {
-		title: 'How do you hold attention in a webinar?',
-		desc: 'The BEM method for webinars and live classes: twelve-minute episodes the audience chooses, an early finding and a protected close.',
+		title: 'How do you run a webinar people don’t quietly slip out of?',
+		desc: 'How we design webinars and live classes with BEM: a question that surprises, short episodes chosen by the audience and an ending that always gets its time.',
 		answer:
-			'You design it to discover something, not to teach everything. A question with an unexpected answer opens the session. Then the audience chooses among episodes of about twelve minutes, each with a decision and its result. The close is reserved from the start and shows what each person can do with what they discovered.',
+			'We design the webinar so that people discover something and are left wanting more, because an hour isn’t enough to learn it all. We open with a question whose answer hardly anyone expects. Then the audience chooses what to see from several episodes of around twelve minutes, a bit like in the “choose your own adventure” books, and in each one they make a decision and see what happens. The time for the ending is set aside from the start.',
 		choice: {
-			title: 'What does someone who stays to the end take away?',
-			intro: 'The incentive defines the tool and the close. Pick the one that best suits your audience.',
+			title: 'What do people get for staying until the end?',
+			intro: 'The tool you will use and the way you close both depend on this. What would be most useful for your audience?',
 			options: [
 				{
 					label: 'Their own diagnosis',
-					head: 'The answers build the result',
-					text: 'Each decision in the session feeds a profile. At the end the person receives something about their own case.',
-					do: ['Ask few questions, and make them all change the result', 'Say from the start what they will receive', 'Explain what data you keep and why'],
+					head: 'Build it from their answers',
+					text: 'Every decision they make during the session adds to a profile, and at the end they get something about their own case. It is hard to leave halfway through when your result is still missing.',
+					do: ['Ask few questions, and make all of them change the result', 'Tell them from the start what they are going to get', 'Explain which data you keep and what for'],
 					topic: 'feedback'
 				},
 				{
 					label: 'A tool',
-					head: 'They use it before taking it home',
-					text: 'A template or a calculator is worth more once the person has tried it with an example during the session.',
-					do: ['Use it live with a simple case', 'Hand it over ready for their own case', 'Show a first step that takes under ten minutes'],
+					head: 'Let them use it before taking it home',
+					text: 'We all have a folder full of templates we never open. If people have already tried it with an example during the session, they are much more likely to use it again.',
+					do: ['Use it live with a simple case', 'Hand it over ready for each person to add their own', 'Suggest a first step that takes less than ten minutes'],
 					topic: 'learning'
 				},
 				{
 					label: 'Something for everyone',
-					head: 'The group unlocks it',
-					text: 'A shared goal, such as reaching a number of answers, gives taking part a point even when you are one among hundreds.',
-					do: ['A goal the real audience can reach', 'Show the progress on screen', 'Have a plan for what happens if you don’t get there'],
+					head: 'Let the group unlock it',
+					text: 'When there are three hundred people connected, you feel that your answer makes no difference. A shared goal, like reaching a certain number of votes, makes every answer count.',
+					do: ['Set a goal that can be reached with the people who will turn up', 'Show the progress on screen', 'Think about what happens if you don’t get there'],
 					topic: 'goals'
 				}
 			]
 		},
-		phasesTitle: 'What steps does the design follow?',
+		phasesTitle: 'This is how we design a webinar',
 		phases: [
-			{ name: 'Find the surprise', text: 'Something the audience takes for granted and isn’t so. They should be able to check it during the session.' },
-			{ name: 'Define the incentive', text: 'A diagnosis, a tool or a benefit for the group. It is announced at the start and delivered.' },
-			{ name: 'Share out the time', text: 'An hour fits three episodes of about twelve minutes, sometimes four. The last eight to ten minutes belong to the close and are not negotiable.' },
-			{ name: 'Choose the tool', text: 'Poll, chat, whiteboard or your own platform. What the tool allows defines the dynamic.' },
-			{ name: 'Design the loops', text: 'A dilemma, a decision, a result everyone sees and a short explanation. Then the next episode is chosen.' }
+			{ name: 'We look for the surprise', text: 'It has to be something your audience takes for granted and can check, right there, isn’t quite so.' },
+			{ name: 'We define what they take away', text: 'It can be a diagnosis, a tool or a benefit for the whole group. We announce it at the start and we deliver it.' },
+			{ name: 'We share out the time', text: 'An hour has room for three episodes of around twelve minutes, sometimes four. The last eight or ten minutes are for the ending and we don’t touch them, even if we are running late.' },
+			{ name: 'We choose the tool', text: 'Polls, chat, a whiteboard or your own platform. Each one lets you do different things, so we choose it before making up the activity.' },
+			{ name: 'We design each episode', text: 'We set out a dilemma, people decide, everyone sees the result and we explain it briefly. With that, they choose the next one.' }
 		],
 		avoid: [
-			{ term: 'One long activity', text: 'If it doesn’t land in the first minutes, there is nothing left to win the room back with.' },
-			{ term: 'The script in a line', text: 'A delay at the start eats the ending. With episodes you drop one and the close stays intact.' },
-			{ term: 'Training too soon', text: 'An hour is enough for someone to want to learn something. Mastering it takes a course.' }
+			{ term: 'One single activity for the whole hour', text: 'If it doesn’t catch on in the first few minutes, you have fifty-five left with a room that is already checking its email.' },
+			{ term: 'The script in a straight line', text: 'You start ten minutes late and what gets lost is the ending, which was the best part. With episodes you drop one and the ending stays whole.' },
+			{ term: 'Trying to teach it all', text: 'An hour is enough to make someone want to learn something. For them to master it you need a course.' }
 		],
 		faq: [
-			{ q: 'How often should you ask for participation?', a: 'Each episode of about twelve minutes carries at least one decision with a visible result. Asking for clicks for their own sake is as tiring as a long presentation. The audience’s answer has to change something about what follows.' },
-			{ q: 'What if the audience doesn’t choose the most important episode?', a: 'The idea nobody can miss goes into two different episodes. That way it appears even if the audience takes another route, and those who see both understand it from another angle.' },
-			{ q: 'Does it work with few people?', a: 'Yes, and it leaves more room to talk. With ten people the votes say little and it is better to ask for a reason. With a hundred, the chart of answers becomes part of the show.' }
+			{ q: 'How often should I ask the audience for something?', a: 'In every episode of around twelve minutes we include at least one decision with a result everyone sees. What you have to look after is that the answer changes something of what comes next, because clicking for the sake of clicking is as tiring as a long presentation.' },
+			{ q: 'What if nobody chooses the most important episode?', a: 'It happens, which is why we put the idea nobody can miss in two different episodes. It comes up even if the audience goes the other way, and whoever sees both will understand it better.' },
+			{ q: 'Does it work with a small group?', a: 'Yes, and there is a lot more conversation. With ten people a vote says little, so it is better to ask them why they chose what they chose. With a hundred, watching the chart move is already part of the show.' }
 		]
 	}
 };

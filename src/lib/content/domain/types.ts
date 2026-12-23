@@ -18,8 +18,6 @@ export interface DomainPage {
 	title: string;
 	desc: string;
 	answer: string;
-	/** Aviso de estado, si la metodología todavía se está construyendo. */
-	status?: string;
 	choice: { title: string; intro: string; options: DomainOption[] };
 	phasesTitle: string;
 	phases: { name: string; text: string }[];

@@ -168,7 +168,7 @@ export const framework: Record<
 		eyebrow: 'Framework',
 		title: '¿Qué es el framework BEM?',
 		answer:
-			'BEM (Behavior, Experience, Meaning) es una disciplina de diseño que aplica el diseño de juegos, las teorías de la motivación humana y el diseño sistémico a contextos que no son juegos. En lugar de pagar conductas con puntos, insignias y tablas, diseña sistemas de información que sostienen la motivación intrínseca, el aprendizaje y la autodirección.',
+			'BEM (Behavior, Experience, Meaning) es una forma de diseñar gamificación que junta el diseño de juegos, las teorías de la motivación humana y el diseño de sistemas. La usamos en productos, cursos, equipos y eventos para que la gente tenga razones propias para participar, aprenda algo por el camino y pueda seguir por su cuenta.',
 		reviewed: 'Revisado contra el BEM Brain',
 		sections: [
 			{
@@ -283,7 +283,7 @@ export const framework: Record<
 		eyebrow: 'Framework',
 		title: 'What is the BEM framework?',
 		answer:
-			'BEM (Behavior, Experience, Meaning) is a design discipline that applies game design, theories of human motivation and systemic design to non-game contexts. Instead of paying for behaviour with points, badges and leaderboards, it designs information systems that sustain intrinsic motivation, learning and self-direction.',
+			'BEM (Behavior, Experience, Meaning) is a way of designing gamification that brings together game design, theories of human motivation and systems design. We use it in products, courses, teams and events so that people have reasons of their own to take part, learn something along the way and can carry on by themselves.',
 		reviewed: 'Reviewed against the BEM Brain',
 		sections: [
 			{
