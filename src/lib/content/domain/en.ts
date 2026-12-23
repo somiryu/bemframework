@@ -123,7 +123,7 @@ export const domainEn: Record<DomainSlug, DomainPage> = {
 		desc: 'The BEM method for courses and training: check the platform first, separate compulsory from voluntary and design sessions where people practise.',
 		answer:
 			'A BEM course is organised around what the person should be able to do by the end. First you check what the platform allows. Then you separate compulsory from voluntary, build sessions where people try, fail and correct, and assess with signals that explain their progress.',
-		status: 'This methodology is under construction. It draws on research and earlier designs, and not all of its phases have been tested with students yet.',
+		status: 'This methodology is under construction. It grew out of a course for teachers that has already run with real participants. That shows it can be put into practice, not that it works better than another, and its newest steps haven’t been tested together yet.',
 		choice: {
 			title: 'What does your platform allow?',
 			intro: 'The platform decides which practices are possible. Pick the limitation that weighs most on you.',
@@ -163,9 +163,9 @@ export const domainEn: Record<DomainSlug, DomainPage> = {
 			{ name: 'Check the platform', text: 'Six questions: whether it branches, remembers, unlocks by time and action, records how confident people are, allows retries and shows other people’s work.' },
 			{ name: 'Turn the syllabus into goals', text: 'A story that ties the course together, compulsory main goals and secondary goals that are always voluntary. The difference shows on screen.' },
 			{ name: 'Build the world', text: 'The course’s concepts become places, characters or forces with a conflict of their own.' },
-			{ name: 'Raise the difficulty', text: 'People come in with short, low-risk exercises. Decisions that depend on one another come later.' },
+			{ name: 'Raise the difficulty', text: 'People come in with short, low-risk exercises. Decisions that depend on one another come later, and help is withdrawn little by little.' },
 			{ name: 'Design the session', text: 'Hook, tension, discovery, integration and close. The explanation arrives when the person already needs it.' },
-			{ name: 'Assess with signals', text: 'The grade informs, and it comes with measures the person can use to improve.' },
+			{ name: 'Assess with signals', text: 'The grade comes from the usual rubric and the game doesn’t touch it. Beside it go measures the person can use to improve.' },
 			{ name: 'Check the emotion', text: 'You check what someone feels when they get it right, when they fail and when they return. One message doesn’t serve all three.' }
 		],
 		avoid: [
@@ -176,7 +176,9 @@ export const domainEn: Record<DomainSlug, DomainPage> = {
 		faq: [
 			{ q: 'Do we need to change platform?', a: 'Hardly ever. Many institutional platforms already allow different paths, retries and visible work. Check that first and build outside only what the practice needs, such as a simulator with live calculations.' },
 			{ q: 'How is it different from a webinar?', a: 'In the goal and the time. A webinar wants someone to discover something in one session. A course wants them to be able to do something they couldn’t before, and that takes repeated practice over weeks.' },
-			{ q: 'Should voluntary activities give extra marks?', a: 'It is better if they open something: a harder case, a conversation or some material. If they carry marks, they stop being voluntary for anyone worried about their average.' }
+			{ q: 'Should voluntary activities give extra marks?', a: 'No: in a BEM course the game never gives or takes away marks. It is better if they open something, such as a harder case, a conversation or some material. If they carry marks, they stop being voluntary for anyone worried about their average.' },
+			{ q: 'What if the institution requires a rubric and a number?', a: 'Both stay as they are. Each criterion in the rubric becomes a marker with its own name, without touching its weight, and the grade is handed over with the profile by criterion. That way two people with the same number know what each of them needs to practise.' },
+			{ q: 'How many mistakes are normal in a course?', a: 'No percentage works for everyone. It depends on the type of competence and on the group: you run an ungraded diagnostic, declare how much failure you expect at each stage and tell the students.' }
 		]
 	},
 	eventos: {

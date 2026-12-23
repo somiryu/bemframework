@@ -128,7 +128,7 @@ export const domainEs: Record<DomainSlug, DomainPage> = {
 		desc: 'Método BEM para cursos y formación: revisar primero la plataforma, separar lo obligatorio de lo voluntario y diseñar sesiones donde se practica.',
 		answer:
 			'Un curso BEM se organiza alrededor de lo que la persona debe poder hacer al final. Primero se revisa qué permite la plataforma. Después se separa lo obligatorio de lo voluntario, se construyen sesiones donde se intenta, se falla y se corrige, y se evalúa con señales que explican el avance.',
-		status: 'Esta metodología está en construcción. Se apoya en investigación y en diseños previos, y todavía no se han probado todas sus fases con estudiantes.',
+		status: 'Esta metodología está en construcción. Nació de un curso para docentes que ya se dictó con participantes reales. Eso muestra que se puede llevar a la práctica, no que funcione mejor que otra, y sus pasos más nuevos todavía no se han probado juntos.',
 		choice: {
 			title: '¿Qué permite tu plataforma?',
 			intro: 'La plataforma decide qué prácticas son posibles. Escoge la limitación que más te pesa.',
@@ -168,9 +168,9 @@ export const domainEs: Record<DomainSlug, DomainPage> = {
 			{ name: 'Revisar la plataforma', text: 'Seis preguntas: si ramifica, si guarda estado, si condiciona por tiempo y acción, si recoge cuánta confianza tiene la persona, si deja reintentar y si muestra el trabajo de otros.' },
 			{ name: 'Convertir el programa en metas', text: 'Una historia que une el curso, metas principales obligatorias y metas secundarias siempre voluntarias. La diferencia se ve en pantalla.' },
 			{ name: 'Construir el mundo', text: 'Los conceptos del curso se vuelven lugares, personajes o fuerzas con un conflicto propio.' },
-			{ name: 'Escalar la dificultad', text: 'Se entra con ejercicios cortos y de bajo riesgo. Después llegan decisiones que dependen unas de otras.' },
+			{ name: 'Escalar la dificultad', text: 'Se entra con ejercicios cortos y de bajo riesgo. Después llegan decisiones que dependen unas de otras, y la ayuda se retira poco a poco.' },
 			{ name: 'Diseñar la sesión', text: 'Enganche, tensión, descubrimiento, integración y cierre. La explicación llega cuando la persona ya la necesita.' },
-			{ name: 'Evaluar con señales', text: 'La nota informa y se acompaña de medidas que la persona puede usar para mejorar.' },
+			{ name: 'Evaluar con señales', text: 'La nota sale de la rúbrica de siempre y el juego no la toca. Al lado van medidas que la persona puede usar para mejorar.' },
 			{ name: 'Revisar la emoción', text: 'Se comprueba qué siente quien acierta, quien falla y quien vuelve. El mismo mensaje no sirve para los tres.' }
 		],
 		avoid: [
@@ -181,7 +181,9 @@ export const domainEs: Record<DomainSlug, DomainPage> = {
 		faq: [
 			{ q: '¿Hace falta cambiar de plataforma?', a: 'Casi nunca. Muchas plataformas institucionales ya permiten caminos distintos, reintentos y trabajo visible. Conviene revisar eso primero y construir por fuera sólo lo que la práctica necesita, como un simulador con cálculo en vivo.' },
 			{ q: '¿En qué se diferencia de un webinar?', a: 'En la meta y en el tiempo. Un webinar busca que alguien descubra algo en una sesión. Un curso busca que al final pueda hacer algo que antes no podía, y eso exige práctica repetida durante semanas.' },
-			{ q: '¿Las actividades voluntarias deben dar puntos extra?', a: 'Es mejor que abran algo: un caso más difícil, una conversación o un material. Si dan nota, dejan de ser voluntarias para quien está preocupado por el promedio.' }
+			{ q: '¿Las actividades voluntarias deben dar puntos extra?', a: 'No: en un curso BEM el juego nunca da ni quita nota. Es mejor que abran algo, como un caso más difícil, una conversación o un material. Si dan nota, dejan de ser voluntarias para quien está preocupado por el promedio.' },
+			{ q: '¿Qué hago si la institución exige una rúbrica y un número?', a: 'Se respetan tal como están. Cada criterio de la rúbrica se convierte en un marcador con nombre propio, sin tocar su peso, y la nota se entrega con el perfil por criterio. Así dos personas con el mismo número saben qué debe practicar cada una.' },
+			{ q: '¿Cuántos errores son normales en un curso?', a: 'No hay un porcentaje que sirva para todos. Depende del tipo de competencia y del grupo: se hace un diagnóstico sin nota, se declara cuánto se espera fallar en cada etapa y se les cuenta a los estudiantes.' }
 		]
 	},
 	eventos: {

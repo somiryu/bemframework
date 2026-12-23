@@ -5,7 +5,7 @@ import { blogData } from '$lib/content/blogData';
 import { compareOrder, COMPARE_REVIEWED_AT } from '$lib/content/compare';
 import { liveGames } from '$lib/content/games';
 import { guideOrder, GUIDE_REVIEWED_AT } from '$lib/content/guide';
-import { domainOrder, DOMAIN_REVIEWED_AT } from '$lib/content/domain';
+import { domainOrder, domainReviewedAt } from '$lib/content/domain';
 import { FRAMEWORK_REVIEWED_AT } from '$lib/content/framework';
 import { GLOSSARY_SYNCED_AT } from '$lib/content/brain/glossary.generated';
 
@@ -33,7 +33,7 @@ export function publicPages(): PublicPage[] {
 		{ path: '/games/omie-academy', priority: 0.8 },
 		{ path: '/academy/manifesto', priority: 0.7 },
 		{ path: '/services', priority: 0.8 },
-		...domainOrder.map((s) => ({ path: `/services/${s}`, priority: 0.8, lastmod: DOMAIN_REVIEWED_AT })),
+		...domainOrder.map((s) => ({ path: `/services/${s}`, priority: 0.8, lastmod: domainReviewedAt(s) })),
 		{ path: '/cases', priority: 0.7 },
 		{ path: '/about', priority: 0.6 },
 		{ path: '/contact', priority: 0.5 },

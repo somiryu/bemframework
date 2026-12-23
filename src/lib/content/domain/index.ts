@@ -1,4 +1,5 @@
 export * from './types';
+export { courseMethod } from './course';
 import type { DomainPage, DomainSlug } from './types';
 import type { GuideSlug } from '../guide/types';
 import { domainEs } from './es';
@@ -6,6 +7,9 @@ import { domainEn } from './en';
 
 /** Fecha de la última revisión de estas páginas contra el BEM Brain. */
 export const DOMAIN_REVIEWED_AT = '2026-12-22';
+/** Páginas revisadas después de esa fecha. */
+const reviewed: Partial<Record<DomainSlug, string>> = { formacion: '2026-12-23' };
+export const domainReviewedAt = (s: DomainSlug) => reviewed[s] ?? DOMAIN_REVIEWED_AT;
 
 export const domainPages: Record<'es' | 'en', Record<DomainSlug, DomainPage>> = { es: domainEs, en: domainEn };
 export const domainOrder: DomainSlug[] = ['producto-saas', 'rrhh', 'formacion', 'eventos', 'marketing', 'lealtad', 'webinars'];

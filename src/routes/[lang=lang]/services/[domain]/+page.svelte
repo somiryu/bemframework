@@ -5,10 +5,11 @@
 	import Idea from '$lib/components/experience/Idea.svelte';
 	import DomainChoice from '$lib/components/guide/DomainChoice.svelte';
 	import GuideGlyph from '$lib/components/guide/GuideGlyph.svelte';
+	import CourseMethod from '$lib/components/course/CourseMethod.svelte';
 	import { reveal } from '$lib/components/experience/reveal';
 	import { page } from '$app/state';
 	import { ids } from '$lib/seo/schema';
-	import { domainPages, domainMeta, domainOrder, DOMAIN_REVIEWED_AT } from '$lib/content/domain';
+	import { domainPages, domainMeta, domainOrder, domainReviewedAt } from '$lib/content/domain';
 	import { guide } from '$lib/content/guide';
 	import { blogData } from '$lib/content/blogData';
 	import { domains, type Lang } from '$lib/content/site';
@@ -18,6 +19,7 @@
 	const slug = $derived(data.slug);
 	const c = $derived(domainPages[lang][slug]);
 	const m = $derived(domainMeta[slug]);
+	const reviewedAt = $derived(domainReviewedAt(slug));
 	const nameOf = (s: string) => domains[lang].find((d) => d.slug === s)?.name ?? s;
 	const name = $derived(nameOf(slug));
 	const posts = $derived(m.posts.flatMap((s) => blogData[lang].find((p) => p.slug === s) ?? []));
@@ -46,7 +48,7 @@
 			headline: c.title,
 			description: c.answer,
 			inLanguage: lang,
-			dateModified: DOMAIN_REVIEWED_AT,
+			dateModified: reviewedAt,
 			author: { '@id': ids.person(origin) },
 			publisher: { '@id': ids.org(origin) },
 			about: { '@id': ids.framework(origin) }
@@ -59,7 +61,7 @@
 	description={c.desc}
 	{lang}
 	ogType="article"
-	modified={DOMAIN_REVIEWED_AT}
+	modified={reviewedAt}
 	faq={c.faq.map((f) => ({ question: f.q, answer: f.a }))}
 	{schema}
 	breadcrumbs={[
@@ -77,7 +79,7 @@
 				<h1 class="page-hero__title">{c.title}</h1>
 				<p class="answer">{c.answer}</p>
 				{#if c.status}<p class="status">{c.status}</p>{/if}
-				<p class="reviewed">{t.reviewed} · <time datetime={DOMAIN_REVIEWED_AT}>{DOMAIN_REVIEWED_AT}</time></p>
+				<p class="reviewed">{t.reviewed} · <time datetime={reviewedAt}>{reviewedAt}</time></p>
 			</div>
 			<div class="pic">{#key slug}<Idea id={slug} {lang} />{/key}</div>
 		</div>
@@ -99,6 +101,8 @@
 			</ol>
 		</div>
 	</section>
+
+	{#if slug === 'formacion'}<CourseMethod {lang} />{/if}
 
 	<section class="section on-deep">
 		<div class="container">

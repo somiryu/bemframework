@@ -10,9 +10,37 @@ import { blogData } from '$lib/content/blogData';
 import { CREDENTIALS } from '$lib/content/site';
 import { fiveNots } from '$lib/content/fiveNots';
 import { guide, guideOrder, guideIntro, guideMeta, GUIDE_REVIEWED_AT } from '$lib/content/guide';
-import { domainPages, domainOrder, DOMAIN_REVIEWED_AT } from '$lib/content/domain';
+import { courseMethod, domainPages, domainOrder, domainReviewedAt, DOMAIN_REVIEWED_AT } from '$lib/content/domain';
 import { foundations, theories, theoryRefs } from '$lib/content/foundations';
-import { drivers } from '$lib/content/drivers';
+import { driverName, drivers } from '$lib/content/drivers';
+
+/** Regla de la nota, tipos de fallo, misiones y plan de prueba de la página de cursos. */
+function courseText(): string {
+	const { grade, fail, missions, test } = courseMethod.es;
+	const pairs = (l: { name: string; text: string }[]) => l.map((x) => `- **${x.name}.** ${x.text}`).join('\n');
+	return [
+		'',
+		`### ${grade.title}`,
+		grade.rule,
+		`${grade.fitsTitle}: ${grade.fits.join('; ')}. ${grade.notTitle}: ${grade.not.join('; ')}.`,
+		`**${grade.checkTitle}.** ${grade.check}`,
+		`### ${fail.title}`,
+		fail.types.map((x) => `- **${x.name}.** ${x.what} Ejemplo: ${x.example.toLowerCase()}. ${fail.labels.start}: ${x.start} ${fail.labels.end}: ${x.end} ${fail.labels.measure}: ${x.measure}.`).join('\n'),
+		`#### ${fail.rateTitle}`,
+		pairs(fail.rate),
+		`#### ${fail.lossTitle}`,
+		pairs(fail.loss),
+		`### ${missions.title}`,
+		missions.list.map((x) => `- **${x.name}** (${driverName(x.driver, 'es')}). ${x.text} ${missions.care}: ${x.care}`).join('\n'),
+		`${missions.say[1]} ${missions.say[2]}`,
+		pairs(missions.rules),
+		`### ${test.title}`,
+		test.stages.map((x) => `- **${x.name}.** ${x.items.join(' ')}`).join('\n'),
+		test.limit,
+		`#### ${test.runningTitle}`,
+		pairs(test.running)
+	].join('\n\n');
+}
 
 export function llmsIndex(o: string): string {
 	const f = framework.es;
@@ -138,9 +166,9 @@ export function llmsFull(o: string): string {
 	for (const s of domainOrder) {
 		const p = domainPages.es[s];
 		out.push(
-			`## ${p.title}\n\nFuente: ${o}/es/services/${s}\n\n${p.answer}${p.status ? `\n\n${p.status}` : ''}\n\n### ${p.choice.title}\n\n` +
+			`## ${p.title}\n\nFuente: ${o}/es/services/${s} · Revisado: ${domainReviewedAt(s)}\n\n${p.answer}${p.status ? `\n\n${p.status}` : ''}\n\n### ${p.choice.title}\n\n` +
 				p.choice.options.map((x) => `- **${x.label}: ${x.head}.** ${x.text} ${x.do.join('. ')}.`).join('\n') +
-				`\n\n### ${p.phasesTitle}\n\n${p.phases.map((x, i) => `${i + 1}. **${x.name}.** ${x.text}`).join('\n')}\n\n### Errores que se repiten\n\n${p.avoid.map((x) => `- **${x.term}:** ${x.text}`).join('\n')}\n\n` +
+				`\n\n### ${p.phasesTitle}\n\n${p.phases.map((x, i) => `${i + 1}. **${x.name}.** ${x.text}`).join('\n')}${s === 'formacion' ? courseText() : ''}\n\n### Errores que se repiten\n\n${p.avoid.map((x) => `- **${x.term}:** ${x.text}`).join('\n')}\n\n` +
 				p.faq.map((q) => `**${q.q}** ${q.a}`).join('\n\n')
 		);
 	}
