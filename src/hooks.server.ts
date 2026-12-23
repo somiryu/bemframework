@@ -19,7 +19,7 @@ const MOVED: Record<string, string> = {
 	'/resources': '/games',
 	'/resources/tools': '/games',
 	'/resources/play-and-learn': '/games',
-	'/learning': '/games/omie-academy'
+	'/learning': '/academy/manifesto'
 };
 
 const DRIVER_PATH = /^\/drivers\/(identity|discovery|empowerment|mastery|relatedness|efficiency|hedonism)$/;
