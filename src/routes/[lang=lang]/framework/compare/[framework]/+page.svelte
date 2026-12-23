@@ -32,7 +32,7 @@
 				myth: 'Una crítica injusta',
 				evidence: '¿Qué evidencia tiene?',
 				bridge: `Cómo se traduce ${n} a BEM`,
-				bridgeSub: hasDrivers ? 'Toca un concepto para ver qué drivers enciende. La correspondencia es una lectura de BEM, no del autor.' : 'La correspondencia es una lectura de BEM, no del autor.',
+				bridgeSub: hasDrivers ? 'Toca un concepto para ver qué drivers enciende. La correspondencia es una lectura nuestra, y el autor no la propone.' : 'La correspondencia es una lectura nuestra, y el autor no la propone.',
 				their: 'En ' + e.short,
 				ours: 'En BEM',
 				when: '¿Cuál uso?',
@@ -40,7 +40,7 @@
 				useBem: 'Usa BEM si…',
 				both: 'Cómo usarlos juntos',
 				brief: 'El mismo encargo, dos lentes',
-				briefNote: 'Ejemplo ilustrativo, no es un proyecto de cliente.',
+				briefNote: 'Es un encargo inventado para poder comparar.',
 				sources: 'Fuentes',
 				others: 'Otras comparaciones'
 			},
@@ -56,7 +56,7 @@
 				myth: 'An unfair criticism',
 				evidence: 'What evidence does it have?',
 				bridge: `How ${n} translates into BEM`,
-				bridgeSub: hasDrivers ? 'Touch a concept to see which drivers light up. The mapping is BEM’s reading, not the author’s.' : 'The mapping is BEM’s reading, not the author’s.',
+				bridgeSub: hasDrivers ? 'Touch a concept to see which drivers light up. The mapping is our own reading, and the author doesn’t propose it.' : 'The mapping is our own reading, and the author doesn’t propose it.',
 				their: 'In ' + e.short,
 				ours: 'In BEM',
 				when: 'Which one should I use?',
@@ -64,7 +64,7 @@
 				useBem: 'Use BEM if…',
 				both: 'How to use them together',
 				brief: 'One brief, two lenses',
-				briefNote: 'Illustrative example, not a client project.',
+				briefNote: 'It is a made-up brief, so that we can compare.',
 				sources: 'Sources',
 				others: 'Other comparisons'
 			}

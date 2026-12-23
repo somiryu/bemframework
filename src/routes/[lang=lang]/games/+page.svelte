@@ -27,25 +27,25 @@
 			es: {
 				seoTitle: 'Juegos de aprendizaje BEM: juegos de votación en vivo y Academia OMIE',
 				seoDesc:
-					'Juegos para aprender diseño motivacional con el framework BEM: juegos de votación en vivo para clases, talleres y charlas, y la Academia OMIE, un curso gamificado de siete misiones.',
+					'Juegos para aprender gamificación con BEM: juegos de votación en vivo para clases, talleres y charlas, y la Academia OMIE, un curso gamificado de siete misiones.',
 				eyebrow: 'Juegos de aprendizaje',
-				title: 'Se aprende diseño motivacional jugando',
+				title: 'Aprende gamificación jugando',
 				answer:
-					'Los juegos de aprendizaje BEM son experiencias que se juegan en este sitio. Los juegos de votación en vivo convierten una clase o un taller en una partida: cada persona vota desde su celular y el proyector revela lo que piensa el grupo. La Academia OMIE es un curso gamificado de siete misiones para aprender el framework.',
+					'Los hicimos para enseñar gamificación, y se juegan aquí mismo, en este sitio. Con los juegos de votación en vivo una clase o un taller se vuelve una partida: cada persona vota desde su celular y el proyector muestra qué piensa el grupo. La Academia OMIE es un curso gamificado de siete misiones para aprender BEM con calma.',
 				join: '¿Tienes un código?',
 				roomLabel: 'Código de sala',
-				roomHelp: 'Para un juego en vivo. Aparece en el proyector.',
+				roomHelp: 'Es para un juego en vivo, y aparece en el proyector.',
 				classLabel: 'Código de clase',
-				classHelp: 'Para la Academia OMIE. Te lo da tu facilitador.',
+				classHelp: 'Es para la Academia OMIE, y te lo da quien facilita tu curso.',
 				enter: 'Entrar',
 				liveEyebrow: 'Juegos de votación en vivo',
 				liveTitle: '¿Qué es un juego de votación en vivo?',
 				liveAnswer:
-					'Es una sesión en la que el contenido se juega en lugar de exponerse. Cada persona entra con un código, sin instalar nada, y vota, apuesta o decide en privado. El proyector muestra lo que emerge del grupo y la conversación parte de ahí. Ningún caso tiene respuesta correcta: el valor está en el desacuerdo.',
+					'Es una sesión en la que el contenido se juega. Entras con un código, sin instalar nada, y votas, apuestas o decides sin que nadie te vea. Después el proyector muestra cómo quedó el grupo y conversamos a partir de ahí. No hay respuestas correctas, así que lo interesante es descubrir en qué no estamos de acuerdo.',
 				screens: [
-					{ n: '01', t: 'Celular', d: 'Cada persona vota, apuesta y decide en privado.' },
-					{ n: '02', t: 'Proyector', d: 'La sala ve cómo se repartió el grupo y qué emergió.' },
-					{ n: '03', t: 'Facilitador', d: 'Controla el ritmo, abre rondas y decide cuándo conversar.' }
+					{ n: '01', t: 'Celular', d: 'Aquí votas, apuestas y decides sin que nadie te vea.' },
+					{ n: '02', t: 'Proyector', d: 'Aquí ve la sala cómo se repartió el grupo.' },
+					{ n: '03', t: 'Facilitador', d: 'Lleva el ritmo, abre las rondas y decide cuándo parar a conversar.' }
 				],
 				see: 'Ver el juego',
 				audience: 'Audiencia',
@@ -57,17 +57,17 @@
 				missions: 'Las siete misiones',
 				methodTitle: '¿Cómo se diseña un juego de aprendizaje BEM?',
 				method:
-					'Cada juego parte de una conducta que se quiere trabajar y de quién va a estar en la sala. Se diseña con las metodologías de Clases y Webinars Gamificados del BEM Brain: disonancia de entrada, ciclo narrativa → acción → feedback por caso, y un cierre que deja a cada persona con una conclusión propia.',
+					'Empezamos por la conducta que queremos trabajar y por quiénes van a estar en la sala. Abrimos con algo que contradiga lo que la gente daba por hecho, en cada caso hay una historia, una acción y un feedback, y cerramos de manera que cada persona se vaya con una conclusión propia. Es el mismo método que usamos para diseñar clases y webinars gamificados.',
 				methodLink: 'Qué es el framework BEM',
-				faqTitle: 'Preguntas frecuentes',
+				faqTitle: 'Lo que suelen preguntarnos',
 				faq: [
 					{
 						q: '¿Hay que instalar algo para jugar?',
-						a: 'No. Se entra desde el navegador del celular con un código o un QR. El facilitador usa un computador y un proyector.'
+						a: 'No. Entras desde el navegador del celular con un código o un QR. Quien facilita usa un computador y un proyector.'
 					},
 					{
 						q: '¿Puedo usar estos juegos con mi equipo o mis estudiantes?',
-						a: 'Sí, en una sesión facilitada. Cada juego se diseñó para una audiencia concreta y se puede adaptar, o se puede diseñar uno nuevo para tu caso.'
+						a: 'Sí, en una sesión con alguien que facilite. Cada juego lo diseñamos para una audiencia concreta, y lo podemos adaptar o diseñar uno nuevo para tu caso.'
 					},
 					{
 						q: '¿En qué idiomas están?',
@@ -75,37 +75,37 @@
 					},
 					{
 						q: '¿Qué diferencia hay entre un juego en vivo y la Academia OMIE?',
-						a: 'Un juego en vivo es una sola sesión de 40 minutos a 2 horas. La Academia es un curso de siete misiones que una clase recorre a lo largo de semanas.'
+						a: 'El juego en vivo es una sola sesión, de 40 minutos a 2 horas. La Academia es un curso de siete misiones que una clase recorre durante semanas.'
 					}
 				],
 				closeTitle: '¿Un juego así para tu equipo?',
 				closeLede:
-					'Partimos del problema de comportamiento que quieres trabajar y de quién va a estar en la sala.',
+					'Cuéntanos qué conducta quieres trabajar y quiénes van a estar en la sala.',
 				closeCta: 'Diseñemos tu juego',
 				closeServices: 'Ver servicios'
 			},
 			en: {
 				seoTitle: 'BEM learning games: live voting games and the OMIE Academy',
 				seoDesc:
-					'Games for learning motivational design with the BEM framework: live voting games for classes, workshops and talks, and the OMIE Academy, a seven-mission gamified course.',
+					'Games for learning gamification with BEM: live voting games for classes, workshops and talks, and the OMIE Academy, a gamified course of seven missions.',
 				eyebrow: 'Learning games',
-				title: 'Motivational design, learned by playing',
+				title: 'Learn gamification by playing',
 				answer:
-					'BEM learning games are experiences you play on this site. Live voting games turn a class or workshop into a game: everyone votes from their phone and the projector reveals what the group thinks. The OMIE Academy is a seven-mission gamified course for learning the framework.',
+					'We made them to teach gamification, and you play them right here, on this site. With live voting games a class or a workshop becomes a match: everyone votes from their phone and the projector shows what the group thinks. The OMIE Academy is a gamified course of seven missions for learning BEM at your own pace.',
 				join: 'Got a code?',
 				roomLabel: 'Room code',
-				roomHelp: 'For a live game. It is shown on the projector.',
+				roomHelp: 'It is for a live game, and it is shown on the projector.',
 				classLabel: 'Class code',
-				classHelp: 'For the OMIE Academy. Your facilitator gives it to you.',
+				classHelp: 'It is for the OMIE Academy, and your course facilitator gives it to you.',
 				enter: 'Join',
 				liveEyebrow: 'Live voting games',
 				liveTitle: 'What is a live voting game?',
 				liveAnswer:
-					'It is a session where content is played instead of presented. Everyone joins with a code, with nothing to install, and votes, bets or decides in private. The projector shows what emerges from the group, and the conversation starts there. No case has a right answer: the value is in the disagreement.',
+					'It is a session where the content is played. You join with a code, with nothing to install, and you vote, bet or decide without anyone seeing you. Then the projector shows how the group came out and we talk from there. There are no right answers, so the interesting part is finding out what we disagree on.',
 				screens: [
-					{ n: '01', t: 'Phone', d: 'Everyone votes, bets and decides in private.' },
-					{ n: '02', t: 'Projector', d: 'The room sees how the group split and what emerged.' },
-					{ n: '03', t: 'Facilitator', d: 'Sets the pace, opens rounds and decides when to talk.' }
+					{ n: '01', t: 'Phone', d: 'Here you vote, bet and decide without anyone seeing you.' },
+					{ n: '02', t: 'Projector', d: 'Here the room sees how the group split.' },
+					{ n: '03', t: 'Facilitator', d: 'Sets the pace, opens the rounds and decides when to stop and talk.' }
 				],
 				see: 'See the game',
 				audience: 'Audience',
@@ -117,17 +117,17 @@
 				missions: 'The seven missions',
 				methodTitle: 'How is a BEM learning game designed?',
 				method:
-					'Each game starts from a behaviour to work on and from who will be in the room. It is designed with the Gamified Classes and Webinars methodologies of the BEM Brain: an opening dissonance, a narrative → action → feedback cycle per case, and a close that leaves everyone with a conclusion of their own.',
+					'We start with the behaviour we want to work on and with who is going to be in the room. We open with something that contradicts what people took for granted, each case has a story, an action and feedback, and we close so that everyone leaves with a conclusion of their own. It is the same method we use to design gamified classes and webinars.',
 				methodLink: 'What the BEM framework is',
-				faqTitle: 'Frequently asked questions',
+				faqTitle: 'What people usually ask us',
 				faq: [
 					{
 						q: 'Do players need to install anything?',
-						a: 'No. They join from their phone’s browser with a code or a QR. The facilitator uses a computer and a projector.'
+						a: 'No. You join from your phone’s browser with a code or a QR. The facilitator uses a computer and a projector.'
 					},
 					{
 						q: 'Can I use these games with my team or students?',
-						a: 'Yes, in a facilitated session. Each game was designed for a specific audience and can be adapted, or a new one can be designed for your case.'
+						a: 'Yes, in a session with a facilitator. We designed each game for a specific audience, and we can adapt it or design a new one for your case.'
 					},
 					{
 						q: 'What languages are they in?',
@@ -139,7 +139,7 @@
 					}
 				],
 				closeTitle: 'A game like this for your team?',
-				closeLede: 'We start from the behaviour you want to work on and from who will be in the room.',
+				closeLede: 'Tell us which behaviour you want to work on and who will be in the room.',
 				closeCta: "Let's design your game",
 				closeServices: 'See services'
 			}

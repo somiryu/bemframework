@@ -15,7 +15,7 @@ import { guideEn } from './en';
 export type { GuideSlug, GuideText, GuideSection } from './types';
 
 /** Fecha de la última revisión contra el cerebro. */
-export const GUIDE_REVIEWED_AT = '2026-12-22';
+export const GUIDE_REVIEWED_AT = '2026-12-23';
 
 export const guide: Record<'es' | 'en', Record<GuideSlug, GuideText>> = { es: guideEs, en: guideEn };
 
@@ -171,26 +171,26 @@ export const guideOrder: GuideSlug[] = guideGroups.flatMap((g) => g.topics);
 export const guideIntro = {
 	es: {
 		seoTitle: 'Guía de diseño de gamificación: metas, feedback e incentivos | BEM',
-		seoDesc: 'Once temas para diseñar gamificación que dure: metas, feedback, bucles, puntos, incentivos, competencia, fallo, medición y adopción de IA. Con ejercicios.',
+		seoDesc: 'Once temas para diseñar gamificación que dure: metas, feedback, bucles, puntos, incentivos, competencia, fallo, medición y adopción de IA. Cada uno con su ejercicio.',
 		title: '¿Cómo se diseña gamificación que dure?',
 		answer:
-			'Se empieza por lo que la persona quiere lograr, no por los premios. La guía BEM recorre once decisiones de diseño, de las metas a la medición. Cada tema responde una pregunta concreta, trae un ejercicio para sentir el efecto y termina con una lista para revisar tu propio sistema.',
+			'Empieza por lo que la persona quiere lograr y deja los premios para el final. En esta guía recorremos once decisiones de diseño, desde las metas hasta la medición. Cada tema responde una pregunta, trae un ejercicio para que sientas el efecto en carne propia y termina con una lista para revisar tu propio sistema.',
 		symptomTitle: '¿Qué está pasando en tu sistema?',
-		symptomLede: 'Escoge lo que más se parezca y te llevamos al tema que lo explica.',
+		symptomLede: 'Escoge lo que más se te parezca y te llevamos al tema que lo explica.',
 		allTitle: 'Los once temas',
-		reviewed: 'Revisado contra el BEM Brain',
-		hyp: 'Todo lo que propone esta guía es una hipótesis de diseño: explica por qué algo podría funcionar y se prueba con las personas que lo van a usar. BEM no predice conductas.'
+		reviewed: 'Actualizado',
+		hyp: 'Lee cada propuesta de esta guía como una hipótesis de diseño. Te contamos por qué algo podría funcionar, y después hay que probarlo con las personas que lo van a usar, porque BEM no predice conductas.'
 	},
 	en: {
 		seoTitle: 'Gamification design guide: goals, feedback and incentives | BEM',
-		seoDesc: 'Eleven topics for designing gamification that lasts: goals, feedback, loops, points, incentives, competition, failure, metrics and AI adoption. With exercises.',
+		seoDesc: 'Eleven topics for designing gamification that lasts: goals, feedback, loops, points, incentives, competition, failure, metrics and AI adoption. Each one with its exercise.',
 		title: 'How do you design gamification that lasts?',
 		answer:
-			'You start from what the person wants to achieve, not from the prizes. The BEM guide covers eleven design decisions, from goals to measurement. Each topic answers one concrete question, includes an exercise so you can feel the effect and ends with a checklist to review your own system.',
+			'Start from what the person wants to achieve and leave the prizes for the end. In this guide we go through eleven design decisions, from goals to measurement. Each topic answers one question, brings an exercise so that you can feel the effect for yourself and ends with a list to review your own system.',
 		symptomTitle: 'What is happening in your system?',
-		symptomLede: 'Pick the closest match and we will take you to the topic that explains it.',
+		symptomLede: 'Pick the one that sounds most like yours and we will take you to the topic that explains it.',
 		allTitle: 'The eleven topics',
-		reviewed: 'Reviewed against the BEM Brain',
-		hyp: 'Everything this guide proposes is a design hypothesis: it explains why something might work, and it is tested with the people who will use it. BEM does not predict behaviour.'
+		reviewed: 'Updated',
+		hyp: 'Read each proposal in this guide as a design hypothesis. We tell you why something might work, and then it has to be tested with the people who will use it, because BEM does not predict behaviour.'
 	}
 };

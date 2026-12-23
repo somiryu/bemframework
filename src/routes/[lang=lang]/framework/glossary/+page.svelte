@@ -48,24 +48,24 @@
 		{
 			es: {
 				seoTitle: 'Glosario BEM: términos de gamificación y diseño motivacional',
-				seoDesc: `Glosario del framework BEM: ${glossary.length} términos de gamificación, motivación y diseño de juegos (GFR, drivers, MCPFT, feedback, metas), definidos desde el BEM Brain.`,
+				seoDesc: `Glosario del framework BEM: ${glossary.length} términos de gamificación, motivación y diseño de juegos (GFR, drivers, MCPFT, feedback, metas), explicados uno por uno.`,
 				eyebrow: 'Framework · Glosario',
 				title: 'Glosario BEM',
-				answer: `El glosario BEM reúne ${glossary.length} términos que el framework usa con un significado preciso: los siete drivers y sus subarquetipos, el modelo GFR (metas, feedback y recompensa neurológica), el espectro MCPFT, tipos de bucles y conceptos de las ciencias del comportamiento. Las definiciones salen directamente del BEM Brain.`,
-				synced: 'Sincronizado con el BEM Brain',
+				answer: `Aquí están los ${glossary.length} términos que en BEM usamos con un significado propio: los siete drivers y sus subarquetipos, el modelo GFR (metas, feedback y recompensa neurológica), el espectro MCPFT, los tipos de bucles y varios conceptos de las ciencias del comportamiento. Si una palabra te suena rara en otra página, búscala aquí.`,
+				synced: 'Actualizado',
 				search: 'Buscar un término',
-				none: 'Ningún término coincide con la búsqueda.',
+				none: 'No encontramos ese término. Prueba con otra palabra.',
 				back: 'Volver a ¿Qué es BEM?'
 			},
 			en: {
 				seoTitle: 'BEM glossary: gamification and motivational design terms',
-				seoDesc: `Glossary of the BEM framework: ${glossary.length} terms on gamification, motivation and game design (GFR, drivers, MCPFT, feedback, goals), defined from the BEM Brain.`,
+				seoDesc: `Glossary of the BEM framework: ${glossary.length} terms on gamification, motivation and game design (GFR, drivers, MCPFT, feedback, goals), explained one by one.`,
 				eyebrow: 'Framework · Glossary',
 				title: 'BEM glossary',
-				answer: `The BEM glossary gathers ${glossary.length} terms the framework uses with a precise meaning: the seven drivers and their sub-archetypes, the GFR model (goals, feedback and neurological reward), the MCPFT spectrum, loop types and behavioural-science concepts. Definitions come straight from the BEM Brain and are written in Spanish.`,
-				synced: 'Synced with the BEM Brain',
+				answer: `These are the ${glossary.length} terms we use in BEM with a meaning of their own: the seven drivers and their sub-archetypes, the GFR model (goals, feedback and neurological reward), the MCPFT spectrum, loop types and several behavioural-science concepts. If a word sounds odd on another page, look it up here. The definitions are written in Spanish.`,
+				synced: 'Updated',
 				search: 'Search a term',
-				none: 'No term matches your search.',
+				none: 'We couldn’t find that term. Try another word.',
 				back: 'Back to What is BEM?'
 			}
 		}[lang]
@@ -218,6 +218,8 @@
 		margin-top: var(--s-sm);
 	}
 	.term {
+		min-width: 0;
+		overflow-wrap: anywhere;
 		background: var(--c-surface);
 		border: 1px solid var(--c-rule);
 		border-radius: var(--r-md);

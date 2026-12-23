@@ -17,11 +17,11 @@
 				],
 				qs: ['¿Puedo lograrlo?', '¿Me importa?', '¿Vale lo que me cuesta?'],
 				a: ['No', 'Tal vez', 'Sí'],
-				none: 'Tres veces no. Se deja para el último día.',
-				some: 'Todavía hay un «no». Las otras respuestas no lo compensan.',
-				almost: 'Ya no hay ningún «no», pero hay dudas. Prueba otra palanca.',
-				ok: (n: number) => (n < 7 ? `Tres veces sí con ${n} palancas. No hizo falta moverlas todas.` : 'Tres veces sí. Prueba a apagar algunas: con menos también funciona.'),
-				note: 'Ejemplo ilustrativo. El peso de cada palanca cambia con cada persona: por eso se prueba.'
+				none: 'Tres veces no. Esto se queda para el último día.',
+				some: 'Todavía hay un «no», y las otras respuestas no alcanzan a compensarlo.',
+				almost: 'Ya no hay ningún «no», aunque quedan dudas. Prueba otra palanca.',
+				ok: (n: number) => (n < 7 ? `Tres veces sí con ${n} palancas, y no hizo falta moverlas todas.` : 'Tres veces sí. Prueba a apagar algunas, que con menos también funciona.'),
+				note: 'Es un ejemplo ilustrativo. A cada persona le pesan distinto las palancas, así que siempre hay que probar.'
 			},
 			en: {
 				goal: 'Complete the customer service module',
@@ -37,11 +37,11 @@
 				],
 				qs: ['Can I do it?', 'Do I care?', 'Is it worth the cost?'],
 				a: ['No', 'Maybe', 'Yes'],
-				none: 'Three times no. It gets left for the last day.',
-				some: 'There is still a “no”. The other answers don’t make up for it.',
-				almost: 'No “no” left, but there are doubts. Try another lever.',
-				ok: (n: number) => (n < 7 ? `Three times yes with ${n} levers. You didn’t need to move them all.` : 'Three times yes. Try switching some off: fewer also work.'),
-				note: 'Illustrative example. The weight of each lever changes from person to person: that is why you test it.'
+				none: 'Three times no. This is staying put until the last day.',
+				some: 'There is still a “no”, and the other answers can’t make up for it.',
+				almost: 'There is no “no” left, although some doubts remain. Try another lever.',
+				ok: (n: number) => (n < 7 ? `Three times yes with ${n} levers, and you didn’t need to move them all.` : 'Three times yes. Try switching some off, because it works with fewer too.'),
+				note: 'This is an illustrative example. The levers weigh differently for each person, so you always have to test.'
 			}
 		}[lang]
 	);

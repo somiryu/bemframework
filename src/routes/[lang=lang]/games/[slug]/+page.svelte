@@ -29,15 +29,15 @@
 				players: 'Participantes',
 				language: 'Idioma',
 				needs: 'Se necesita',
-				needsText: 'Proyector, internet y un celular por persona. Nada que instalar.',
+				needsText: 'Un proyector, internet y un celular por persona. No hay que instalar nada.',
 				howTitle: `¿Cómo se juega ${g.title}?`,
 				trainsTitle: '¿Qué entrena?',
-				takeaway: 'Lo que se lleva cada persona',
+				takeaway: 'Lo que te llevas',
 				concepts: 'Conceptos BEM en juego',
-				designTitle: 'Decisiones de diseño',
-				faqTitle: 'Preguntas frecuentes',
+				designTitle: 'Por qué lo diseñamos así',
+				faqTitle: 'Lo que suelen preguntarnos',
 				join: '¿Estás en la sesión?',
-				joinText: 'Escribe el código que aparece en el proyector.',
+				joinText: 'Escribe el código que ves en el proyector.',
 				enter: 'Entrar',
 				ctaTitle: '¿Quieres este juego, o uno así, para tu grupo?',
 				cta: 'Hablemos',
@@ -52,15 +52,15 @@
 				players: 'Players',
 				language: 'Language',
 				needs: 'You need',
-				needsText: 'A projector, internet and one phone per person. Nothing to install.',
+				needsText: 'A projector, internet and one phone per person. There is nothing to install.',
 				howTitle: `How do you play ${g.title}?`,
 				trainsTitle: 'What does it train?',
-				takeaway: 'What each person takes away',
+				takeaway: 'What you take with you',
 				concepts: 'BEM concepts at play',
-				designTitle: 'Design decisions',
-				faqTitle: 'Frequently asked questions',
+				designTitle: 'Why we designed it this way',
+				faqTitle: 'What people usually ask us',
 				join: 'Are you in the session?',
-				joinText: 'Type the code shown on the projector.',
+				joinText: 'Type the code you see on the projector.',
 				enter: 'Join',
 				ctaTitle: 'Want this game, or one like it, for your group?',
 				cta: "Let's talk",
@@ -385,6 +385,7 @@
 	}
 	.join__row input {
 		flex: 1;
+		width: 100%; /* sin esto, el ancho propio del campo ensancha la columna en celular */
 		min-width: 0;
 		font-family: var(--f-mono);
 		letter-spacing: 0.12em;

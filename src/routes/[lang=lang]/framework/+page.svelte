@@ -128,15 +128,15 @@
 						<div>
 							<h3 class="try">{lang === 'es' ? 'Pruébalo: para en tres segundos' : 'Try it: stop at three seconds'}</h3>
 							<p>{lang === 'es'
-								? 'La meta es la misma en las tres rondas. Sólo cambia el feedback. Fíjate en cuál de las tres te ayuda a mejorar, y en qué momento sientes satisfacción de verdad.'
-								: 'The goal is the same in all three rounds. Only the feedback changes. Notice which one helps you improve, and when you feel real satisfaction.'}</p>
+								? 'Vas a jugar tres rondas con la misma meta y un feedback distinto en cada una. Fíjate en cuál te ayuda a mejorar, y en qué momento sientes satisfacción de verdad.'
+								: 'You are going to play three rounds with the same goal and different feedback in each one. Notice which one helps you improve, and when you feel real satisfaction.'}</p>
 						</div>
 						<div use:reveal><FeedbackLab {lang} /></div>
 					</div>
 				{:else if s.id === 'mcpft'}
 					<Spectrum {lang} />
 				{:else if s.id === 'principios'}
-					<h3 class="try">{lang === 'es' ? 'Cuando los principios se rompen: tres casos reales' : 'When the principles break: three real cases'}</h3>
+					<h3 class="try">{lang === 'es' ? 'Tres casos reales en los que algo salió mal' : 'Three real cases where something went wrong'}</h3>
 					<div use:reveal><CaseFiles {lang} /></div>
 				{/if}
 			</div>

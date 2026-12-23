@@ -15,7 +15,7 @@
 					['Subiste al 209. La distancia con el primero creció.', 'Eres tercero. Sara te lleva 60 puntos.'],
 					['Vas en el 206. Con este ritmo no llegas nunca.', 'Eres segundo. La próxima semana puede cambiar todo.']
 				],
-				end: 'Hiciste exactamente lo mismo en las dos. Una te dijo que no importa; la otra, qué hacer el lunes.',
+				end: 'Hiciste exactamente lo mismo en las dos. Con la primera dan ganas de rendirse, y con la segunda ya sabes qué hacer el lunes.',
 				reset: 'Reiniciar'
 			},
 			en: {
@@ -30,7 +30,7 @@
 					['You climbed to 209. The gap with first place grew.', 'You are third. Sara is 60 points ahead.'],
 					['You are number 206. At this pace you will never get there.', 'You are second. Next week could change everything.']
 				],
-				end: 'You did exactly the same in both. One told you it doesn’t matter; the other, what to do on Monday.',
+				end: 'You did exactly the same in both. The first makes you want to give up, and with the second you already know what to do on Monday.',
 				reset: 'Restart'
 			}
 		}[lang]

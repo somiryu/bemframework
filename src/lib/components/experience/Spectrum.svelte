@@ -8,8 +8,8 @@
 	const act = $derived(spectrum.activities[a]);
 	const t = $derived(
 		{
-			es: { want: 'Quiero hacerlo', must: 'Me toca hacerlo', slider: 'Mueve la actividad por el espectro', same: 'La actividad no cambió. Cambió la razón para hacerla.' },
-			en: { want: 'I want to', must: 'I have to', slider: 'Move the activity along the spectrum', same: 'The activity did not change. The reason for doing it did.' }
+			es: { want: 'Quiero hacerlo', must: 'Me toca hacerlo', slider: 'Mueve la actividad por el espectro', same: 'Sigue siendo la misma actividad, y lo que cambió fue tu razón para hacerla.' },
+			en: { want: 'I want to', must: 'I have to', slider: 'Move the activity along the spectrum', same: 'It is still the same activity, and what changed was your reason for doing it.' }
 		}[lang]
 	);
 </script>

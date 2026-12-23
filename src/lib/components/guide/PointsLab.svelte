@@ -8,16 +8,16 @@
 				ten: 'Multiplicar todo por diez',
 				pct: (p: string) => `Mateo lleva un ${p} % más`,
 				say: ['«Me dobla. No lo alcanzo»', '«Va lejos»', '«Va adelante»', '«Estamos empatados»'],
-				note: ['La misma ventaja se siente enorme al principio. Una partida pareja puede sentirse perdida en el primer minuto.', 'La brecha todavía pesa. Aquí conviene mostrar cuánto falta, no quién va primero.', 'La diferencia empieza a parecer alcanzable.', 'Dos puntos ya no dicen nada. La carrera sigue abierta para los dos.'],
-				x10: 'Todo creció diez veces y la sensación es la misma: cambió el número, no la proporción.'
+				note: ['La misma ventaja se siente enorme al comienzo. Van parejos, y Luna ya cree que perdió en el primer minuto.', 'La brecha todavía pesa. Aquí le ayudaría más ver cuánto le falta que ver quién va primero.', 'La diferencia empieza a parecer alcanzable.', 'A estas alturas dos puntos ya no dicen nada, y cualquiera de los dos puede ganar.'],
+				x10: 'Todo creció diez veces y se siente igual, porque la proporción es la misma.'
 			},
 			en: {
 				range: 'Points Luna has',
 				ten: 'Multiply everything by ten',
 				pct: (p: string) => `Mateo has ${p}% more`,
 				say: ['“He has double. I can’t catch up”', '“He’s far ahead”', '“He’s ahead”', '“We’re level”'],
-				note: ['The same lead feels huge at the start. An even game can feel lost in the first minute.', 'The gap still weighs. Here it helps to show how far to go, not who is first.', 'The difference starts to look reachable.', 'Two points say nothing now. The race is open for both.'],
-				x10: 'Everything grew tenfold and it feels the same: the number changed, not the proportion.'
+				note: ['The same lead feels huge at the start. They are level, and Luna already thinks she lost in the first minute.', 'The gap still weighs. Here it would help her more to see how far she has to go than to see who is first.', 'The difference starts to look reachable.', 'By now two points say nothing, and either of them can win.'],
+				x10: 'Everything grew tenfold and it feels the same, because the proportion is the same.'
 			}
 		}[lang]
 	);

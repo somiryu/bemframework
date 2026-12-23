@@ -19,7 +19,7 @@ import type { Lang } from './site';
 import type { DriverSlug } from './drivers';
 
 /** Fecha de la última revisión de este contenido contra el cerebro. */
-export const FRAMEWORK_REVIEWED_AT = '2026-12-22';
+export const FRAMEWORK_REVIEWED_AT = '2026-12-23';
 
 export type Family = 'lila' | 'verde' | 'naranja' | 'rojo';
 
@@ -38,8 +38,8 @@ export const driverEntries: DriverEntry[] = [
 		family: 'lila',
 		name: { es: 'Identidad Épica y Propósito', en: 'Epic Identity & Purpose' },
 		summary: {
-			es: 'El driver de nivel más alto: sentido a largo plazo, ideologías y sistemas de creencias. Mueve a quien siente que sus acciones contribuyen a una causa mayor que sí mismo.',
-			en: 'The highest-level driver: long-term meaning, ideologies and belief systems. It moves people who feel their actions contribute to a cause greater than themselves.'
+			es: 'Es el driver de más alto nivel. Tiene que ver con las causas, las creencias y la sensación de que lo que haces aporta a algo más grande que tú.',
+			en: 'It is the highest-level driver. It has to do with causes, beliefs and the feeling that what you do adds to something bigger than you.'
 		},
 		archetypes: { es: 'Ideólogo · Reaccionario', en: 'Ideologist · Reactionary' }
 	},
@@ -48,8 +48,8 @@ export const driverEntries: DriverEntry[] = [
 		family: 'verde',
 		name: { es: 'Descubrimiento y Creatividad', en: 'Discovery & Creativity' },
 		summary: {
-			es: 'Curiosidad, incertidumbre y lo desconocido. Invita a explorar, experimentar, tomar riesgos y resolver misterios.',
-			en: 'Curiosity, uncertainty and the unknown. It invites people to explore, experiment, take risks and solve mysteries.'
+			es: 'La curiosidad por saber qué hay detrás de la puerta. Mueve a quien disfruta explorar, experimentar, arriesgarse y resolver misterios.',
+			en: 'The curiosity to know what is behind the door. It moves people who enjoy exploring, experimenting, taking risks and solving mysteries.'
 		},
 		archetypes: { es: 'Explorador · Experimentador', en: 'Explorer · Experimenter' }
 	},
@@ -58,8 +58,8 @@ export const driverEntries: DriverEntry[] = [
 		family: 'verde',
 		name: { es: 'Empoderamiento y Control', en: 'Empowerment & Control' },
 		summary: {
-			es: 'Autonomía, competencia y decisión estratégica. Responde a la necesidad de ejercer influencia sobre un sistema y de alcanzar certeza.',
-			en: 'Autonomy, competition and strategic choice. It answers the need to exert influence over a system and to reach certainty.'
+			es: 'El gusto de decidir y ver que tu decisión cambió algo. Incluye la autonomía, las ganas de competir y las de tener el sistema bajo control.',
+			en: 'The pleasure of deciding and seeing that your decision changed something. It includes autonomy, the urge to compete and the urge to have the system under control.'
 		},
 		archetypes: { es: 'Competidor · Escalador', en: 'Competitor · Climber' }
 	},
@@ -68,8 +68,8 @@ export const driverEntries: DriverEntry[] = [
 		family: 'naranja',
 		name: { es: 'Maestría y Progreso', en: 'Mastery & Progress' },
 		summary: {
-			es: 'Desarrollo de habilidad, autosuficiencia y superación de retos. Se alimenta de bucles de aprendizaje y curvas de dificultad equilibradas (flujo).',
-			en: 'Skill development, self-reliance and overcoming challenges. It feeds on learning loops and balanced difficulty curves (flow).'
+			es: 'Las ganas de volverse bueno en algo. Crece con retos que suben de dificultad al mismo ritmo que tu habilidad, que es lo que se conoce como flujo.',
+			en: 'Wanting to get good at something. It grows with challenges that get harder at the same pace as your skill, which is what we know as flow.'
 		},
 		archetypes: { es: 'Logrador · Hacker', en: 'Achiever · Hacker' }
 	},
@@ -78,8 +78,8 @@ export const driverEntries: DriverEntry[] = [
 		family: 'naranja',
 		name: { es: 'Relacionamiento y Empatía', en: 'Relatedness & Empathy' },
 		summary: {
-			es: 'Interacción social, confianza, cooperación y comunidad. Atiende la necesidad de vínculo y de evitar el aislamiento.',
-			en: 'Social interaction, trust, cooperation and community. It addresses the need for bonds and for avoiding isolation.'
+			es: 'Hacer las cosas con otros y por otros. Incluye la confianza, la cooperación y las ganas de pertenecer a un grupo.',
+			en: 'Doing things with others and for others. It includes trust, cooperation and the wish to belong to a group.'
 		},
 		archetypes: { es: 'Jugador de equipo · Cuidador', en: 'Team Player · Nurturer' }
 	},
@@ -88,8 +88,8 @@ export const driverEntries: DriverEntry[] = [
 		family: 'rojo',
 		name: { es: 'Eficiencia y Productividad', en: 'Efficiency & Economic Productivity' },
 		summary: {
-			es: 'Gestión de recursos, optimización y ahorro de tiempo. Aprovecha el deseo de minimizar el esfuerzo desperdiciado y maximizar el resultado.',
-			en: 'Resource management, optimisation and time saving. It taps the desire to minimise wasted effort and maximise outcomes.'
+			es: 'Lograr lo mismo con menos. Mueve a quien disfruta administrar recursos, optimizar y ahorrarse pasos.',
+			en: 'Getting the same result with less. It moves people who enjoy managing resources, optimising and saving themselves a few steps.'
 		},
 		archetypes: { es: 'Gestor · Gastador', en: 'Manager · Spender' }
 	},
@@ -98,8 +98,8 @@ export const driverEntries: DriverEntry[] = [
 		family: 'rojo',
 		name: { es: 'Hedonismo y Estética', en: 'Hedonism & Aesthetic Pleasure' },
 		summary: {
-			es: 'La experiencia emocional, sensorial y estética de un sistema: belleza, comodidad y asombro, evitando el displacer.',
-			en: 'The emotional, sensory and aesthetic experience of a system: beauty, comfort and awe, while avoiding displeasure.'
+			es: 'El placer de usar algo que se ve, suena y se siente bien, y las ganas de evitar lo incómodo.',
+			en: 'The pleasure of using something that looks, sounds and feels good, and the wish to avoid discomfort.'
 		},
 		archetypes: { es: 'Compositor · Limpiador', en: 'Composer · Cleaner' }
 	}
@@ -169,25 +169,25 @@ export const framework: Record<
 		title: '¿Qué es el framework BEM?',
 		answer:
 			'BEM (Behavior, Experience, Meaning) es una forma de diseñar gamificación que junta el diseño de juegos, las teorías de la motivación humana y el diseño de sistemas. La usamos en productos, cursos, equipos y eventos para que la gente tenga razones propias para participar, aprenda algo por el camino y pueda seguir por su cuenta.',
-		reviewed: 'Revisado contra el BEM Brain',
+		reviewed: 'Actualizado',
 		sections: [
 			{
 				id: 'paradigmas',
 				q: '¿Qué significan Behavior, Experience y Meaning?',
 				answer:
-					'Son los tres paradigmas con que BEM evalúa y estructura un diseño. Conducta: crear las condiciones para que emerja el comportamiento sin coaccionarlo. Experiencia: optimizar la vivencia del jugador, no la monetización ni la adicción. Sentido: que la persona salga del sistema mejor de lo que entró.',
+					'Son los tres paradigmas de BEM, y los usamos como preguntas para revisar cualquier diseño. Behavior pregunta por qué haría alguien esto si nadie lo obligara, Experience pregunta cómo se siente mientras lo hace, y Meaning, qué se lleva cuando termina. Si alguna no tiene buena respuesta, volvemos al papel, por muy bonitos que hayan quedado los puntos.',
 				points: [
 					{
 						term: 'Behavior · Conducta',
-						text: 'Arquitectura de decisión y señales de información en vez de premios y castigos externos; sin técnicas manipuladoras.'
+						text: 'Miramos qué puede decidir la persona y qué información tiene para hacerlo. Queremos que la conducta aparezca porque le ve sentido, así que los trucos para manipular se quedan por fuera.'
 					},
 					{
 						term: 'Experience · Experiencia',
-						text: 'Cada mecánica y cada señal de feedback se diseña para provocar la emoción y la tensión adecuadas: un sistema que se disfruta por sí mismo.'
+						text: 'Cada mecánica y cada feedback busca provocar una emoción. Queremos que usar el sistema dé gusto, como da gusto correr y saltar en un buen juego de plataformas aunque no haya nada que ganar.'
 					},
 					{
 						term: 'Meaning · Sentido',
-						text: 'Ciclos de aprendizaje completos en lugar de bucles de llamado a la acción: gestionar complejidad, información y dificultad para que la persona crezca.'
+						text: 'Vamos subiendo la dificultad y la información para que la persona aprenda algo de verdad, y que eso le sirva también cuando cierre la aplicación.'
 					}
 				]
 			},
@@ -195,19 +195,19 @@ export const framework: Record<
 				id: 'gfr',
 				q: '¿Qué es el modelo GFR?',
 				answer:
-					'GFR (Goals, Feedback, Reward) es la gramática con la que BEM describe toda interacción. Las metas dan dirección y anticipación; el feedback comunica el cambio de estado y el progreso; y la recompensa es la respuesta neurológica de la persona al recibir ese feedback. El diseñador no entrega recompensas: diseña metas y feedback.',
+					'GFR (Goals, Feedback, Reward) es la forma en que describimos cualquier interacción. Una meta te da una dirección y ganas de llegar, el feedback te cuenta qué cambió con lo que hiciste, y la recompensa es lo que pasa en tu cerebro al recibirlo. Por eso quien diseña trabaja sobre las metas y el feedback, y la recompensa ocurre en la persona.',
 				points: [
 					{
 						term: 'G · Metas',
-						text: 'Generan atracción y anticipación. Pueden ser narrativas, principales o secundarias, de acción (repetibles) o de estado (exigen estrategia).'
+						text: 'Te dan ganas de llegar a algún lado. Hay metas narrativas, principales y secundarias, y también metas de acción, que se repiten, y metas de estado, que piden estrategia.'
 					},
 					{
 						term: 'F · Feedback',
-						text: 'No es sólo evaluación: es la condición que hace posible la interacción. Puede ser inmediato, diferido o programado; el feedback del fallo reduce la incertidumbre y permite reintentar.'
+						text: 'Sin él no hay interacción, porque nadie sabría qué pasó. Puede llegar de inmediato, más tarde o en momentos programados, y cuando algo sale mal es todavía más importante, porque da una pista para volver a intentarlo.'
 					},
 					{
 						term: 'R · Recompensa neurológica',
-						text: 'Autoeficacia, satisfacción, alivio o logro en el jugador. Los puntos, medallas o bonos no son recompensas sino metas diferidas.'
+						text: 'Es sentirte capaz, el alivio o la satisfacción de haberlo logrado, y pasa en la cabeza de quien juega. A los puntos, las medallas y los bonos los llamamos metas diferidas.'
 					}
 				]
 			},
@@ -215,63 +215,63 @@ export const framework: Record<
 				id: 'mcpft',
 				q: '¿Qué es el modelo MCPFT?',
 				answer:
-					'MCPFT clasifica las actividades de un sistema según su espectro motivacional: Misiones, Retos (Challenges), Placer, Farming y Tareas. Va de la actividad voluntaria y con propósito a la obligatoria que se hace para evitar consecuencias. Sirve para alinear lo que se pide a las personas con lo que las mueve.',
+					'MCPFT ordena las actividades de un sistema según las ganas con que la gente las hace: Misiones, Retos (Challenges), Placer, Farming y Tareas. En un extremo está lo que haces porque te importa, y en el otro, lo que haces para que no te regañen. Nos ayuda a ver si lo que estamos pidiendo tiene algo que ver con lo que mueve a la persona.',
 				points: [
-					{ term: 'Misiones', text: 'Actividades voluntarias de alto propósito, ligadas a la Identidad Épica.' },
-					{ term: 'Retos', text: 'Difíciles pero alcanzables, para Maestría y Descubrimiento: completarlos es el flujo.' },
-					{ term: 'Placer', text: 'Voluntarias y de bajo esfuerzo cognitivo, buscadas por Hedonismo.' },
-					{ term: 'Farming', text: 'Trabajo por un resultado, centrado en la Eficiencia: la actividad no vale por sí misma.' },
-					{ term: 'Tareas', text: 'Obligaciones para evitar consecuencias negativas; vulneran la autonomía.' }
+					{ term: 'Misiones', text: 'Las haces porque quieres y porque sientes que aportan a algo más grande. Van de la mano de la Identidad Épica.' },
+					{ term: 'Retos', text: 'Son difíciles, pero crees que puedes. Le hablan a la Maestría y al Descubrimiento, y son el terreno del flujo.' },
+					{ term: 'Placer', text: 'Las haces porque se sienten bien y casi no piden esfuerzo mental. Son las favoritas del Hedonismo.' },
+					{ term: 'Farming', text: 'Matas al mismo monstruo cien veces porque suelta la espada que necesitas. Lo que te importa es el resultado, y por eso se relaciona con la Eficiencia.' },
+					{ term: 'Tareas', text: 'Las haces para evitarte un problema, como llenar el informe de gastos. Son las que más chocan con la autonomía.' }
 				]
 			},
 			{
 				id: 'principios',
 				q: '¿Cuáles son los principios de diseño BEM?',
 				answer:
-					'BEM busca agencia real: decisiones voluntarias con consecuencias perceptibles. Prioriza la motivación integrada sobre la regulatoria, trata los drivers como generadores de hipótesis que se prueban (no como predictores) y exige que actividades, metas, feedback e incentivos estén alineados con el mismo driver.',
+					'Son cuatro ideas que revisamos en cada proyecto. La gente tiene que tomar decisiones que de verdad cambien algo, y los motivos deberían salir de la actividad misma. Los drivers nos sirven para plantear hipótesis que después probamos. Y las actividades, las metas, el feedback y los incentivos tienen que hablarle al mismo driver.',
 				points: [
 					{
 						term: 'Agencia y decisiones significativas',
-						text: 'El aprendizaje emerge del feedback de las decisiones, no de rutas lineales obligatorias.'
+						text: 'Uno aprende viendo qué pasa después de decidir. Un recorrido en línea recta, donde sólo queda darle a «siguiente», enseña muy poco.'
 					},
 					{
 						term: 'Motivación integrada sobre regulatoria',
-						text: 'Premios descontextualizados erosionan la autonomía; las consecuencias alineadas con la actividad la enriquecen.'
+						text: 'Un premio que no tiene relación con la actividad le va quitando autonomía a la persona. Una consecuencia que sale de la misma actividad le suma.'
 					},
 					{
 						term: 'Drivers como hipótesis',
-						text: 'Cada mecánica es una hipótesis sobre cómo motivar a un perfil; se implementa y se mide.'
+						text: 'Cuando decimos que una mecánica le va a gustar a alguien, estamos apostando. La ponemos a prueba, medimos y a veces nos toca aceptar que nos equivocamos.'
 					},
 					{
 						term: 'Alineación GFR',
-						text: 'Actividades, metas, feedback e incentivos diferidos hablan al mismo driver, en el mismo canal emocional.'
+						text: 'Si la actividad le habla a la Maestría y el incentivo a la Eficiencia, la gente recibe dos mensajes distintos. Procuramos que todo vaya por el mismo canal.'
 					}
 				]
 			}
 		],
 		driversTitle: '¿Cuáles son los siete drivers intrínsecos de BEM?',
 		driversAnswer:
-			'Los siete drivers son las necesidades motivacionales con que BEM lee a las personas: Identidad Épica, Descubrimiento, Empoderamiento, Maestría, Relacionamiento, Eficiencia y Hedonismo. Cada uno tiene subarquetipos de conducta. Se agrupan en cuatro familias de color, y cada familia expresa una tensión motivacional.',
+			'Son siete necesidades que mueven a la gente, y con ellas tratamos de entender para quién diseñamos: Identidad Épica, Descubrimiento, Empoderamiento, Maestría, Relacionamiento, Eficiencia y Hedonismo. Cada una tiene subarquetipos, que son formas distintas de comportarse, y las agrupamos en cuatro familias de color según la tensión que comparten.',
 		familiesNote:
-			'En BEM los colores sólo se refieren a drivers. No hay metas «verdes» o «rojas»: para hablar del sabor motivacional de una meta se nombra el driver.',
+			'Los colores sólo hablan de drivers. Si quieres describir una meta, nombra el driver al que le habla, porque decir que es «verde» o «roja» no le aclara nada a nadie.',
 		archetypesLabel: 'Subarquetipos',
-		faqTitle: 'Preguntas frecuentes',
+		faqTitle: 'Lo que suelen preguntarnos',
 		faq: [
 			{
 				q: '¿BEM es lo mismo que gamificación con puntos, insignias y tablas (PBL)?',
-				a: 'No. BEM trata los puntos, insignias y tablas como un lenguaje de señales, no como la mecánica. El diseño empieza por la conducta que se quiere sostener y el driver que la mueve; las señales llegan después, al servicio del feedback.'
+				a: 'BEM también usa puntos, insignias y tablas, pero como un lenguaje para dar información. Antes de llegar a ellos definimos qué conducta buscamos y qué driver la mueve. Si después de eso ayudan a contar algo útil, los ponemos.'
 			},
 			{
 				q: '¿Para qué tipo de proyectos sirve BEM?',
-				a: 'Para cualquier sistema donde la motivación importe: aprendizaje y formación, cultura organizacional y RRHH, producto digital y SaaS, campañas de mercadeo, lealtad, eventos y experiencias. Cada contexto tiene su propio método, y puedes leer los siete en la sección de servicios.'
+				a: 'Para casi cualquier lugar donde haga falta que la gente quiera participar: cursos, cultura de empresa y recursos humanos, productos digitales, campañas, programas de lealtad, webinars y eventos. Cada contexto tiene su propio método, y puedes leer los siete en la sección de servicios.'
 			},
 			{
 				q: '¿En qué se diferencia BEM de Octalysis o del Hexad?',
-				a: 'Octalysis y el Hexad ayudan a leer la motivación. BEM añade lo que suele faltar: una forma de convertir esa lectura en arquitectura concreta (metas, feedback, ciclos e incentivos alineados) y de probarla como hipótesis.'
+				a: 'Octalysis y el Hexad ayudan muy bien a entender qué mueve a la gente. BEM le dedica más tiempo al paso siguiente, que es convertir esa lectura en metas, feedback, ciclos e incentivos concretos, y ponerlos a prueba como una hipótesis. En la comparación puedes mirar cada uno con calma.'
 			},
 			{
 				q: '¿Quién creó BEM?',
-				a: 'Javier Velásquez, diseñador de juegos y gamificación con más de doce años de práctica, a partir de su trabajo con empresas, universidades y su propia academia de formación (OMIE).'
+				a: 'Lo creó Javier Velásquez, que lleva más de doce años diseñando juegos y gamificación. Salió de su trabajo con empresas, con universidades y con OMIE, su academia de formación.'
 			}
 		],
 		more: { glossary: 'Glosario BEM', compare: 'BEM frente a otros frameworks', games: 'Aprende BEM jugando' }
@@ -284,25 +284,25 @@ export const framework: Record<
 		title: 'What is the BEM framework?',
 		answer:
 			'BEM (Behavior, Experience, Meaning) is a way of designing gamification that brings together game design, theories of human motivation and systems design. We use it in products, courses, teams and events so that people have reasons of their own to take part, learn something along the way and can carry on by themselves.',
-		reviewed: 'Reviewed against the BEM Brain',
+		reviewed: 'Updated',
 		sections: [
 			{
 				id: 'paradigmas',
 				q: 'What do Behavior, Experience and Meaning stand for?',
 				answer:
-					'They are the three paradigms BEM uses to evaluate and structure a design. Behaviour: create the conditions for behaviour to emerge without coercing it. Experience: optimise the player’s experience, not monetisation or addiction. Meaning: people should leave the system better than they entered it.',
+					'They are the three paradigms of BEM, and we use them as questions to review any design. Behavior asks why anyone would do this if nobody made them, Experience asks what it feels like while they do it, and Meaning asks what they take with them when it ends. If one of them has no good answer we go back to the drawing board, however pretty the points look.',
 				points: [
 					{
 						term: 'Behavior',
-						text: 'Choice architecture and informational cues instead of external rewards and punishments; no manipulative techniques.'
+						text: 'We look at what people can decide and what information they have to do it. We want the behaviour to appear because it makes sense to them, so tricks to manipulate people stay out.'
 					},
 					{
 						term: 'Experience',
-						text: 'Every mechanic and feedback signal is designed to produce the right emotion and tension: a system enjoyable for its own sake.'
+						text: 'Every mechanic and every piece of feedback is after an emotion. We want the system to be a pleasure to use, the way running and jumping is a pleasure in a good platform game even when there is nothing to win.'
 					},
 					{
 						term: 'Meaning',
-						text: 'Complete learning cycles instead of call-to-action loops: managing complexity, information and difficulty so that people grow.'
+						text: 'We raise the difficulty and the information bit by bit so that people really learn something, and can still use it after closing the app.'
 					}
 				]
 			},
@@ -310,19 +310,19 @@ export const framework: Record<
 				id: 'gfr',
 				q: 'What is the GFR model?',
 				answer:
-					'GFR (Goals, Feedback, Reward) is the grammar BEM uses to describe every interaction. Goals give direction and anticipation; feedback communicates the change of state and progress; and the reward is the person’s neurological response to that feedback. Designers do not hand out rewards: they design goals and feedback.',
+					'GFR (Goals, Feedback, Reward) is the way we describe any interaction. A goal gives you a direction and makes you want to get there, feedback tells you what changed with what you did, and the reward is what happens in your brain when you receive it. That is why designers work on goals and feedback, and the reward happens in the person.',
 				points: [
 					{
 						term: 'G · Goals',
-						text: 'They create attraction and anticipation. They can be narrative, main or secondary; action goals (repeatable) or state goals (requiring strategy).'
+						text: 'They make you want to get somewhere. There are narrative, main and secondary goals, and also action goals, which are repeated, and state goals, which call for strategy.'
 					},
 					{
 						term: 'F · Feedback',
-						text: 'Not just evaluation: it is the condition that makes interaction possible. Immediate, delayed or scheduled; feedback on failure reduces uncertainty and invites a retry.'
+						text: 'Without it there is no interaction, because nobody would know what happened. It can arrive straight away, later or at scheduled moments, and when something goes wrong it matters even more, because it gives you a clue to try again.'
 					},
 					{
 						term: 'R · Neurological reward',
-						text: 'Self-efficacy, satisfaction, relief or achievement in the player. Points, badges or bonuses are not rewards but deferred goals.'
+						text: 'It is feeling capable, the relief or the satisfaction of having done it, and it happens in the player’s head. We call points, badges and bonuses deferred goals.'
 					}
 				]
 			},
@@ -330,63 +330,63 @@ export const framework: Record<
 				id: 'mcpft',
 				q: 'What is the MCPFT model?',
 				answer:
-					'MCPFT classifies the activities in a system along a motivational spectrum: Missions, Challenges, Pleasurable, Farming and Tasks. It runs from voluntary, purposeful activity to mandatory work done to avoid consequences, and it helps align what you ask of people with what actually moves them.',
+					'MCPFT sorts the activities in a system by how much people want to do them: Missions, Challenges, Pleasurable, Farming and Tasks. At one end is what you do because you care about it, and at the other, what you do so that nobody tells you off. It helps us see whether what we are asking for has anything to do with what moves the person.',
 				points: [
-					{ term: 'Missions', text: 'High-purpose voluntary activities, tied to Epic Identity.' },
-					{ term: 'Challenges', text: 'Hard but achievable, for Mastery and Discovery: completing them is the flow.' },
-					{ term: 'Pleasurable', text: 'Voluntary, low cognitive effort, sought for Hedonism.' },
-					{ term: 'Farming', text: 'Work for an outcome, centred on Efficiency: the activity has no value in itself.' },
-					{ term: 'Tasks', text: 'Chores done to avoid negative consequences; they violate autonomy.' }
+					{ term: 'Missions', text: 'You do them because you want to and because you feel they add to something bigger. They go hand in hand with Epic Identity.' },
+					{ term: 'Challenges', text: 'They are hard, but you believe you can do it. They speak to Mastery and Discovery, and they are where flow lives.' },
+					{ term: 'Pleasurable', text: 'You do them because they feel good and they take almost no mental effort. They are Hedonism’s favourites.' },
+					{ term: 'Farming', text: 'You kill the same monster a hundred times because it drops the sword you need. What you care about is the result, which is why it is related to Efficiency.' },
+					{ term: 'Tasks', text: 'You do them to stay out of trouble, like filling in the expenses report. They are the ones that clash the most with autonomy.' }
 				]
 			},
 			{
 				id: 'principios',
 				q: 'What are the BEM design principles?',
 				answer:
-					'BEM pursues real agency: voluntary decisions with perceptible consequences. It favours integrated over regulatory motivation, treats drivers as hypothesis generators to be tested rather than predictors, and requires activities, goals, feedback and incentives to be aligned with the same driver.',
+					'They are four ideas we check in every project. People have to make decisions that really change something, and their reasons should come out of the activity itself. We use the drivers to set out hypotheses that we then test. And activities, goals, feedback and incentives have to speak to the same driver.',
 				points: [
 					{
 						term: 'Agency and meaningful decisions',
-						text: 'Learning emerges from feedback on decisions, not from mandatory linear paths.'
+						text: 'You learn by seeing what happens after you decide. A straight path where all you can do is click “next” teaches very little.'
 					},
 					{
 						term: 'Integrated over regulatory motivation',
-						text: 'Decontextualised prizes erode autonomy; consequences aligned with the activity enrich it.'
+						text: 'A prize that has nothing to do with the activity slowly takes autonomy away from people. A consequence that comes out of the activity itself adds to it.'
 					},
 					{
 						term: 'Drivers as hypotheses',
-						text: 'Every mechanic is a hypothesis about how to motivate a profile; it is implemented and measured.'
+						text: 'When we say someone is going to like a mechanic, we are placing a bet. We test it, we measure and sometimes we have to accept that we were wrong.'
 					},
 					{
 						term: 'GFR alignment',
-						text: 'Activities, goals, feedback and deferred incentives speak to the same driver, in the same emotional channel.'
+						text: 'If the activity speaks to Mastery and the incentive to Efficiency, people get two different messages. We try to keep everything on the same channel.'
 					}
 				]
 			}
 		],
 		driversTitle: 'What are the seven intrinsic drivers of BEM?',
 		driversAnswer:
-			'The seven drivers are the motivational needs BEM uses to read people: Epic Identity, Discovery, Empowerment, Mastery, Relatedness, Efficiency and Hedonism. Each has behavioural sub-archetypes. They are grouped into four colour families, and each family expresses a motivational tension.',
+			'They are seven needs that move people, and we use them to understand who we are designing for: Epic Identity, Discovery, Empowerment, Mastery, Relatedness, Efficiency and Hedonism. Each one has sub-archetypes, which are different ways of behaving, and we group them into four colour families according to the tension they share.',
 		familiesNote:
-			'In BEM, colours only refer to drivers. There are no “green” or “red” goals: to describe the motivational flavour of a goal, name the driver.',
+			'Colours only talk about drivers. If you want to describe a goal, name the driver it speaks to, because calling it “green” or “red” doesn’t clear anything up.',
 		archetypesLabel: 'Sub-archetypes',
-		faqTitle: 'Frequently asked questions',
+		faqTitle: 'What people usually ask us',
 		faq: [
 			{
 				q: 'Is BEM the same as points, badges and leaderboards (PBL)?',
-				a: 'No. BEM treats points, badges and leaderboards as a signalling language, not as the mechanic. Design starts from the behaviour to sustain and the driver behind it; signals come later, in service of feedback.'
+				a: 'BEM uses points, badges and leaderboards too, but as a language for giving information. Before we get to them we define which behaviour we are after and which driver moves it. If they still help to say something useful after that, in they go.'
 			},
 			{
 				q: 'What kind of projects is BEM for?',
-				a: 'Any system where motivation matters: learning and training, organisational culture and HR, digital products and SaaS, marketing campaigns, loyalty, events and experiences. Each context has its own method, and you can read all seven in the services section.'
+				a: 'Almost anywhere you need people to want to take part: courses, company culture and human resources, digital products, campaigns, loyalty programmes, webinars and events. Each context has its own method, and you can read all seven in the services section.'
 			},
 			{
 				q: 'How is BEM different from Octalysis or the Hexad?',
-				a: 'Octalysis and the Hexad help read motivation. BEM adds what is usually missing: a way to turn that read into concrete architecture (aligned goals, feedback, loops and incentives) and to test it as a hypothesis.'
+				a: 'Octalysis and the Hexad are a great help in understanding what moves people. BEM spends more time on the next step, which is turning that into specific goals, feedback, loops and incentives, and testing them as a hypothesis. In the comparison you can go through each one at your own pace.'
 			},
 			{
 				q: 'Who created BEM?',
-				a: 'Javier Velásquez, a game and gamification designer with more than twelve years of practice, out of his work with companies, universities and his own training academy (OMIE).'
+				a: 'It was created by Javier Velásquez, who has spent more than twelve years designing games and gamification. It came out of his work with companies, with universities and with OMIE, his training academy.'
 			}
 		],
 		more: { glossary: 'BEM glossary', compare: 'BEM compared with other frameworks', games: 'Learn BEM by playing' }

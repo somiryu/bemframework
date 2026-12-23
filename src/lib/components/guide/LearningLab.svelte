@@ -12,9 +12,9 @@
 				lap: (n: number) => `Vuelta ${n}`,
 				st: [
 					['Meta', 0, 'El cliente acaba de decir que es caro. Tu meta: que siga la conversación.', 'Un objetivo cercano y la información para entender en qué punto está.'],
-					['Llamado a la acción', 0, 'El cliente mira la puerta. Tienes que decir algo ya.', 'Una presión o una invitación a decidir. No tiene que ser una orden.'],
-					['Lo que piensa', 1, '¿Defiendo el precio, pregunto o bajo la oferta?', 'Opciones que valga la pena comparar. El sistema no ve esta etapa.'],
-					['Lo que hace', 1, 'Escoge preguntar: «¿Caro frente a qué?»', 'Una acción que deje evidencia. Es lo único que se puede evaluar.'],
+					['Llamado a la acción', 0, 'El cliente mira la puerta. Tienes que decir algo ya.', 'Una presión o una invitación a decidir. Puede ser una orden, aunque hay opciones mejores.'],
+					['Lo que piensa', 1, '¿Defiendo el precio, pregunto o bajo la oferta?', 'Opciones que valga la pena comparar. Esta etapa el sistema no la ve.'],
+					['Lo que hace', 1, 'Escoge preguntar: «¿Caro frente a qué?»', 'Una acción que deje evidencia, porque es lo único que vas a poder evaluar.'],
 					['La evaluación', 0, 'El sistema revisa si la respuesta abre o cierra la conversación.', 'Una regla clara, igual para todos.'],
 					['Feedback y cambio de estado', 0, 'El cliente se sienta y cuenta con quién lo compara. Ahora sabes algo que no sabías.', 'Una señal que explique el resultado y deje el tablero distinto.']
 				] as [string, number, string, string][]
@@ -28,9 +28,9 @@
 				lap: (n: number) => `Turn ${n}`,
 				st: [
 					['Goal', 0, 'The client has just said it is expensive. Your goal: keep the conversation going.', 'A nearby objective and the information to understand where things stand.'],
-					['Call to action', 0, 'The client glances at the door. You have to say something now.', 'A pressure or an invitation to decide. It does not have to be an order.'],
+					['Call to action', 0, 'The client glances at the door. You have to say something now.', 'A pressure or an invitation to decide. It can be an order, although there are better options.'],
 					['What they think', 1, 'Do I defend the price, ask a question or lower the offer?', 'Options worth comparing. The system can’t see this stage.'],
-					['What they do', 1, 'They choose to ask: “Expensive compared with what?”', 'An action that leaves evidence. It is the only thing that can be assessed.'],
+					['What they do', 1, 'They choose to ask: “Expensive compared with what?”', 'An action that leaves evidence, because it is the only thing you will be able to assess.'],
 					['The assessment', 0, 'The system checks whether the answer opens or closes the conversation.', 'A clear rule, the same for everyone.'],
 					['Feedback and change of state', 0, 'The client sits down and says who they are comparing you with. You now know something you didn’t.', 'A signal that explains the result and leaves the board different.']
 				] as [string, number, string, string][]

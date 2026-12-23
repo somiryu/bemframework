@@ -8,17 +8,17 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 	goals: {
 		nav: 'Metas',
 		title: '¿Cómo se diseña una meta que mueva a la gente?',
-		desc: 'Las tres preguntas que una persona se hace antes de empezar, las siete palancas para responderlas y la diferencia entre pedir acciones y pedir resultados.',
+		desc: 'Las tres preguntas que nos hacemos antes de empezar algo, las siete palancas para responderlas y en qué se diferencia pedir acciones de pedir resultados.',
 		answer:
-			'Una meta mueve cuando la persona responde que sí a tres preguntas: ¿puedo lograrlo?, ¿me importa?, ¿vale lo que me va a costar? Si una falla, las otras no la compensan. El diseño influye en esas respuestas con siete palancas: deseabilidad, progreso visible, dificultad, plazo, medición, agencia y esfuerzo.',
+			'Antes de empezar cualquier cosa nos preguntamos tres: si podemos lograrla, si nos importa y si vale lo que nos va a costar. Con un solo «no» la gente se queda quieta, aunque las otras dos respuestas sean buenísimas. Al diseñar movemos esas respuestas con siete palancas: deseabilidad, progreso visible, dificultad, plazo, medición, agencia y esfuerzo.',
 		lab: {
 			title: 'Arregla esta meta',
-			intro: 'Es una meta típica de oficina y nadie quiere empezarla. Activa las palancas una por una y mira cómo cambian las tres respuestas.'
+			intro: 'Esta es una meta típica de oficina y nadie quiere empezarla. Activa las palancas una por una y mira cómo cambian las tres respuestas.'
 		},
 		sections: [
 			{
 				q: '¿Es mejor pedir una acción o un resultado?',
-				body: 'Por defecto, un resultado. «Haz 50 llamadas» dice cómo trabajar y se puede cumplir marcando números al azar. «Consigue 10 citas con clientes nuevos» deja que cada quien decida el camino y es más difícil de falsear. BEM llama a lo primero meta de acción y a lo segundo meta de estado.',
+				body: 'Casi siempre, un resultado. «Haz 50 llamadas» le dice a la persona cómo trabajar, y se puede cumplir marcando números al azar. «Consigue 10 citas con clientes nuevos» deja que cada quien busque su camino, y es más difícil hacer trampa. A la primera la llamamos meta de acción y a la segunda, meta de estado.',
 				table: {
 					head: ['', 'Meta de acción', 'Meta de estado'],
 					rows: [
@@ -31,11 +31,11 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: '¿Cuándo sí conviene una meta de acción?',
-				body: 'Cuando se cumplen tres condiciones a la vez: la acción se repite sin exigir juicio y tiene un tope claro, sirve para instalar una rutina, y vale por sí misma. Una lección diaria de idiomas las cumple. Un protocolo de seguridad también: ahí el cómo es justamente lo importante.'
+				body: 'Cuando pasan tres cosas a la vez: la acción se repite sin que haya que pensarla mucho y tiene un tope claro, ayuda a instalar una rutina, y vale la pena por sí misma. Una lección diaria de idiomas cumple con las tres. Un protocolo de seguridad también, porque ahí el cómo importa muchísimo.'
 			},
 			{
 				q: '¿Qué mueve a la persona frente a la meta?',
-				body: 'Depende de dos cosas: si quiere eso y si ya lo tiene. Al cruzarlas aparecen cuatro situaciones, cada una con su emoción. Las que juegan con la pérdida suelen activar a más gente en el corto plazo. Las de adquisición construyen una relación mejor con el sistema en el largo.',
+				body: 'Depende de si lo quiere y de si ya lo tiene. Al cruzar esas dos preguntas salen cuatro situaciones, cada una con su emoción. Las que juegan con la pérdida suelen mover a más gente en el corto plazo, y las de conseguir algo construyen una mejor relación con el sistema con el tiempo.',
 				table: {
 					head: ['Situación', 'Lo que busca', 'Emoción'],
 					rows: [
@@ -48,10 +48,10 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: '¿Sirve una fecha límite para motivar?',
-				body: 'Produce cumplimiento, no participación. La actividad se queda quieta y se dispara el último día, con la calidad mínima para entregar. La fecha funciona bien como cierre de la historia: delimita, da sentido al final y vuelve creíble la escasez. No funciona como motor.',
+				body: 'Sirve para que la gente cumpla, que es distinto de querer participar. Todos conocemos la escena: no pasa nada durante semanas y el último día llega todo junto, con la calidad justa para entregar. Donde la fecha sí funciona muy bien es como final de la historia, porque marca un cierre y hace creíble la escasez.',
 				points: [
-					{ term: 'Señal de alerta', text: 'El sistema recuerda la fecha más veces de las que muestra el avance.' },
-					{ term: 'La prueba', text: 'Quita la fecha. Si nadie tendría razones para actuar hoy, falta diseño.' }
+					{ term: 'Señal de alerta', text: 'El sistema te recuerda la fecha más veces de las que te muestra tu avance.' },
+					{ term: 'La prueba', text: 'Imagina que quitas la fecha. Si hoy nadie tendría razones para actuar, falta diseño.' }
 				]
 			}
 		],
@@ -66,11 +66,11 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 		faq: [
 			{
 				q: '¿Todas las metas tienen que ser voluntarias?',
-				a: 'No. Las metas principales pueden ser obligatorias: dan dirección al sistema. Las secundarias son siempre voluntarias. Lo que vuelve tóxica una obligación es su consecuencia: que sea real, que no se pueda corregir y que genere ansiedad.'
+				a: 'No. Las metas principales pueden ser obligatorias, porque le dan dirección al sistema. Las secundarias son siempre voluntarias. Una obligación se vuelve tóxica por su consecuencia: cuando es real, no se puede corregir y genera ansiedad.'
 			},
 			{
 				q: '¿Las siete palancas se puntúan?',
-				a: 'No. Cada una describe una tendencia entre dos extremos, y a veces conviene apartarse del extremo habitual. Un evento con fecha fija necesita esa fecha. La percepción real se comprueba con las personas que van a usar el sistema.'
+				a: 'No. Cada palanca va de un extremo al otro, y a veces toca irse al lado que normalmente evitaríamos. Un evento con fecha fija, por ejemplo, necesita esa fecha. Lo que la gente percibe de verdad lo sabes cuando se lo preguntas a quienes van a usar el sistema.'
 			}
 		]
 	},
@@ -78,28 +78,28 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 	feedback: {
 		nav: 'Feedback',
 		title: '¿Cuándo debe llegar el feedback?',
-		desc: 'Inmediato, diferido o programado: por qué tardar no siempre es llegar tarde, qué decir cuando alguien falla y cuándo interrumpir.',
+		desc: 'Inmediato, diferido o programado: por qué a veces vale la pena hacer esperar, qué decirle a alguien que falló y cuándo interrumpir.',
 		answer:
-			'Cuando la persona todavía pueda usarlo. El feedback puede ser inmediato, diferido a propósito para crear expectativa, o programado para crear una rutina. Los tres sirven. Lo que no sirve es el feedback tardío: el que llega cuando ya no se puede corregir nada o hay que hacer memoria para entenderlo.',
+			'Cuando la persona todavía pueda usarlo. Puede llegar de inmediato, un poco después para crear expectativa, o a una hora fija para crear una rutina, y las tres formas sirven. El que llega tarde ya no le ayuda a nadie: cuando aparece no hay nada que corregir, o hay que hacer memoria para entenderlo.',
 		lab: {
 			title: 'Lanza el mismo dado tres veces',
-			intro: 'La probabilidad es siempre la misma. Sólo cambia cuándo llega el resultado. Fíjate en qué haces mientras esperas.'
+			intro: 'La probabilidad es siempre la misma y lo único que cambiamos es cuándo llega el resultado. Fíjate en qué haces mientras esperas.'
 		},
 		sections: [
 			{
 				q: '¿Qué hace que un feedback sea útil?',
-				body: 'Que tenga una sola lectura posible. Si una luz roja puede significar «te queda poco tiempo» o «te equivocaste», la persona gasta su atención en interpretar la señal. Cada estado del sistema necesita una señal propia, con un significado que no cambie de un día a otro.',
+				body: 'Que se entienda de una sola manera. Si una luz roja puede ser «te queda poco tiempo» o «te equivocaste», la persona gasta su atención tratando de adivinar. Dale a cada estado del sistema su propia señal, y no le cambies el significado de un día para otro.',
 				points: [
-					{ term: 'La prueba', text: 'Alguien nuevo debería poder decir qué significa la señal sin consultar nada más.' }
+					{ term: 'La prueba', text: 'Muéstrasela a alguien nuevo. Debería poder decirte qué significa sin consultar nada más.' }
 				]
 			},
 			{
 				q: '¿Qué se le dice a alguien que falló?',
-				body: 'Qué salió mal y por qué, nunca la respuesta. Entregar la solución le quita a la persona el momento en que la descubre. Una pista reduce la incertidumbre y deja el último paso en sus manos. Al principio se explica más; cuando ya domina el tema, tanta explicación estorba y conviene retirarla.',
+				body: 'Cuéntale qué salió mal y por qué, y guárdate la respuesta. Si se la das, le quitas el momento de descubrirla, que es lo más rico. Con una pista le bajas la incertidumbre y le dejas el último paso. Al comienzo explica más, y cuando ya domine el tema ve quitando explicaciones, porque empiezan a estorbar.',
 				table: {
 					head: ['Lo que se dice', 'Lo que provoca'],
 					rows: [
-						['«Incorrecto»', 'Un novato no sabe qué cambiar'],
+						['«Incorrecto»', 'Si está empezando, no sabe qué cambiar'],
 						['«La respuesta era 42»', 'Copia el dato y no aprende el camino'],
 						['«Sumaste antes de multiplicar. Revisa el orden»', 'Entiende el error y vuelve a intentar']
 					]
@@ -107,7 +107,7 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: '¿Cuándo conviene interrumpir con una notificación?',
-				body: 'Cuando ignorarla tiene consecuencias serias y responder toma menos de un minuto. Todo aviso cobra atención, así que se compara el esfuerzo que pide con lo que se pierde al ignorarlo.',
+				body: 'Cuando ignorarla sale caro y atenderla toma menos de un minuto. Cada aviso le cobra atención a la persona, así que compara el esfuerzo que le pides con lo que perdería si no lo ve.',
 				table: {
 					head: ['', 'Importa mucho', 'Importa poco'],
 					rows: [
@@ -118,7 +118,7 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: '¿Un mensaje de ánimo reemplaza una buena explicación?',
-				body: 'No. Son dos vías distintas. El apoyo emocional ayuda a tolerar el error, y la explicación ayuda a corregirlo. Una medalla no compensa un mensaje confuso, y un buen análisis no consuela a nadie. Se diseñan por separado y cada una con su medida.'
+				body: 'No, y tampoco al revés. El apoyo emocional ayuda a aguantar el error, y la explicación ayuda a corregirlo. Una medalla no arregla un mensaje confuso, y un análisis impecable no consuela a nadie. Diseña los dos por separado.'
 			}
 		],
 		check: [
@@ -131,11 +131,11 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 		faq: [
 			{
 				q: '¿El feedback inmediato siempre es mejor?',
-				a: 'No. Es indispensable en decisiones rápidas y para confirmar que algo funcionó. Pero el resultado que se hace esperar un poco crea expectativa, y el que llega a una hora fija crea rutina. Si la espera se alarga demasiado, la expectativa se vuelve ansiedad.'
+				a: 'No. Lo necesitas en decisiones rápidas y para confirmar que algo funcionó. Pero un resultado que se hace esperar un poco crea expectativa, y uno que llega siempre a la misma hora crea rutina. Eso sí, si la espera se alarga demasiado, la expectativa se vuelve ansiedad.'
 			},
 			{
 				q: '¿Cuál es la diferencia entre feedback y evaluación?',
-				a: 'La evaluación juzga un resultado. El feedback informa el cambio de estado que produjo una acción y permite la siguiente. Una nota final sin explicación evalúa, pero no da feedback.'
+				a: 'La evaluación juzga un resultado. El feedback te cuenta qué cambió con tu acción y te deja listo para la siguiente. Una nota final sin explicación evalúa, y te deja sin saber qué hacer después.'
 			}
 		]
 	},
@@ -143,33 +143,33 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 	loops: {
 		nav: 'Bucles',
 		title: '¿Por qué la gente se va después de ganar?',
-		desc: 'La diferencia entre un premio que cierra el ciclo y uno que abre el siguiente, los bucles que sostienen un sistema y la prueba para saber cuál tienes.',
+		desc: 'En qué se diferencia un premio que cierra el ciclo de uno que abre el siguiente, qué bucles mantienen vivo un sistema y cómo saber cuál tienes.',
 		answer:
-			'Porque el premio cerró el ciclo. Un diploma, una medalla o un café gratis terminan la historia: después de recibirlos no hay nada nuevo que hacer. Un bucle funciona al revés: el resultado de una acción cambia lo que la persona puede hacer, y eso le da una razón para volver.',
+			'Porque el premio cerró la historia. Después del diploma, la medalla o el café gratis no queda nada nuevo por hacer. En un bucle, lo que consigues cambia lo que puedes hacer después, y por eso vuelves. Es la llave que encuentras en un calabozo de Zelda: vale por la puerta que abre.',
 		lab: {
 			title: 'Resuelve casos en dos sistemas',
-			intro: 'El trabajo es el mismo. A la izquierda cada caso te da una medalla. A la derecha, algo que puedes usar en el siguiente.'
+			intro: 'El trabajo es el mismo en los dos. A la izquierda, cada caso te da una medalla. A la derecha te da algo que puedes usar en el siguiente.'
 		},
 		sections: [
 			{
 				q: '¿Qué tipos de bucle hay?',
-				body: 'BEM distingue varios según lo que devuelven. Un sistema sano combina bucles cortos y largos. El problema más frecuente es apoyarse sólo en el de trabajo, porque es el más fácil de programar.',
+				body: 'Los distinguimos por lo que te devuelven, y un sistema sano combina bucles cortos y largos. El problema que más nos encontramos es que todo se apoya en el de trabajo, porque es el más fácil de programar.',
 				points: [
-					{ term: 'De trabajo', text: 'Repites una acción para acumular algo que después cambias. Alarga el camino, y se cierra cuando compras.' },
-					{ term: 'Funcional', text: 'Lo que obtienes te vuelve capaz de hacer mejor la misma acción.' },
-					{ term: 'De progreso', text: 'Lo que ganas abre retos que antes no podías enfrentar.' },
-					{ term: 'De aprendizaje', text: 'Lo que cambia no está en el sistema: ahora entiendes algo que no entendías.' }
+					{ term: 'De trabajo', text: 'Repites una acción para acumular algo que después cambias. Alarga el camino, y se acaba cuando compras.' },
+					{ term: 'Funcional', text: 'Lo que consigues te ayuda a hacer mejor la misma acción.' },
+					{ term: 'De progreso', text: 'Lo que ganas te abre retos que antes no podías enfrentar.' },
+					{ term: 'De aprendizaje', text: 'El que cambia eres tú, porque ahora entiendes algo que no entendías.' }
 				]
 			},
 			{
 				q: '¿Un bucle puede crecer sin control?',
-				body: 'Sí. Hay retroalimentación que amplifica: quien va ganando recibe ventajas y se aleja del resto. Y hay retroalimentación que equilibra: el sistema ayuda a quien va atrás o complica a quien va adelante. La primera acelera y da emoción. La segunda mantiene la partida abierta. Casi siempre hacen falta las dos.'
+				body: 'Sí. En Risk, quien tiene más territorios recibe más ejércitos y se va despegando del resto: eso es feedback que amplifica. En Mario Kart, quien va de último recibe los mejores objetos: eso es feedback que equilibra. El primero acelera y emociona, el segundo mantiene viva la partida, y casi siempre necesitas los dos.'
 			},
 			{
 				q: '¿Cada cuánto debería volver una persona?',
-				body: 'Al ritmo natural de la actividad. Una herramienta de trabajo diario admite bucles por jornada. Una que se usa dos veces al año no tiene ciclo que aprovechar, y ahí el juego debe caber en una sola sesión. Forzar una racha diaria sobre algo ocasional produce avisos que la gente aprende a ignorar.',
+				body: 'Al ritmo que ya tiene la actividad. Una herramienta que usas todos los días en el trabajo aguanta bucles diarios. Si es algo que haces dos veces al año, el juego tiene que caber en una sola sesión. Cuando le pones una racha diaria a algo ocasional, lo que la gente aprende es a ignorar tus avisos.',
 				points: [
-					{ term: 'La pregunta que abre opciones', text: 'El ritmo de hoy no es una condena. ¿Se puede partir una tarea larga en varias conversaciones cortas, cada una con algo de valor?' }
+					{ term: 'La pregunta que abre opciones', text: 'El ritmo se puede cambiar. ¿Podrías partir una tarea larga en varias conversaciones cortas, y que cada una deje algo de valor?' }
 				]
 			}
 		],
@@ -183,11 +183,11 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 		faq: [
 			{
 				q: '¿Entonces los diplomas y las medallas no sirven?',
-				a: 'Sirven para cerrar. Un curso, una temporada o un evento necesitan un final claro. El error es esperar que un cierre produzca continuidad: para eso hay que diseñar qué se abre después.'
+				a: 'Sirven para cerrar. Un curso, una temporada o un evento necesitan un final claro. El problema aparece cuando esperamos que ese final haga volver a la gente. Para eso hay que diseñar qué se abre después.'
 			},
 			{
 				q: '¿Un bucle no es lo mismo que una adicción?',
-				a: 'No debería serlo. La prueba es quién gana con la repetición. Si cada vuelta deja a la persona más capaz o más cerca de algo que le importa, es un bucle con sentido. Si sólo sube el tiempo de uso, es un patrón oscuro.'
+				a: 'No debería. Pregúntate quién gana con la repetición. Si en cada vuelta la persona queda más capaz, o más cerca de algo que le importa, vas bien. Si lo único que sube es el tiempo de uso, tienes un patrón oscuro.'
 			}
 		]
 	},
@@ -195,57 +195,57 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 	points: {
 		nav: 'Puntos',
 		title: '¿Cuándo sirven los puntos, las insignias y las tablas?',
-		desc: 'Los puntos son un lenguaje: qué puede decir cada tipo, por qué no conviene mezclar moneda con progreso y qué pasa con los números pequeños.',
+		desc: 'Qué puede decir cada tipo de punto, por qué no conviene que tu moneda sea también tu nivel y qué pasa con los números pequeños.',
 		answer:
-			'Cuando comunican algo que la persona necesita saber. En BEM los puntos, las insignias y las tablas son un lenguaje para dar feedback, no la mecánica. Por eso se diseñan al final: primero se decide qué estados debe conocer la persona, y después qué señal comunica cada uno sin ambigüedad.',
+			'Cuando le dicen a la persona algo que necesita saber. En BEM los tratamos como un lenguaje para dar feedback, así que los diseñamos al final. Primero decidimos qué tiene que saber la persona en cada momento, y después buscamos la señal que se lo diga sin confusiones, que puede ser un punto, una insignia o ninguna de las dos.',
 		lab: {
 			title: 'Dos puntos de diferencia',
-			intro: 'Mateo le lleva siempre dos puntos a Luna. Mueve el control para que ambos acumulen más y mira cómo cambia la distancia.'
+			intro: 'Mateo siempre le lleva dos puntos a Luna. Mueve el control para que los dos acumulen más, y mira cómo se siente la distancia.'
 		},
 		sections: [
 			{
 				q: '¿Qué diferencia hay entre un punto y un marcador?',
-				body: 'El punto hace algo dentro del sistema: se gasta, desbloquea o limita. El marcador sólo informa. Confundirlos es el error clásico de los programas de lealtad: si el mismo número es moneda y también estatus, la gente no lo gasta por miedo a perder nivel.',
+				body: 'El punto hace algo dentro del sistema: lo gastas, desbloquea o limita. El marcador sólo te informa. Los programas de lealtad los confunden mucho, y si el mismo número es tu moneda y también tu estatus, no lo gastas para no bajar de nivel (y te quedas sin usar el programa).',
 				table: {
 					head: ['Tipo', 'Qué comunica', 'Regla'],
 					rows: [
 						['Experiencia', 'El camino recorrido', 'Nunca se pierde y no compite en tablas'],
 						['Desempeño', 'La calidad de esta ejecución', 'Informa; no castiga'],
 						['Moneda', 'Lo que puedes gastar', 'Se limita a un uso y se controla cuánta se emite'],
-						['Persistencia', 'Cuánto has insistido', 'Se cuenta en positivo, no como fallos'],
+						['Persistencia', 'Cuánto has insistido', 'Cuenta cada intento a favor'],
 						['Apuesta', 'Qué tan seguro estás de tu respuesta', 'Muestra la distancia entre creer y saber'],
-						['Exploración', 'Cuánto del mapa conoces', 'Premia la amplitud, no la velocidad']
+						['Exploración', 'Cuánto del mapa conoces', 'Reconoce cuánto recorriste, sin contar el tiempo']
 					]
 				}
 			},
 			{
 				q: '¿Cómo se nombra un punto?',
-				body: 'Por lo que mide. «Ganaste 10 puntos» no dice nada. «10 puntos de análisis crítico» conecta la acción con su sentido y enseña qué valora el sistema. También se le pueden poner puntos a las cosas: un error con resistencia 3, una sala con 8 de armonía.'
+				body: 'Ponle el nombre de lo que mide. «Ganaste 10 puntos» no te dice nada. Con «10 puntos de análisis crítico» entiendes qué hiciste bien y qué valora el sistema. También puedes ponerles puntos a las cosas, como un error con resistencia 3 o una sala con 8 de armonía.'
 			},
 			{
 				q: '¿Por qué las tablas de posiciones desaniman?',
-				body: 'Porque casi todos van perdiendo. Para el primero es un trofeo; para quien está de 200, un recordatorio diario de que esforzarse no cambia nada. Si vas a comparar, compara entre pares de nivel parecido y muestra cuánto falta para el siguiente puesto.'
+				body: 'Porque casi todos van perdiendo. Para quien va de primero es un trofeo, y para quien va de 200, un recordatorio diario de que esforzarse no le cambia nada. Si vas a comparar, hazlo entre personas de nivel parecido y muéstrales cuánto les falta para el puesto siguiente.'
 			},
 			{
 				q: '¿Más puntos y más insignias motivan más?',
-				body: 'No. Son factores higiénicos: si faltan, la gente se pierde y se frustra; si sobran, no aumenta el compromiso. Lo que sostiene la participación son las decisiones con consecuencias, la emoción, la autonomía y una historia que importe.'
+				body: 'No. Son lo que llamamos factores higiénicos: si faltan, la gente se pierde y se frustra, y si sobran, nadie se compromete más por eso. Uno se queda por las decisiones que tienen consecuencias, por la emoción, por la autonomía y por una historia que le importa.'
 			}
 		],
 		check: [
 			'¿Cada marcador responde a una pregunta que la persona se hace?',
 			'¿Su nombre dice qué mide?',
 			'¿La moneda está separada del nivel?',
-			'¿Las insignias reconocen algo difícil, o premian el trámite?',
+			'¿Las insignias reconocen algo difícil, o las entregas por llenar el trámite?',
 			'¿La escala hace que las distancias se sientan como quieres?'
 		],
 		faq: [
 			{
 				q: '¿BEM está en contra de los puntos y las insignias?',
-				a: 'No. Eliminarlos sería como prohibir el vocabulario porque alguien escribió un mal texto con él. BEM está en contra de pegarlos sobre una actividad y esperar que eso la vuelva interesante.'
+				a: 'No. Quitarlos sería como prohibir el vocabulario porque alguien escribió un mal texto con él. Lo que no nos gusta es que los peguen encima de una actividad aburrida y esperen que así se vuelva interesante.'
 			},
 			{
 				q: '¿Se arregla la brecha multiplicando todo por diez?',
-				a: 'No. Entre 10 y 20 se siente el mismo «me dobla» que entre 1 y 2. Lo que cambia la percepción es el tamaño del incremento frente al total acumulado. Ayuda empezar a todos con una base o esperar a comparar hasta que haya puntos suficientes.'
+				a: 'No. Entre 10 y 20 se siente el mismo «me dobla» que entre 1 y 2. Lo que uno percibe es el tamaño del salto frente a lo que ya tiene acumulado. Ayuda empezar a todos con una base, o esperar a comparar hasta que haya puntos suficientes.'
 			}
 		]
 	},
@@ -253,9 +253,9 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 	incentives: {
 		nav: 'Incentivos',
 		title: '¿Cuándo conviene dar un premio?',
-		desc: 'Cinco preguntas para decidir si una acción admite premio, cuáles nunca se deben premiar y cómo diseñar incentivos que no dependan del dinero.',
+		desc: 'Cinco preguntas para decidir si una acción admite premio, cuáles nunca deberías premiar y cómo diseñar incentivos que no dependan del dinero.',
 		answer:
-			'Cuando la tarea es repetitiva, el plazo es corto y no hay forma de subir el número sin hacer lo que importa. Fuera de eso, el premio desplaza el motivo original: la gente hace lo mínimo que paga y para cuando se acaba. Y hay acciones que nunca se premian: las que alguien hace por ayudar.',
+			'Cuando la tarea es repetitiva, el plazo es corto y no hay manera de subir el número sin hacer lo que importa. En los demás casos el premio va reemplazando la razón original: la gente hace lo mínimo que paga, y para cuando se acaba. Lo que alguien hace por ayudar a otros mejor no lo premies nunca.',
 		lab: {
 			title: '¿Se puede premiar esta acción?',
 			intro: 'Escoge una acción y responde cinco preguntas. Son las mismas que usamos para revisar un diseño antes de ponerle premios.'
@@ -263,32 +263,32 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 		sections: [
 			{
 				q: '¿Por qué no se debe premiar a quien ayuda?',
-				body: 'Porque el premio cambia el significado del gesto. Quien reportaba un accidente para cuidar a otros empieza a reportar para sumar, y cuando los puntos aburren ya no queda otra razón. Esas acciones se estimulan mostrando a quién le sirvieron.'
+				body: 'Porque le cambias el sentido a lo que hace. Quien avisaba de un accidente para cuidar a los demás empieza a avisar para sumar, y el día en que los puntos aburren ya no tiene otra razón. Si quieres que siga, muéstrale a quién le sirvió.'
 			},
 			{
 				q: '¿Qué se decide al diseñar un incentivo?',
-				body: 'Mucho más que cuánto cuesta. BEM lo revisa desde seis ejes, y casi siempre hay más margen en los otros cinco que en el dinero.',
+				body: 'Muchas más cosas que el costo. Lo revisamos desde seis ejes, y casi siempre hay más de dónde escoger en los otros cinco que en el dinero.',
 				points: [
-					{ term: 'Atractivo', text: 'Si engancha rápido y se gasta, o si pide más y deja algo que dura.' },
-					{ term: 'Duración', text: 'Si se usa una vez, vence o se queda.' },
-					{ term: 'Relación con el sistema', text: 'Si sirve dentro de la actividad, alrededor de ella o fuera.' },
-					{ term: 'A quién llega', text: 'A mí, a mi equipo, a la comunidad o a desconocidos.' },
-					{ term: 'Motivo', text: 'A cuál driver le habla, y si es el mismo de la actividad.' },
-					{ term: 'Qué cambia', text: 'Las reglas, la información disponible o nada: una meta externa.' }
+					{ term: 'Atractivo', text: 'Puede enganchar rápido y gastarse, o pedir más y dejar algo que dure.' },
+					{ term: 'Duración', text: 'Se usa una vez, vence o se queda contigo.' },
+					{ term: 'Relación con el sistema', text: 'Sirve dentro de la actividad, alrededor de ella o afuera.' },
+					{ term: 'A quién llega', text: 'A mí, a mi equipo, a la comunidad o a gente que no conozco.' },
+					{ term: 'Motivo', text: 'A qué driver le habla, y si es el mismo de la actividad.' },
+					{ term: 'Qué cambia', text: 'Cambia las reglas, la información que tienes, o nada, y entonces es una meta externa.' }
 				]
 			},
 			{
 				q: '¿Cómo se ve un incentivo rediseñado?',
-				body: 'Un programa de caminatas paga un bono por llegar a 10.000 pasos. La gente cuelga el teléfono de un ventilador. En la versión rediseñada los pasos del equipo suman para sembrar árboles, y quien camina ve qué ruta lleva el grupo. Es un ejemplo ilustrativo: cambian el destinatario, el sentido y lo que se gana al hacer trampa.'
+				body: 'Imagina un programa de caminatas que paga un bono por llegar a 10.000 pasos. La gente cuelga el teléfono de un ventilador. En la versión rediseñada los pasos del equipo suman para sembrar árboles, y mientras caminas ves la ruta que lleva el grupo. Es un ejemplo inventado, pero muestra qué se mueve: a quién le llega, qué sentido tiene y qué ganas haciendo trampa.'
 			},
 			{
 				q: '¿Qué puedo ofrecer si no hay presupuesto?',
-				body: 'Acceso, voz, reconocimiento y estatus. Cuestan poco y no generan una deuda que crece con cada usuario.',
+				body: 'Acceso, voz, reconocimiento y estatus. Cuestan poco, y no te dejan con una deuda que crece con cada usuario nuevo.',
 				points: [
-					{ term: 'Acceso anticipado', text: 'Conocer algo antes que los demás.' },
-					{ term: 'Voto que cuenta', text: 'Decidir un sabor, una función o el tema del próximo mes. Se entrega de forma escasa, para que nadie vote por votar.' },
-					{ term: 'Construir contigo', text: 'Probar prototipos y ver el propio comentario incorporado.' },
-					{ term: 'Reconocimiento curado', text: 'Aparecer con nombre propio por algo concreto que hizo.' }
+					{ term: 'Acceso anticipado', text: 'Enterarse de algo antes que los demás.' },
+					{ term: 'Voto que cuenta', text: 'Decidir un sabor, una función o el tema del próximo mes. Dalo de a poquitos, para que nadie vote por votar.' },
+					{ term: 'Construir contigo', text: 'Probar prototipos y encontrar tu comentario en la versión siguiente.' },
+					{ term: 'Reconocimiento curado', text: 'Aparecer con tu nombre por algo concreto que hiciste.' }
 				]
 			}
 		],
@@ -302,11 +302,11 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 		faq: [
 			{
 				q: '¿BEM está en contra de los premios?',
-				a: 'No. Un premio corto y acotado funciona en tareas repetitivas. El problema es usarlo como único motor, por tiempo indefinido o sobre acciones que piden criterio, creatividad o generosidad.'
+				a: 'No. Un premio corto y con límite funciona bien en tareas repetitivas. El problema llega cuando es el único motor, cuando no tiene fecha de salida o cuando se usa para pagar criterio, creatividad o generosidad.'
 			},
 			{
 				q: '¿Por qué ocho semanas?',
-				a: 'Es una referencia práctica, no una ley. Los sistemas apoyados sólo en premios suelen sostener la conducta unos tres meses como máximo. Por eso conviene planear la salida del premio antes de lanzarlo.'
+				a: 'Es una referencia práctica, así que no la tomes como una ley. Los sistemas que viven sólo de premios suelen mantener la conducta unos tres meses, como mucho. Por eso te conviene planear cómo vas a retirar el premio antes de lanzarlo.'
 			}
 		]
 	},
@@ -314,32 +314,32 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 	failure: {
 		nav: 'Fallo seguro',
 		title: '¿Cómo se diseña un error que enseñe?',
-		desc: 'Los cinco pilares del fallo inteligente: qué debe llevarse alguien de cada intento fallido y por qué la dificultad y el castigo van en direcciones opuestas.',
+		desc: 'Los cinco pilares del fallo inteligente: qué debería llevarse alguien de cada intento fallido, y por qué un reto difícil necesita un castigo pequeño.',
 		answer:
-			'Haciendo que cada intento fallido deje algo: una pista, un punto de regreso cercano o una herramienta nueva. Fallar sin información es ruido, y fallar con un costo irreversible es castigo. Si alguien abandona frustrado, BEM no lo lee como falta de voluntad: lo lee como una falla del diseño.',
+			'Procura que cada intento fallido te deje algo: una pista, un punto de regreso cercano o una herramienta nueva. En Celeste te caes cientos de veces y siempre vuelves al comienzo de la misma pantalla, así que sigues intentando. Cuando alguien abandona frustrado, en BEM empezamos por revisar el diseño antes de hablar de falta de voluntad.',
 		lab: {
 			title: 'Abre tres candados, dos veces',
-			intro: 'El reto es el mismo en las dos rondas. Sólo cambia lo que pasa cuando te equivocas.'
+			intro: 'El reto es el mismo en las dos rondas. Cambiamos lo que pasa cuando te equivocas.'
 		},
 		sections: [
 			{
 				q: '¿Cuáles son los cinco pilares del fallo inteligente?',
-				body: 'Son cinco decisiones que convierten perder en avanzar. Aplican a retos. Si equivocarse tiene una consecuencia real e irreversible, primero hay que preguntarse por qué eso sigue siendo una obligación.',
+				body: 'Son cinco decisiones para que perder también te haga avanzar. Las usamos en retos. Si equivocarse tiene una consecuencia real que no se puede deshacer, pregúntate primero por qué esa actividad sigue siendo obligatoria.',
 				points: [
-					{ term: 'Reduce la incertidumbre', text: 'Después de fallar se entiende mejor cómo funciona el sistema.' },
-					{ term: 'Dice qué intentar', text: 'El mensaje señala la causa y la siguiente dirección, sin dar la respuesta.' },
-					{ term: 'Calibra la pérdida', text: 'Se pierde lo suficiente para que importe y no tanto como para irse.' },
-					{ term: 'Trae algo nuevo', text: 'El siguiente intento cambia en algo: datos, contexto o ángulo.' },
-					{ term: 'Entrega poder', text: 'Perder también abre una ayuda, una herramienta o una parte de la historia.' }
+					{ term: 'Reduce la incertidumbre', text: 'Después de fallar entiendes mejor cómo funciona el sistema.' },
+					{ term: 'Dice qué intentar', text: 'El mensaje te muestra la causa y por dónde seguir, sin darte la respuesta.' },
+					{ term: 'Calibra la pérdida', text: 'Pierdes lo suficiente para que te importe, y no tanto como para irte.' },
+					{ term: 'Trae algo nuevo', text: 'El siguiente intento cambia en algo: los datos, el contexto o el ángulo.' },
+					{ term: 'Entrega poder', text: 'Al perder también se te abre una ayuda, una herramienta o una parte de la historia.' }
 				]
 			},
 			{
 				q: '¿Entre más difícil el reto, mayor el castigo?',
-				body: 'Al revés. En los buenos juegos, el jefe más difícil te devuelve a la puerta de su sala y conservas el resto del camino. Si además del esfuerzo se pierde el avance, la gente deja de intentar justo donde más valía insistir.'
+				body: 'Debería ser al revés. En los buenos juegos, el jefe más difícil te devuelve a la puerta de su sala y conservas todo lo demás. Si además del esfuerzo pierdes el avance, dejas de intentar justo donde más valía la pena insistir.'
 			},
 			{
 				q: '¿Conviene empezar con victorias fáciles o con un fracaso?',
-				body: 'Depende de lo que se enseña y de quién llega. No es una preferencia del diseñador.',
+				body: 'Depende de lo que enseñas y de quién llega, así que no lo decidas por gusto. Esta tabla te ayuda a escoger.',
 				table: {
 					head: ['Situación', 'Estrategia', 'Cómo se ve'],
 					rows: [
@@ -351,7 +351,7 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: '¿Qué es la indefensión aprendida?',
-				body: 'Es dejar de intentar porque la experiencia enseñó que nada cambia el resultado. En un sistema aparece por tablas con brechas imposibles, castigos sin salida, resultados que ignoran lo que la persona decidió y retos sin preparación. Se corrige devolviendo control: metas pequeñas, explicación clara y comparación entre pares.'
+				body: 'Es dejar de intentar porque ya aprendiste que nada de lo que hagas cambia el resultado. La causan las tablas con distancias imposibles, los castigos sin salida, los resultados que ignoran lo que decidiste y los retos para los que nadie te preparó. Se corrige devolviéndole el control a la persona, con metas pequeñas, explicaciones claras y comparaciones entre pares.'
 			}
 		],
 		check: [
@@ -364,11 +364,11 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 		faq: [
 			{
 				q: '¿Fallar siempre enseña?',
-				a: 'No. El fracaso sin apoyo ni información no enseña nada, sólo cansa. Enseña cuando la persona puede ver la causa, probar algo distinto y volver pronto.'
+				a: 'No. Fallar sin apoyo y sin información sólo cansa. Enseña cuando puedes ver la causa, probar algo distinto y volver pronto.'
 			},
 			{
 				q: '¿Se puede usar en cursos con nota?',
-				a: 'Sí, separando la práctica de la calificación. Se falla mucho y barato en la práctica, se entregan avances que se pueden corregir y la nota mide lo último que la persona logra hacer.'
+				a: 'Sí, si separas la práctica de la calificación. En la práctica se falla mucho y sale barato, los avances se pueden corregir, y la nota mide lo último que la persona logra hacer.'
 			}
 		]
 	},
@@ -376,34 +376,34 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 	onboarding: {
 		nav: 'Onboarding',
 		title: '¿Cómo se enseña un sistema nuevo sin aburrir?',
-		desc: 'Onboarding no es lo mismo que tutorial. Cómo decidir la entrada según la complejidad, quién llega y qué cuesta equivocarse.',
+		desc: 'Por qué el onboarding va más allá del tutorial, y cómo decidir la entrada según la complejidad, quién llega y qué cuesta equivocarse.',
 		answer:
-			'Separando dos preguntas que suelen mezclarse. La primera es por qué alguien querría entrar y quedarse. La segunda, cómo aprende a manejar lo básico sin ayuda. El onboarding termina en un momento que se puede comprobar: la persona completa el ciclo sola y elige su siguiente meta.',
+			'Separa dos preguntas que solemos revolver: por qué alguien querría entrar y quedarse, y cómo va a aprender lo básico sin que le ayudes. El onboarding termina en un momento que puedes ver, cuando la persona completa el ciclo sola y escoge su siguiente meta. En ese momento tu trabajo es quitarte del camino.',
 		lab: {
 			title: 'Diseña la entrada de tu sistema',
-			intro: 'Responde cuatro preguntas y sale una propuesta de entrada, con un videojuego que la usa. Es un punto de partida para probar.'
+			intro: 'Responde cuatro preguntas y te proponemos una entrada, con un videojuego que la usa. Tómala como un punto de partida para probar.'
 		},
 		sections: [
 			{
 				q: '¿Qué decisiones hay detrás de una buena entrada?',
-				body: 'Tres, y se combinan. Salen del análisis de 72 videojuegos de siete familias; su traducción a otros contextos es una hipótesis que cada proyecto debe probar.',
+				body: 'Tres, y se combinan entre sí. Las sacamos de analizar 72 videojuegos de siete familias. Llevarlas a otros contextos es una hipótesis que cada proyecto tiene que probar.',
 				points: [
-					{ term: 'El recorrido', text: 'Cómo se abre el espacio: un túnel que desemboca en el mundo, funciones que aparecen de a una, intentos cortos que se repiten.' },
-					{ term: 'El encuadre', text: 'Qué se planta en los primeros minutos: una identidad, una probada de lo que viene, una contradicción.' },
-					{ term: 'El canal', text: 'Quién enseña: el propio entorno, un mentor, otras personas o una ayuda que aparece cuando hace falta.' }
+					{ term: 'El recorrido', text: 'Cómo se te va abriendo el espacio: un túnel que desemboca en el mundo, funciones que aparecen de a una, intentos cortos que se repiten.' },
+					{ term: 'El encuadre', text: 'Qué te dan en los primeros minutos: una identidad, una probada de lo que viene, una contradicción.' },
+					{ term: 'El canal', text: 'Quién te enseña: el entorno, un mentor, otras personas o una ayuda que aparece cuando la necesitas.' }
 				]
 			},
 			{
 				q: '¿Cuánta ayuda hay que dar?',
-				body: 'La mínima, y con fecha de salida. Un apoyo es andamiaje cuando se ajusta a lo que la persona sabe, se retira poco a poco y termina dejando el control en sus manos. Si nunca se retira, es una muleta. Una buena regla: que la ayuda aparezca cuando la mayoría ya resolvió. Así sólo la ve quien la necesita.'
+				body: 'La mínima, y con fecha de salida. Un apoyo es andamiaje cuando se ajusta a lo que la persona ya sabe, se va retirando y termina dejándole el control. Si nunca se retira, es una muleta. Nos sirve mucho esta regla: que la ayuda aparezca cuando la mayoría ya resolvió, así sólo la ve quien la necesita.'
 			},
 			{
 				q: '¿Vale la pena hacer un tutorial?',
-				body: 'Sólo si el sistema es complejo. Un estudio con más de 45.000 personas en tres juegos encontró que los tutoriales aumentaron el tiempo de juego hasta 29 % en el más complejo, y que no hubo mejora clara en los dos más simples. Midió tiempo de juego, no aprendizaje.'
+				body: 'Sólo si el sistema es complejo. Un estudio con más de 45.000 personas en tres juegos encontró que los tutoriales aumentaron el tiempo de juego hasta en 29 % en el más complejo, y que en los dos más simples no hubo una mejora clara. Ojo, que midió tiempo de juego y no aprendizaje.'
 			},
 			{
 				q: '¿Se puede empezar con una derrota?',
-				body: 'Sí, y bien hecha es memorable: un caso que fracasa el primer día y que el grupo resuelve en el último. Tiene condiciones: que no toque la nota, el sueldo ni la reputación, que muestre un error propio del oficio, que se vea cómo se va a recuperar y que ocurra una vez, no todas.'
+				body: 'Sí, y si la haces bien nadie la olvida. Puede ser un caso que el grupo pierde el primer día y resuelve en el último. Cuida que no toque la nota, el sueldo ni la reputación, que muestre un error propio del oficio, que se vea cómo se van a recuperar y que pase una sola vez.'
 			}
 		],
 		check: [
@@ -416,11 +416,11 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 		faq: [
 			{
 				q: '¿Onboarding y andamiaje son lo mismo?',
-				a: 'No. El onboarding lleva a alguien de estar afuera a participar por su cuenta. El andamiaje es el apoyo temporal para hacer algo que todavía no puede hacer sola, y reaparece cada vez que entra algo nuevo. Se cruzan al principio.'
+				a: 'No. El onboarding te lleva de estar afuera a participar por tu cuenta. El andamiaje es una ayuda temporal para hacer algo que todavía no puedes hacer solo, y vuelve cada vez que aparece algo nuevo. Al comienzo se cruzan, y por eso los confundimos.'
 			},
 			{
 				q: '¿Sirve para la inducción de empleados?',
-				a: 'Sí, con cuidado, porque ahí la participación no es voluntaria. Funcionan una responsabilidad nueva por semana, un entorno de práctica con casos ficticios y el acompañamiento de pares.'
+				a: 'Sí, con cuidado, porque ahí la gente no escogió participar. Funcionan bien una responsabilidad nueva por semana, un lugar para practicar con casos ficticios y la compañía de los pares.'
 			}
 		]
 	},
@@ -430,40 +430,40 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 		title: '¿Cómo se diseña una clase en la que la gente aprende haciendo?',
 		desc: 'El ciclo de seis etapas del modelo de aprendizaje BEM, los objetivos de reto y las cinco fases de una sesión.',
 		answer:
-			'Pensándola como una conversación y no como una transmisión. En el modelo de aprendizaje BEM, la unidad mínima es un ciclo corto: una meta, una invitación a decidir, lo que la persona piensa, lo que hace, cómo responde el sistema y qué cambia. Una clase es una sucesión de esos ciclos.',
+			'Piénsala como una conversación. En el modelo de aprendizaje BEM trabajamos con ciclos cortos: una meta, una invitación a decidir, lo que la persona piensa, lo que hace, cómo responde el sistema y qué cambia. Una clase es una cadena de esos ciclos, y mientras más veces decide cada persona, más practica.',
 		lab: {
 			title: 'Un ciclo completo, paso a paso',
-			intro: 'Ejemplo: alguien de ventas practica cómo responder a una objeción. Toca cada etapa para ver quién actúa y qué se diseña ahí.'
+			intro: 'Alguien de ventas practica cómo responder a una objeción. Toca cada etapa para ver quién actúa y qué se diseña ahí.'
 		},
 		sections: [
 			{
 				q: '¿Cuál es la diferencia entre un objetivo de aprendizaje y uno de reto?',
-				body: 'El primero orienta a quien enseña; el segundo, a quien aprende. «Comprenderá las estructuras» no le dice a nadie qué hacer. «Construye un puente que resista tres kilos» se puede intentar, medir y repetir sin esperar a que alguien lo califique.',
+				body: 'El primero le sirve a quien enseña y el segundo, a quien aprende. «Comprenderá las estructuras» no le dice a nadie qué hacer. «Construye un puente que resista tres kilos» lo puedes intentar, medir y repetir sin esperar a que alguien te califique.',
 				points: [
-					{ term: 'Concreto', text: 'Se sabe sin duda si se logró.' },
-					{ term: 'Medible por cualquiera', text: 'La persona comprueba su resultado sin esperar a nadie.' },
-					{ term: 'Tolera el error', text: 'Equivocarse da información y se puede repetir.' },
-					{ term: 'Dan ganas', text: 'Anticipa algo que vale la pena vivir.' }
+					{ term: 'Concreto', text: 'Sabes sin duda si lo lograste.' },
+					{ term: 'Medible por cualquiera', text: 'Compruebas tu resultado sin esperar a nadie.' },
+					{ term: 'Tolera el error', text: 'Al equivocarte aprendes algo, y puedes repetir.' },
+					{ term: 'Dan ganas', text: 'Promete algo que vale la pena vivir.' }
 				]
 			},
 			{
 				q: '¿Cómo se organiza una sesión?',
-				body: 'En cinco fases. Dentro de la tercera deben ocurrir varios ciclos completos. Si en toda la sesión cada persona actuó una vez y recibió una respuesta, no hubo práctica: hubo una tarea con introducción.',
+				body: 'En cinco fases, y en la tercera tienen que caber varios ciclos completos. Si en toda la sesión cada persona actuó una vez y recibió una respuesta, tuvieron una tarea con introducción y les faltó practicar.',
 				points: [
 					{ term: 'Enganche', text: 'Dónde estamos y qué está en juego.' },
 					{ term: 'Tensión', text: 'Una pregunta que todavía no pueden responder.' },
-					{ term: 'Descubrimiento', text: 'Prueban, fallan y reciben señales. Es el centro.' },
+					{ term: 'Descubrimiento', text: 'Prueban, fallan y reciben señales. Aquí se va la mayor parte del tiempo.' },
 					{ term: 'Integración', text: 'Lo conectan con un caso propio.' },
-					{ term: 'Cierre', text: 'Queda dicho qué cambió y qué viene.' }
+					{ term: 'Cierre', text: 'Dicen en voz alta qué cambió y qué viene.' }
 				]
 			},
 			{
 				q: '¿Gamificar un curso es lo mismo que usar videojuegos en clase?',
-				body: 'No. BEM se ubica entre dos caminos conocidos: agregar puntos a las tareas de siempre, que es barato y dura poco, y construir o adoptar un videojuego, que es caro y lento. La tercera vía es rediseñar la clase misma como un sistema de reglas con el que se interactúa.'
+				body: 'No. Hay dos caminos conocidos: ponerles puntos a las tareas de siempre, que es barato y dura poco, y construir o adoptar un videojuego, que es caro y lento. Nosotros preferimos un tercero, que es rediseñar la clase misma para que funcione con reglas, decisiones y consecuencias.'
 			},
 			{
 				q: '¿Qué pasa si sólo tengo la plataforma de la institución?',
-				body: 'Se empieza por auditarla, porque decide qué ciclos son posibles. Seis preguntas bastan: ¿puede responder distinto según lo que se elige?, ¿recuerda lo que hizo cada quien?, ¿abre contenido por avance y no sólo por fecha?, ¿permite declarar qué tan seguro se está?, ¿deja reintentar?, ¿se ve el trabajo de los demás?'
+				body: 'Empieza por revisarla, porque de ella depende qué ciclos puedes armar. Con seis preguntas te alcanza: ¿puede responder distinto según lo que escogiste?, ¿recuerda lo que hizo cada quien?, ¿abre contenido según el avance o sólo por fecha?, ¿te deja decir qué tan seguro estás?, ¿permite reintentar?, ¿se ve el trabajo de los demás?'
 			}
 		],
 		check: [
@@ -476,11 +476,11 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 		faq: [
 			{
 				q: '¿Qué ve el sistema y qué no ve?',
-				a: 'Ve lo que la persona hace, no lo que piensa. Por eso, si importa su razonamiento, hay que diseñar una acción que lo muestre: elegir, ordenar, apostar cuánta seguridad tiene, explicar por qué.'
+				a: 'Ve lo que haces y se pierde lo que piensas. Si te importa cómo razona la persona, diseña una acción que lo muestre: escoger, ordenar, apostar qué tan segura está o explicar por qué.'
 			},
 			{
 				q: '¿Está mal ofrecer salir temprano por hacer la tarea?',
-				a: 'Enseña que aprender es el castigo. En lugar de un premio ajeno, el logro puede abrir algo que mejore el siguiente intento: una fórmula, una guía, un caso más interesante.'
+				a: 'Le estás enseñando que aprender es el castigo. Mejor que el logro abra algo útil para el siguiente intento, como una fórmula, una guía o un caso más interesante.'
 			}
 		]
 	},
@@ -488,17 +488,17 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 	competition: {
 		nav: 'Competencia',
 		title: '¿Cuándo sirve poner a la gente a competir?',
-		desc: 'Tres tipos de competencia: la amistosa, la de alto rendimiento y la destructiva. Cómo reconocer cuándo una se convierte en otra.',
+		desc: 'Tres tipos de competencia, la amistosa, la de alto rendimiento y la destructiva, y cómo darse cuenta de que una se está convirtiendo en otra.',
 		answer:
-			'Cuando nadie sale perdiendo fuera del juego. BEM separa tres tipos. La amistosa crea vínculo y no tiene consecuencias reales. La de alto rendimiento lleva al límite, y sólo entra quien quiere. La destructiva hace que el éxito de uno dependa del fracaso de otro: esa no se ajusta, se desmonta.',
+			'Cuando nadie sale perdiendo fuera del juego. En BEM separamos tres tipos. La amistosa crea vínculo y no tiene consecuencias reales, como una noche de Mario Kart. La de alto rendimiento te lleva al límite, y sólo entra quien quiere. En la destructiva, para que a uno le vaya bien a otro le tiene que ir mal, y ésa la quitamos.',
 		lab: {
 			title: 'El mismo esfuerzo en dos tablas',
-			intro: 'Eres Nico y llegaste hace un mes. Esfuérzate tres semanas y mira qué te dice cada tabla.'
+			intro: 'Eres Nico y llegaste hace un mes. Esfuérzate durante tres semanas y mira qué te dice cada tabla.'
 		},
 		sections: [
 			{
 				q: '¿Qué distingue a los tres tipos?',
-				body: 'El riesgo, la voluntad de entrar y con quién se compara a cada persona.',
+				body: 'Mira cuánto arriesga la persona, si entró porque quiso y con quién se compara.',
 				table: {
 					head: ['', 'Amistosa', 'Alto rendimiento', 'Destructiva'],
 					rows: [
@@ -511,7 +511,7 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: '¿Cómo se sabe que dejó de ser amistosa?',
-				body: 'Cuando sale del juego. Un área le oculta información a otra, alguien se niega a colaborar o dos colegas dejan de hablarse. En ese punto no importa cuánta participación genere: la mecánica se rediseña o se quita.',
+				body: 'Cuando se sale del juego: un área le esconde información a otra, alguien se niega a colaborar o dos colegas dejan de hablarse. En ese punto da igual cuánta participación tengas, toca rediseñar la mecánica o quitarla. Suele pasar cuando hay alguna de estas tres cosas.',
 				points: [
 					{ term: 'Posición pública y permanente', text: 'Todos ven quién va último, todo el tiempo.' },
 					{ term: 'Suma cero', text: 'El premio de uno se le quita al otro.' },
@@ -520,11 +520,11 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: '¿Colaborar o competir dentro de una empresa?',
-				body: 'Las dos, en lugares distintos. Dentro de un área conviene una meta compartida. Entre áreas puede haber competencia amistosa si el tamaño y el contexto son comparables: un equipo de cinco no debería estar en la misma tabla que uno de cincuenta.'
+				body: 'Las dos, en lugares distintos. Dentro de un área funciona mejor una meta compartida. Entre áreas puede haber competencia amistosa si se parecen en tamaño y contexto, porque un equipo de cinco no debería estar en la misma tabla que uno de cincuenta.'
 			},
 			{
 				q: '¿Cómo se mantiene pareja una competencia?',
-				body: 'Con ligas que cambian según el desempeño reciente, puntos que rinden menos cuando ya se va muy adelante y temporadas con principio y fin. Nada de eso le quita mérito a quien gana. Evita que el resultado esté decidido desde la segunda semana.'
+				body: 'Con ligas que cambian según el desempeño reciente, puntos que rinden menos cuando ya vas muy adelante y temporadas con principio y fin. Quien gana sigue teniendo todo el mérito, y los demás no sienten que todo quedó decidido en la segunda semana.'
 			}
 		],
 		check: [
@@ -537,15 +537,15 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 		faq: [
 			{
 				q: '¿Las tablas de posiciones están prohibidas?',
-				a: 'No. Lo que se evita es la tabla única, pública y sin salida. Con grupos pequeños de nivel parecido y reinicio por temporada, comparar puede ser divertido.'
+				a: 'No. Evitamos la tabla única, pública y sin salida. Con grupos pequeños de nivel parecido que se reinician en cada temporada, compararse puede ser muy divertido.'
 			},
 			{
 				q: '¿Y si mi equipo pide competir en serio?',
-				a: 'Entonces aplica el modelo deportivo: inscripción voluntaria, rivales de nivel similar y ligas. Las tres condiciones van juntas. Si falta una, se acerca a la competencia destructiva.'
+				a: 'Entonces copia a los deportes: inscripción voluntaria, rivales de nivel similar y ligas. Las tres condiciones van juntas, y si falta una te vas acercando a la competencia destructiva.'
 			},
 			{
 				q: '¿Sirve mostrarle a cada persona el promedio del grupo?',
-				a: 'Con cuidado. En un experimento de campo sobre consumo de energía en hogares, quienes gastaban más que sus vecinos bajaron el consumo, pero quienes gastaban menos lo subieron hacia el promedio. Un mensaje de aprobación junto al dato evitó ese efecto. Quien ya va bien necesita saber que va bien.'
+				a: 'Con cuidado. En un experimento de campo sobre consumo de energía en hogares, quienes gastaban más que sus vecinos bajaron el consumo, y quienes gastaban menos lo subieron hacia el promedio. Con un mensaje de aprobación junto al dato ese efecto desapareció. A quien ya va bien hay que decírselo.'
 			}
 		]
 	},
@@ -553,26 +553,26 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 	metrics: {
 		nav: 'Medición',
 		title: '¿Cómo se sabe si la gamificación funciona?',
-		desc: 'Energía, persistencia y dirección: qué medir además de los clics, por qué el promedio engaña y cómo evitar que la métrica reemplace al objetivo.',
+		desc: 'Energía, persistencia y dirección: qué medir además de los clics, por qué el promedio te puede engañar y cómo evitar que la métrica reemplace al objetivo.',
 		answer:
-			'Mirando tres cosas además de los clics: cuánta energía pone la gente, cuánto dura la conducta antes de apagarse y hacia dónde va, porque también se puede participar para sabotear. A eso se suma una métrica propia por cada driver que el diseño quiere activar. Un solo puntaje no explica nada.',
+			'Además de contar clics, mira tres cosas: cuánta energía le pone la gente, cuánto dura la conducta antes de apagarse y hacia dónde va, porque también se puede participar para sabotear. A eso súmale una métrica propia para cada driver que quieras activar. Un puntaje único te va a decir muy poco.',
 		lab: {
 			title: '¿Ya aprendió? Pregúntale a dos gráficas',
-			intro: 'Son treinta días de intentos de una misma persona. Mueve el día y compara lo que dice el promedio de siempre con lo que dicen los últimos cinco días. Datos ilustrativos.'
+			intro: 'Son treinta días de intentos de la misma persona. Mueve el día y compara lo que dice el promedio de siempre con lo que dicen los últimos cinco días. Los datos son ilustrativos.'
 		},
 		sections: [
 			{
 				q: '¿Qué se mide en cualquier sistema?',
-				body: 'Tres señales de motivación. Los clics y las visitas pueden acompañarlas, pero sólo dicen que alguien estuvo ahí.',
+				body: 'Tres señales de motivación. Los clics y las visitas pueden acompañarlas, pero sólo te cuentan que alguien estuvo ahí.',
 				points: [
-					{ term: 'Energía', text: 'Cuánto esfuerzo y cuidado hay en lo que se entrega, no sólo si se entregó.' },
-					{ term: 'Persistencia', text: 'Cuánto tarda la conducta en apagarse. Los sistemas sostenidos sólo con premios suelen durar tres meses como máximo.' },
-					{ term: 'Dirección', text: 'Si la gente busca la meta, la esquiva o la ignora. Son tres problemas distintos.' }
+					{ term: 'Energía', text: 'Cuánto esfuerzo y cuidado hay en lo que la gente entrega.' },
+					{ term: 'Persistencia', text: 'Cuánto tarda la conducta en apagarse. Los sistemas que viven sólo de premios suelen durar tres meses, como mucho.' },
+					{ term: 'Dirección', text: 'La gente puede buscar la meta, esquivarla o ignorarla, y son tres problemas distintos.' }
 				]
 			},
 			{
 				q: '¿Qué pasa cuando la métrica se vuelve el objetivo?',
-				body: 'La gente mejora el número y no lo que el número representaba. Es la ley de Goodhart, y no es trampa: es lo que hace cualquiera ante una regla visible. Una buena métrica no se puede subir sin producir lo que de verdad importa.',
+				body: 'La gente mejora el número y se olvida de lo que el número contaba. Es la ley de Goodhart, y todos lo haríamos si nos ponen una regla a la vista. Busca una métrica que no se pueda subir sin producir lo que de verdad te importa.',
 				table: {
 					head: ['Si cuentas…', 'Obtienes…', 'Prueba con…'],
 					rows: [
@@ -584,15 +584,15 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 			},
 			{
 				q: '¿Cómo se mide lo que no da un número?',
-				body: 'Con dos fuentes que se contrastan. La directa es preguntar; la indirecta, leer patrones de uso. Preguntar tiene ruido, porque la gente responde lo que queda bien o pide cosas que le quitarían la gracia. Si el esfuerzo sube cada vez que la barra está por llenarse, eso también habla.',
+				body: 'Con dos fuentes, y comparándolas. Puedes preguntar, aunque la gente a veces responde lo que queda bien o pide cosas que le quitarían la gracia al sistema. Y puedes mirar cómo lo usan: si el esfuerzo sube cada vez que la barra está por llenarse, eso también te dice algo.',
 				points: [
-					{ term: 'Placer', text: 'Qué tan agradable se siente la experiencia, más allá de terminarla.' },
+					{ term: 'Placer', text: 'Qué tan rico se siente hacerlo, además de terminarlo.' },
 					{ term: 'Propósito', text: 'Si la persona siente que esto se parece a lo que le importa.' }
 				]
 			},
 			{
 				q: '¿Dónde se mira cuando algo no funciona?',
-				body: 'En cada punto de contacto, con tres lentes a la vez. Un incentivo bien pensado puede fracasar porque llegó en mal momento o con un tono que avergüenza.',
+				body: 'En cada punto de contacto, con tres lentes a la vez. Un incentivo muy bien pensado puede fracasar porque llegó en mal momento, o con un tono que avergüenza.',
 				points: [
 					{ term: 'Motivación', text: '¿Por qué actuaría alguien aquí?' },
 					{ term: 'Atención', text: '¿Qué ve primero y cuándo le llega?' },
@@ -610,11 +610,11 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 		faq: [
 			{
 				q: '¿Cuánto debe durar un piloto?',
-				a: 'Lo que tarde en verse lo que quieres comprobar. Una meta corta se valida en pocas semanas. Si la pregunta es si la conducta se sostiene sin premios, el piloto tiene que durar más que el entusiasmo inicial. En los dos casos conviene revisar cada semana.'
+				a: 'Lo que tarde en verse lo que quieres comprobar. Una meta corta la validas en pocas semanas. Si quieres saber si la gente sigue cuando se acaban los premios, el piloto tiene que durar más que el entusiasmo del comienzo. En los dos casos, revísalo cada semana.'
 			},
 			{
 				q: '¿Sirve tener un índice único de engagement?',
-				a: 'Sólo si se puede abrir. Un índice que sube o baja sin mostrar sus partes no dice qué cambiar.'
+				a: 'Sólo si lo puedes abrir. Un índice que sube o baja sin mostrarte sus partes no te dice qué cambiar.'
 			}
 		]
 	},
@@ -622,35 +622,35 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 	'ai-adoption': {
 		nav: 'Adopción de IA',
 		title: '¿Por qué un equipo no adopta la IA aunque funcione?',
-		desc: 'La resistencia rara vez es técnica. Qué amenaza una herramienta nueva, qué es la adopción simbólica y cómo se diseña un cambio que cuide el papel de cada quien.',
+		desc: 'Por qué la resistencia casi nunca es técnica, qué amenaza una herramienta nueva, qué es la adopción simbólica y cómo diseñar un cambio que cuide el papel de cada quien.',
 		answer:
-			'Porque la utilidad no es lo único que se evalúa. Una herramienta puede ahorrar horas y a la vez quitarle a alguien la parte del trabajo que lo hace sentir competente. Cuando pasa eso, la gente dice que sí y sigue igual. El cambio avanza cuando la IA amplía el papel de la persona en lugar de encogerlo.',
+			'Porque la gente mira algo más que la utilidad. Una herramienta te puede ahorrar horas y al mismo tiempo quitarte la parte del trabajo en la que te sientes bueno. Cuando pasa eso, uno dice que sí y sigue haciendo lo mismo. El cambio avanza cuando la IA le da a la persona un papel más grande que el que tenía.',
 		lab: {
 			title: 'Presenta la herramienta a tu equipo',
-			intro: 'Tu equipo de análisis va a recibir un asistente de IA. Escoge cómo lo anuncias y mira qué escucha la gente. Situación ilustrativa.'
+			intro: 'Tu equipo de análisis va a recibir un asistente de IA. Escoge cómo lo anuncias y mira qué escucha la gente. La situación es inventada.'
 		},
 		sections: [
 			{
 				q: '¿Qué amenaza una herramienta que hace mi trabajo?',
-				body: 'El papel, más que el empleo. Das Narayandas y Shunyuan Zhang, de Harvard Business School, llaman autodisruptivas a las tecnologías que mejoran a la organización y a la vez reducen la autoridad, el criterio o el control de quien debe aprobarlas. Proponen que el proveedor las acompañe de reglas y roles que permitan decir que sí sin perder la identidad profesional.'
+				body: 'Sobre todo, el papel que tienes. Das Narayandas y Shunyuan Zhang, de Harvard Business School, llaman autodisruptivas a las tecnologías que mejoran a la organización y a la vez le reducen la autoridad, el criterio o el control a quien debe aprobarlas. Proponen que el proveedor las acompañe de reglas y roles que permitan decir que sí sin perder la identidad profesional.'
 			},
 			{
 				q: '¿Qué es la adopción simbólica?',
-				body: 'Es cuando todos aprueban el cambio en público y nada cambia en privado. Se ve en licencias activas sin uso real, pilotos que nunca terminan y reportes de uso que se llenan para cumplir. Una tabla que premie la cantidad de uso la empeora, porque ahora hay una razón para aparentar.'
+				body: 'Es cuando todos aprueban el cambio en la reunión y después nadie cambia nada. Se nota en las licencias activas que nadie usa, en los pilotos que nunca terminan y en los reportes de uso que se llenan por cumplir. Si encima pones una tabla que premie la cantidad de uso, les das una razón para aparentar.'
 			},
 			{
 				q: '¿Qué puede aportar la gamificación?',
-				body: 'Volver el cambio un reto con sentido, no una vigilancia. Estas son hipótesis de diseño para probar en un piloto.',
+				body: 'Puede convertir el cambio en un reto con sentido, y evitar que se sienta como vigilancia. Estas son hipótesis de diseño para probar en un piloto.',
 				points: [
-					{ term: 'Mostrar el problema antes que la solución', text: 'Si la gente cree que todo funciona bien, ningún beneficio la convence.' },
-					{ term: 'Darle a la persona el papel de estratega', text: 'La herramienta propone y ella decide, corrige y responde por el resultado.' },
-					{ term: 'Que el grupo ponga las reglas', text: 'El equipo prueba, comparte lo que sirve y acuerda qué uso es aceptable.' },
-					{ term: 'Un espacio para equivocarse', text: 'Practicar con casos que no tienen consecuencias antes de usarla en serio.' }
+					{ term: 'Mostrar el problema antes que la solución', text: 'Si la gente cree que todo está bien, ningún beneficio la va a convencer.' },
+					{ term: 'Darle a la persona el papel de estratega', text: 'La herramienta propone, y la persona decide, corrige y responde por el resultado.' },
+					{ term: 'Que el grupo ponga las reglas', text: 'El equipo prueba, comparte lo que le sirve y acuerda qué uso le parece aceptable.' },
+					{ term: 'Un espacio para equivocarse', text: 'Practicar con casos sin consecuencias antes de usarla en serio.' }
 				]
 			},
 			{
 				q: '¿Se debe medir quién usa más la IA?',
-				body: 'Medirlo para entender, sí. Premiarlo, no. Contar uso invita a producir uso. Conviene mirar qué problema se resolvió mejor, qué decisión cambió y qué dejó de hacerse. Entre nuestros casos públicos está el de una empresa que hizo tablas de consumo de IA.'
+				body: 'Mídelo para entender, y no lo premies. Si cuentas uso, te van a producir uso. Mira mejor qué problema se resolvió mejor, qué decisión cambió y qué se dejó de hacer. Entre los casos públicos que analizamos está el de una empresa que hizo tablas de consumo de IA.'
 			}
 		],
 		check: [
@@ -663,11 +663,11 @@ export const guideEs: Record<GuideSlug, GuideText> = {
 		faq: [
 			{
 				q: '¿Conviene que sea obligatorio?',
-				a: 'Si el cambio ya es obligatorio, el juego no debe sumar presión ni vigilancia. Su trabajo ahí es ayudar a que la persona encuentre valor propio. Entre más obligatorio el sistema, más visible debe ser la participación de quienes lideran.'
+				a: 'Si el cambio ya es obligatorio, que el juego no agregue presión ni vigilancia. Ahí te sirve para que cada persona encuentre un valor propio en la herramienta. Y mientras más obligatorio sea el sistema, más se tiene que ver participando a quienes lideran.'
 			},
 			{
 				q: '¿Es un problema de capacitación?',
-				a: 'A veces. Pero un taller sobre botones no responde a quien se pregunta qué va a quedar de su trabajo. Primero se aclara el papel y después se enseña la herramienta.'
+				a: 'A veces. Pero un taller sobre botones no le responde a quien se está preguntando qué va a quedar de su trabajo. Primero aclara el papel de cada quien, y después enseña la herramienta.'
 			}
 		]
 	}

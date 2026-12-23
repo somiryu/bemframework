@@ -17,63 +17,63 @@ export const foundations = {
 		def: {
 			q: '¿Qué es la gamificación según BEM?',
 			answer:
-				'Es una disciplina de diseño que toma como núcleo la forma de pensar del diseño de juegos y la conecta con la psicología, la semiótica y el pensamiento sistémico, para usarla en contextos que no son juegos. De los juegos se trae la estructura: metas, decisiones, consecuencias y aprendizaje.',
+				'Para BEM, la gamificación es una disciplina de diseño. Toma la forma de pensar de quien diseña juegos, la junta con la psicología, la semiótica y el pensamiento sistémico, y la usa en lugares que no son un juego. De los juegos nos traemos la estructura: metas, decisiones, consecuencias y aprendizaje.',
 			vs: '¿En qué se diferencia de las ciencias del comportamiento?',
-			vsText: 'Las dos quieren influir en lo que la gente hace. Se distinguen en qué hacen con las opciones y con el error.',
+			vsText: 'Las dos quieren influir en lo que la gente hace, y se pueden usar juntas. Donde más se separan es en lo que hacen con las opciones y con el error.',
 			cols: ['Ciencias del comportamiento', 'Gamificación BEM'],
 			rows: [
 				['Las opciones', 'Se reducen para guiar hacia la conducta recomendada', 'Se amplían y se ordenan para que decidir tenga sentido'],
 				['El error', 'Se evita con un entorno que lo hace difícil', 'Se permite en un lugar seguro, porque enseña'],
 				['Lo que se busca', 'Que la conducta sea predecible pronto', 'Que la persona decida mejor con el tiempo']
 			],
-			vsNote: 'El cuadro compara énfasis de diseño. No dice que una disciplina sea mejor que la otra.'
+			vsNote: 'Comparamos en qué pone el acento cada una. Ninguna es mejor que la otra.'
 		},
 		theory: {
 			q: '¿En qué teorías se apoyan los drivers?',
 			answer:
-				'Los siete drivers dialogan con teorías conocidas de la motivación y la conducta. La autodeterminación aporta autonomía, competencia y relación. El flujo aporta el equilibrio entre reto y habilidad. La aceptación tecnológica aporta utilidad y facilidad. BEM las traduce a un vocabulario común que sirve para diseñar.',
+				'Los siete drivers conversan con teorías que llevan décadas estudiando la motivación. De la autodeterminación vienen la autonomía, la competencia y la relación con otros; del flujo, el equilibrio entre reto y habilidad; y de la aceptación tecnológica, la utilidad y la facilidad de uso. Lo que hace BEM es ponerlas en un mismo vocabulario para poder diseñar con ellas.',
 			pick: 'Toca un driver para ver de dónde viene.',
 			all: 'Ver todo',
-			note: 'La correspondencia es una lectura de BEM. Los autores citados no la proponen.',
+			note: 'Esta correspondencia es una lectura nuestra, y los autores citados no la proponen.',
 			refs: 'Referencias'
 		},
 		limits: {
 			q: '¿Qué no puede hacer un modelo de motivación?',
 			answer:
-				'No puede predecir si un sistema va a funcionar. Un modelo explica bien lo que ya pasó y ayuda a hacer mejores preguntas sobre lo que viene. Un diseño puede seguir al pie de la letra Octalysis, Hexad o BEM y fallar igual. Por eso cada mecánica se trata como una hipótesis que se prueba.',
+				'No te puede asegurar que un sistema va a funcionar. Un modelo explica bastante bien lo que ya pasó y ayuda a hacerse mejores preguntas sobre lo que viene, pero puedes seguir Octalysis, Hexad o BEM al pie de la letra y que la gente se aburra igual. Por eso tratamos cada mecánica como una hipótesis que hay que probar.',
 			demo: 'El mismo reto puede atraer o espantar',
-			demoText: 'La meta no cambia. Cambia cuánto se siente capaz la persona que la mira.',
+			demoText: 'La meta es la misma todo el tiempo. Mueve el control y mira qué pasa cuando la persona se siente más o menos capaz.',
 			slider: 'Qué tan capaz se siente',
-			states: ['Se aleja. Un reto difícil a la vista de todos se siente como una amenaza.', 'Duda. Mira a los demás antes de decidir.', 'Se acerca. El mismo reto ahora le da ganas de medirse.'],
+			states: ['Se aleja, porque un reto difícil delante de todo el mundo se siente como una amenaza.', 'Duda, y mira qué hacen los demás antes de decidir.', 'Se acerca, y el mismo reto ahora le da ganas de medirse.'],
 			points: [
-				{ term: 'Los drivers actúan juntos', text: 'Nadie siente un solo driver a la vez. Hablar de un «driver principal» le sirve a quien diseña, y no describe lo que vive la persona.' },
-				{ term: 'Una mecánica puede tocar varios', text: 'Es buena señal. Si uno de ellos no le dice nada a alguien, otro puede sostener su interés.' },
-				{ term: 'A veces chocan', text: 'Decidir con libertad y avanzar sin fricción pueden pedir diseños opuestos. BEM no trae una regla de desempate: lo resuelve quien diseña, con el contexto en la mano.' }
+				{ term: 'Los drivers actúan juntos', text: 'Nadie siente un driver a la vez. Hablar de un «driver principal» nos ayuda a ponernos de acuerdo cuando diseñamos, aunque la persona viva una mezcla de varios.' },
+				{ term: 'Una mecánica puede tocar varios', text: 'Y es buena señal, porque si a alguien uno de ellos no le dice nada, otro puede mantener su interés.' },
+				{ term: 'A veces chocan', text: 'Decidir con libertad y avanzar sin fricción pueden pedir diseños opuestos. BEM no tiene una regla para desempatar, así que le toca decidir a quien diseña, mirando el contexto.' }
 			]
 		},
 		levels: {
 			q: '¿Cómo madura quien diseña gamificación?',
 			answer:
-				'Suele pasar por tres niveles. En el primero agrega puntos, medallas y tablas a lo que ya existe. En el segundo estudia cómo funcionan los juegos y diseña ciclos, decisiones y aprendizaje. En el tercero crea condiciones para que la conducta aparezca, prueba pronto y corrige con lo que observa.',
+				'Casi todos pasamos por tres niveles. Primero les ponemos puntos, medallas y tablas a las cosas que ya existen. Después estudiamos cómo funcionan los juegos y empezamos a diseñar ciclos, decisiones y aprendizaje. Y con el tiempo entendemos que lo nuestro es crear las condiciones para que la conducta aparezca, probar pronto y corregir con lo que vemos.',
 			label: ['Qué hace', 'En qué cree', 'Dónde se tropieza', 'Qué le toca aprender'],
 			items: [
 				{
 					name: 'Agregar premios',
-					cells: ['Pone puntos, medallas y tablas sobre actividades que ya existen.', 'Que esos elementos motivan por sí mismos y se pueden copiar de un proyecto a otro.', 'La gente repite lo que da puntos y se va cuando la medalla pierde interés.', 'Preguntar qué quiere lograr la persona antes de escoger una mecánica.']
+					cells: ['Pone puntos, medallas y tablas encima de lo que ya existe.', 'Que esas piezas motivan solas, y que lo que sirvió en un proyecto se puede copiar en otro.', 'La gente repite lo que da puntos y se va cuando la medalla deja de parecerle interesante.', 'A preguntar qué quiere lograr la persona antes de escoger una mecánica.']
 				},
 				{
 					name: 'Diseñar con juegos',
-					cells: ['Diseña ciclos, dificultad, decisiones e incertidumbre con ayuda de modelos como MDA, Hexad o BEM.', 'Que el fallo enseña y que el interés puede venir de la actividad misma.', 'Diseña lo que a él o a ella le gustaría jugar, o termina construyendo un videojuego completo.', 'Probar con otras personas y soltar las ideas que no sobreviven.']
+					cells: ['Diseña ciclos, dificultad, decisiones e incertidumbre con modelos como MDA, Hexad o BEM.', 'Que fallar enseña, y que la actividad puede ser interesante por sí misma.', 'Diseña el juego que le gustaría jugar, o termina haciendo un videojuego completo que nadie pidió.', 'A probar con otras personas y soltar las ideas que no sobreviven, que a veces son las favoritas.']
 				},
 				{
 					name: 'Crear condiciones',
-					cells: ['Prepara el entorno para que la conducta aparezca y ajusta con lo que ve.', 'Que la motivación es distinta en cada persona y en cada contexto.', 'La duda permanente cansa, y es más difícil de vender que una plantilla.', 'Sostener la prueba y la corrección como parte normal del trabajo.']
+					cells: ['Prepara el entorno para que la conducta aparezca y va ajustando con lo que ve.', 'Que la motivación cambia con cada persona y con cada contexto.', 'Vivir dudando cansa, y es mucho más fácil vender una plantilla.', 'A que probar y corregir sea una parte normal del trabajo.']
 				}
 			]
 		},
 		guide: {
-			title: '¿Cómo se lleva esto a un diseño?',
-			text: 'La guía de diseño recorre once decisiones, de las metas a la medición. Cada tema trae un ejercicio y una lista para revisar tu sistema.',
+			title: '¿Y cómo se usa todo esto?',
+			text: 'En la guía de diseño recorremos once decisiones, desde las metas hasta la medición. Cada tema trae un ejercicio y una lista para revisar tu propio sistema.',
 			btn: 'Abrir la guía de diseño'
 		}
 	},
@@ -81,63 +81,63 @@ export const foundations = {
 		def: {
 			q: 'What is gamification according to BEM?',
 			answer:
-				'It is a design discipline that takes the way game designers think as its core and connects it with psychology, semiotics and systems thinking, to use it in contexts that aren’t games. What it brings from games is the structure: goals, decisions, consequences and learning.',
+				'For BEM, gamification is a design discipline. It takes the way game designers think, joins it with psychology, semiotics and systems thinking, and uses it in places that aren’t a game. What we bring from games is the structure: goals, decisions, consequences and learning.',
 			vs: 'How is it different from behavioural science?',
-			vsText: 'Both want to influence what people do. They differ in what they do with options and with mistakes.',
+			vsText: 'Both want to influence what people do, and you can use them together. Where they part ways the most is in what they do with options and with mistakes.',
 			cols: ['Behavioural science', 'BEM gamification'],
 			rows: [
 				['Options', 'Reduced, to guide people to the recommended behaviour', 'Widened and organised, so that deciding means something'],
 				['Mistakes', 'Avoided, with an environment that makes them unlikely', 'Allowed in a safe place, because they teach'],
 				['What it is after', 'Behaviour that soon becomes predictable', 'People who decide better over time']
 			],
-			vsNote: 'The table compares design emphasis. It doesn’t say one discipline is better than the other.'
+			vsNote: 'We are comparing where each one puts the emphasis. Neither is better than the other.'
 		},
 		theory: {
 			q: 'Which theories do the drivers rest on?',
 			answer:
-				'The seven drivers are in dialogue with well-known theories of motivation and behaviour. Self-determination contributes autonomy, competence and relatedness. Flow contributes the balance between challenge and skill. Technology acceptance contributes usefulness and ease. BEM translates them into a shared vocabulary for designing.',
+				'The seven drivers are in conversation with theories that have been studying motivation for decades. Autonomy, competence and relatedness come from self-determination; the balance between challenge and skill comes from flow; usefulness and ease of use come from technology acceptance. What BEM does is put them into one vocabulary so that we can design with them.',
 			pick: 'Tap a driver to see where it comes from.',
 			all: 'Show all',
-			note: 'The correspondence is BEM’s own reading. The authors cited do not propose it.',
+			note: 'This correspondence is our own reading, and the authors cited do not propose it.',
 			refs: 'References'
 		},
 		limits: {
 			q: 'What can’t a motivation model do?',
 			answer:
-				'It can’t predict whether a system will work. A model explains well what already happened and helps you ask better questions about what comes next. A design can follow Octalysis, Hexad or BEM to the letter and still fail. That is why every mechanic is treated as a hypothesis to be tested.',
+				'It can’t assure you that a system is going to work. A model explains what already happened quite well and helps you ask better questions about what comes next, but you can follow Octalysis, Hexad or BEM to the letter and people may still get bored. That is why we treat every mechanic as a hypothesis that has to be tested.',
 			demo: 'The same challenge can attract or repel',
-			demoText: 'The goal doesn’t change. What changes is how capable the person looking at it feels.',
+			demoText: 'The goal is the same all the time. Move the slider and see what happens when the person feels more or less capable.',
 			slider: 'How capable they feel',
-			states: ['They move away. A hard challenge in front of everyone feels like a threat.', 'They hesitate. They look at the others before deciding.', 'They come closer. The same challenge now makes them want to measure themselves.'],
+			states: ['They move away, because a hard challenge in front of everyone feels like a threat.', 'They hesitate, and look at what the others do before deciding.', 'They come closer, and the same challenge now makes them want to measure themselves.'],
 			points: [
-				{ term: 'Drivers act together', text: 'Nobody feels one driver at a time. Talking about a “main driver” is useful to the designer; it doesn’t describe what the person lives.' },
-				{ term: 'One mechanic can touch several', text: 'That is a good sign. If one of them says nothing to someone, another can sustain their interest.' },
-				{ term: 'Sometimes they clash', text: 'Deciding freely and moving without friction can call for opposite designs. BEM brings no tie-break rule: the designer settles it, with the context in hand.' }
+				{ term: 'Drivers act together', text: 'Nobody feels one driver at a time. Talking about a “main driver” helps us agree when we design, even though the person lives a mix of several.' },
+				{ term: 'One mechanic can touch several', text: 'And that is a good sign, because if one of them says nothing to someone, another can keep them interested.' },
+				{ term: 'Sometimes they clash', text: 'Deciding freely and moving without friction can call for opposite designs. BEM has no tie-break rule, so the designer has to decide, looking at the context.' }
 			]
 		},
 		levels: {
 			q: 'How does a gamification designer mature?',
 			answer:
-				'They usually go through three levels. In the first they add points, badges and leaderboards to what already exists. In the second they study how games work and design loops, decisions and learning. In the third they create conditions for behaviour to appear, test early and correct with what they observe.',
+				'Almost all of us go through three levels. First we put points, badges and leaderboards on things that already exist. Then we study how games work and start designing loops, decisions and learning. And over time we understand that our job is to create the conditions for behaviour to appear, test early and correct with what we see.',
 			label: ['What they do', 'What they believe', 'Where they stumble', 'What comes next'],
 			items: [
 				{
 					name: 'Adding prizes',
-					cells: ['They put points, badges and leaderboards on top of activities that already exist.', 'That those elements motivate by themselves and can be copied from one project to another.', 'People repeat what gives points and leave when the badge loses its appeal.', 'Asking what the person wants to achieve before choosing a mechanic.']
+					cells: ['They put points, badges and leaderboards on top of what already exists.', 'That those pieces motivate on their own, and that what worked in one project can be copied into another.', 'People repeat whatever gives points and leave when the badge stops being interesting.', 'Asking what the person wants to achieve before choosing a mechanic.']
 				},
 				{
 					name: 'Designing with games',
-					cells: ['They design loops, difficulty, decisions and uncertainty with the help of models such as MDA, Hexad or BEM.', 'That failure teaches and that interest can come from the activity itself.', 'They design what they would like to play, or end up building a complete video game.', 'Testing with other people and letting go of the ideas that don’t survive.']
+					cells: ['They design loops, difficulty, decisions and uncertainty with models such as MDA, Hexad or BEM.', 'That failing teaches, and that the activity can be interesting in itself.', 'They design the game they would like to play, or end up making a complete video game nobody asked for.', 'Testing with other people and letting go of the ideas that don’t survive, which are sometimes the favourites.']
 				},
 				{
 					name: 'Creating conditions',
-					cells: ['They prepare the environment for behaviour to appear and adjust with what they see.', 'That motivation is different for each person and in each context.', 'Permanent doubt is tiring, and harder to sell than a template.', 'Keeping testing and correction as a normal part of the work.']
+					cells: ['They prepare the environment for behaviour to appear and keep adjusting with what they see.', 'That motivation changes with each person and each context.', 'Living in doubt is tiring, and a template is much easier to sell.', 'Making testing and correcting a normal part of the job.']
 				}
 			]
 		},
 		guide: {
-			title: 'How does this become a design?',
-			text: 'The design guide goes through eleven decisions, from goals to measurement. Each topic brings an exercise and a list to review your system.',
+			title: 'And how do you use all this?',
+			text: 'In the design guide we go through eleven decisions, from goals to measurement. Each topic brings an exercise and a list to review your own system.',
 			btn: 'Open the design guide'
 		}
 	}

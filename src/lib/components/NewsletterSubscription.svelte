@@ -19,7 +19,7 @@
 		{
 			en: {
 				title: 'Join the newsletter',
-				desc: 'Strategic notes on behaviour design, sent when there is something worth reading — not on a schedule.',
+				desc: 'Notes on gamification design. I only write when I have something worth telling, so your inbox can rest easy.',
 				placeholder: 'Your professional email',
 				btnSubscribe: 'Subscribe',
 				btnLoading: 'Sending…',
@@ -28,7 +28,7 @@
 			},
 			es: {
 				title: 'Únete al newsletter',
-				desc: 'Notas estratégicas sobre diseño de comportamiento, enviadas cuando hay algo que valga la pena leer — no por calendario.',
+				desc: 'Notas sobre diseño de gamificación. Sólo escribo cuando tengo algo que valga la pena contar, así que tu bandeja puede estar tranquila.',
 				placeholder: 'Tu correo electrónico profesional',
 				btnSubscribe: 'Suscribirme',
 				btnLoading: 'Enviando…',

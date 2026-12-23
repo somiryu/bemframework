@@ -26,7 +26,7 @@
 	const t = $derived(
 		{
 			es: {
-				task: 'Cuenta tres segundos en tu cabeza. Sin reloj.',
+				task: 'Cuenta tres segundos en tu cabeza, sin mirar el reloj.',
 				start: 'Empezar',
 				stop: 'Parar',
 				again: 'Otra vez',
@@ -44,15 +44,15 @@
 				next: 'Siguiente ronda',
 				idle: 'Tres rondas de tres intentos',
 				results: 'Tu error promedio, ronda por ronda',
-				best: 'Con información fallaste menos. Los puntos te felicitaron igual acertaras o no: no tenían nada que enseñarte.',
-				mixed: 'Esta vez la información no te dio tu mejor ronda. También cuentan la suerte y la práctica. Por eso en BEM un diseño es una hipótesis: se prueba.',
+				best: 'Con información fallaste menos. Los puntos te felicitaban aunque lo hicieras mal, así que no había mucho que aprender de ellos.',
+				mixed: 'Esta vez la información no te dio tu mejor ronda. La suerte y la práctica también cuentan, y por eso en BEM probamos cada diseño antes de creerle.',
 				reset: 'Volver a jugar',
-				gfr: ['Meta', 'Parar en 3 segundos', 'Feedback', 'Recompensa', 'Lo que sentiste al acercarte. Eso no lo entrega el sistema: ocurre en ti.'],
+				gfr: ['Meta', 'Parar en 3 segundos', 'Feedback', 'Recompensa', 'Lo que sentiste cuando casi lo logras. Eso pasó en tu cabeza, y ningún sistema te lo puede entregar.'],
 				sec: 's',
 				private: 'Tus tiempos se quedan en este navegador.'
 			},
 			en: {
-				task: 'Count three seconds in your head. No clock.',
+				task: 'Count three seconds in your head, without looking at the clock.',
 				start: 'Start',
 				stop: 'Stop',
 				again: 'Again',
@@ -70,10 +70,10 @@
 				next: 'Next round',
 				idle: 'Three rounds of three attempts',
 				results: 'Your average error, round by round',
-				best: 'With information you missed by less. The points congratulated you either way: they had nothing to teach you.',
-				mixed: 'This time information did not give you your best round. Luck and practice count too. That is why in BEM a design is a hypothesis: you test it.',
+				best: 'With information you missed by less. The points congratulated you even when you did badly, so there wasn’t much to learn from them.',
+				mixed: 'This time information didn’t give you your best round. Luck and practice count too, which is why in BEM we test every design before believing in it.',
 				reset: 'Play again',
-				gfr: ['Goal', 'Stop at 3 seconds', 'Feedback', 'Reward', 'What you felt as you got closer. The system does not hand that out: it happens in you.'],
+				gfr: ['Goal', 'Stop at 3 seconds', 'Feedback', 'Reward', 'What you felt when you almost got it. That happened in your head, and no system can hand it to you.'],
 				sec: 's',
 				private: 'Your times stay in this browser.'
 			}

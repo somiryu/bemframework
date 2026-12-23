@@ -35,8 +35,8 @@
 
 	const t = $derived(
 		{
-			es: { book: 'Si fuera un libro', design: 'Se diseña con', arch: 'Subarquetipos', more: 'Ver los siete drivers a fondo', group: 'Los siete drivers', on: 'Oír la rueda', off: 'Silenciar la rueda', hint: 'Toca los siete.' },
-			en: { book: 'If it were a book', design: 'You design for it with', arch: 'Sub-archetypes', more: 'See the seven drivers in depth', group: 'The seven drivers', on: 'Hear the wheel', off: 'Mute the wheel', hint: 'Play all seven.' }
+			es: { book: 'Si fuera un libro', design: 'Al diseñar', arch: 'Subarquetipos', more: 'Ver los siete drivers a fondo', group: 'Los siete drivers', on: 'Oír la rueda', off: 'Silenciar la rueda', hint: 'Toca los siete.' },
+			en: { book: 'If it were a book', design: 'When you design', arch: 'Sub-archetypes', more: 'See the seven drivers in depth', group: 'The seven drivers', on: 'Hear the wheel', off: 'Mute the wheel', hint: 'Play all seven.' }
 		}[lang]
 	);
 

@@ -217,6 +217,7 @@ select {
 }
 
 .section--tight {
+	scroll-margin-top: 3rem; /* el menú fijo no debe tapar el título al llegar por un enlace */
 	padding-block: clamp(3rem, 6vw, 5rem);
 }
 

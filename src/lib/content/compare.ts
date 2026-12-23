@@ -70,13 +70,13 @@ export const compareEntries: Record<CompareSlug, CompareEntry> = {
 		kind: t('Mapa de motivaciones para auditar y proponer', 'A motivation map for auditing and ideation'),
 		question: t('¿Qué impulsos activa este producto y cuáles ignora?', 'Which drives does this product trigger, and which does it ignore?'),
 		core: t(
-			'Octalysis es un framework de Yu-kai Chou que ubica ocho impulsos motivacionales en un octágono. Los de arriba (White Hat) hacen sentir capaz a la persona, los de abajo (Black Hat) la presionan. El lado izquierdo apunta a metas externas y el derecho al disfrute de la actividad.',
-			'Octalysis is Yu-kai Chou’s framework that places eight motivational drives on an octagon. The upper ones (White Hat) make people feel capable, the lower ones (Black Hat) put pressure on them. The left side points to external goals and the right side to enjoyment of the activity.'
+			'Octalysis es un framework de Yu-kai Chou que ubica ocho impulsos motivacionales en un octágono. Los de arriba (White Hat) hacen que la persona se sienta capaz y los de abajo (Black Hat) la presionan. A la izquierda están los que apuntan a metas externas, y a la derecha los que tienen que ver con disfrutar la actividad.',
+			'Octalysis is a framework by Yu-kai Chou that places eight motivational drives on an octagon. The ones at the top (White Hat) make people feel capable and the ones at the bottom (Black Hat) put pressure on them. On the left are those that point to external goals, and on the right those that have to do with enjoying the activity.'
 		),
 		strengths: [
-			t('Un diagnóstico visual que un equipo entiende en una reunión.', 'A visual diagnosis a team can grasp in one meeting.'),
-			t('Distingue motivar de presionar, y le pone nombre a esa diferencia.', 'It separates motivating from pressuring, and gives that difference a name.'),
-			t('Un catálogo de más de cien elementos de juego asociados a los impulsos.', 'A catalogue of over a hundred game elements mapped to the drives.')
+			t('El dibujo se entiende en una reunión, y a los diez minutos todo el equipo está discutiendo sobre lo mismo.', 'The drawing makes sense within a meeting, and ten minutes later the whole team is discussing the same thing.'),
+			t('Separa motivar de presionar, y les pone un nombre que se recuerda fácil.', 'It separates motivating from pressuring, and gives them names that are easy to remember.'),
+			t('Trae un catálogo de más de cien elementos de juego asociados a los impulsos, muy útil cuando se acaban las ideas.', 'It comes with a catalogue of over a hundred game elements linked to the drives, very handy when you run out of ideas.')
 		],
 		limits: [
 			t(
@@ -84,43 +84,43 @@ export const compareEntries: Record<CompareSlug, CompareEntry> = {
 				'A University of Siegen study (2022) found that it is often used in simplified form, can overwhelm newcomers and still needs empirical validation.'
 			),
 			t(
-				'En ese mismo estudio, varios estudiantes creyeron que sumar elementos a cada impulso mejora la experiencia. El framework no lo dice, pero el octágono invita a «llenarlo».',
-				'In the same study, several students assumed that adding elements to every drive improves the experience. The framework does not say so, but the octagon invites you to “fill it in”.'
+				'En ese mismo estudio, varios estudiantes creyeron que mientras más elementos le pusieran a cada impulso, mejor sería la experiencia. El framework no dice eso, aunque un octágono con espacios vacíos da muchas ganas de llenarlo.',
+				'In that same study, several students believed that the more elements they added to each drive, the better the experience would be. The framework doesn’t say that, although an octagon with empty spaces does make you want to fill it.'
 			),
 			t(
-				'Lectura de BEM: dice qué impulso falta, y deja al diseñador la secuencia de metas, señales y decisiones que lo haría aparecer.',
-				'BEM’s reading: it tells you which drive is missing, and leaves the designer to work out the sequence of goals, signals and decisions that would bring it about.'
+				'Nuestra lectura: te dice qué impulso falta, y después te toca resolver con qué metas, señales y decisiones hacerlo aparecer.',
+				'Our reading: it tells you which drive is missing, and then it is up to you to work out which goals, signals and decisions will bring it out.'
 			)
 		],
 		myth: {
 			claim: t('«Octalysis promueve la manipulación.»', '“Octalysis promotes manipulation.”'),
 			fact: t(
-				'Chou separa a propósito los impulsos que empoderan de los que presionan, para que el diseñador sepa cuáles está usando. El riesgo está en usar los segundos sin decirlo.',
-				'Chou deliberately separates the drives that empower from those that pressure, so designers know which ones they are using. The risk lies in using the latter without admitting it.'
+				'Chou separa a propósito los impulsos que empoderan de los que presionan, para que quien diseña sepa cuáles está usando. El problema aparece cuando alguien usa los segundos y se queda callado.',
+				'Chou separates the drives that empower from those that pressure on purpose, so that designers know which ones they are using. The trouble starts when someone uses the second kind and keeps quiet about it.'
 			)
 		},
 		evidence: t(
-			'Muy usado en la práctica. El estudio de Siegen revisó 78 trabajos que lo mencionan, lo probó con diez estudiantes de maestría y pidió validación empírica. Su propio alcance es pequeño.',
-			'Widely used in practice. The Siegen study reviewed 78 papers that mention it, tried it with ten master’s students and called for empirical validation. Its own scope is small.'
+			'Se usa muchísimo en la práctica. El estudio de Siegen revisó 78 trabajos que lo mencionan, lo probó con diez estudiantes de maestría y pidió más validación empírica. Con diez estudiantes, claro, ese estudio también es pequeño.',
+			'It is used a great deal in practice. The Siegen study reviewed 78 papers that mention it, tried it out with ten master’s students and called for more empirical validation. With ten students, of course, that study is small too.'
 		),
 		evidenceShort: t('Práctica extendida, falta validación empírica', 'Widespread practice, empirical validation pending'),
 		missing: t('Cómo se conectan metas, señales y decisiones', 'How goals, signals and decisions connect'),
 		useWhen: [
-			t('Tienes un producto andando y quieres saber por qué no engancha.', 'You have a live product and want to know why it does not engage.'),
-			t('Necesitas muchas ideas en poco tiempo.', 'You need many ideas in little time.')
+			t('Tienes un producto andando y no entiendes por qué la gente no se engancha.', 'You have a product up and running and can’t work out why people aren’t hooked.'),
+			t('Necesitas muchas ideas para mañana.', 'You need a lot of ideas by tomorrow.')
 		],
 		bemWhen: [
-			t('Ya sabes qué motivación buscas y tienes que diseñar el sistema.', 'You know which motivation you are after and have to design the system.'),
-			t('El resultado debe durar cuando se acaben los premios.', 'The result has to last once the prizes run out.')
+			t('Ya sabes qué motivación buscas y te toca diseñar el sistema.', 'You already know which motivation you are after and it is time to design the system.'),
+			t('Quieres que la gente siga cuando se acaben los premios.', 'You want people to stay once the prizes run out.')
 		],
 		together: [
-			t('Audita el producto con el octágono.', 'Audit the product with the octagon.'),
-			t('Traduce los impulsos fuertes y débiles a drivers BEM.', 'Translate the strong and weak drives into BEM drivers.'),
-			t('Diseña el ciclo de meta y feedback del driver que elegiste.', 'Design the goal and feedback cycle for the driver you chose.')
+			t('Revisa el producto con el octágono.', 'Review the product with the octagon.'),
+			t('Traduce los impulsos fuertes y los débiles a drivers BEM.', 'Translate the strong and weak drives into BEM drivers.'),
+			t('Escoge un driver y diseña su ciclo de metas y feedback.', 'Pick one driver and design its loop of goals and feedback.')
 		],
 		brief: t(
-			'Muestra que el curso vive de la pérdida: «si no lo haces, te sancionan». Falta todo lo que está arriba en el octágono.',
-			'It shows the course runs on loss: “skip it and you get sanctioned”. Everything on the upper half of the octagon is missing.'
+			'Te muestra que el curso vive de la amenaza: «si no lo haces, te sancionan». Toda la parte de arriba del octágono está vacía.',
+			'It shows you that the course lives off a threat: “if you don’t do it, you’ll be penalised”. The whole top half of the octagon is empty.'
 		),
 		bridge: [
 			{ theirs: t('Significado épico y llamado', 'Epic Meaning & Calling'), bem: t('El motivo de largo plazo: contribuir a algo mayor.', 'The long-term reason: contributing to something larger.'), drivers: ['identity'] },
@@ -155,9 +155,9 @@ export const compareEntries: Record<CompareSlug, CompareEntry> = {
 			'Hexad describes six motivational orientations found in almost any group: philanthropist, socialiser, free spirit, achiever, player and disruptor. It was created by Andrzej Marczewski, and there is a published scale to measure them.'
 		),
 		strengths: [
-			t('Es el modelo de esta lista hecho para gamificación con mejor instrumento de medición.', 'Of the gamification-specific models on this list, it has the best measuring instrument.'),
-			t('Le recuerda al diseñador que no todos se parecen a él.', 'It reminds designers that not everyone is like them.'),
-			t('Separa ayudar a otros de estar con otros, dos cosas que se diseñan distinto.', 'It separates helping others from being with others, two things you design for differently.')
+			t('De los modelos hechos para gamificación que hay en esta lista, es el que mejor se puede medir.', 'Among the models on this list made for gamification, it is the one that can be measured best.'),
+			t('Nos recuerda, a quienes diseñamos, que no todo el mundo juega como nosotros.', 'It reminds those of us who design that not everyone plays the way we do.'),
+			t('Separa ayudar a otros de estar con otros, que se parecen mucho y se diseñan de maneras muy distintas.', 'It separates helping others from being with others, which look alike and are designed in very different ways.')
 		],
 		limits: [
 			t(
@@ -165,19 +165,19 @@ export const compareEntries: Record<CompareSlug, CompareEntry> = {
 				'Measurement does not hold equally everywhere: a study with Dutch adolescents could not confirm the scale’s validity, and one with Brazilian adults recommended adjustments.'
 			),
 			t(
-				'El propio autor señala que el disruptor es la subescala menos estable.',
-				'The author himself notes that disruptor is the least stable subscale.'
+				'El propio autor cuenta que el disruptor es la subescala menos estable.',
+				'The author himself says the disruptor is the least stable subscale.'
 			),
 			t(
-				'Lectura de BEM: conocer la mezcla de personas no define qué pasa en el minuto uno, en la primera semana o después de un error.',
-				'BEM’s reading: knowing the mix of people does not define what happens in minute one, in the first week or after a mistake.'
+				'Nuestra lectura: saber quiénes son no te dice qué debería pasar en el primer minuto, en la primera semana o justo después de un error.',
+				'Our reading: knowing who they are doesn’t tell you what should happen in the first minute, in the first week or right after a mistake.'
 			)
 		],
 		myth: {
 			claim: t('«Hexad clasifica a la gente en seis tipos.»', '“Hexad sorts people into six types.”'),
 			fact: t(
-				'Marczewski lo presenta como orientaciones, no como tipos de personalidad: casi la mitad de quienes toman su test no encaja con claridad en una sola.',
-				'Marczewski presents them as orientations, not personality types: almost half of those who take his test do not fit cleanly into just one.'
+				'Marczewski habla de orientaciones, y aclara que no son tipos de personalidad. Casi la mitad de quienes toman su test no encaja con claridad en una sola.',
+				'Marczewski talks about orientations, and makes it clear that they aren’t personality types. Almost half of the people who take his test don’t fit neatly into just one.'
 			)
 		},
 		evidence: t(
@@ -187,29 +187,29 @@ export const compareEntries: Record<CompareSlug, CompareEntry> = {
 		evidenceShort: t('Escala validada, réplicas mixtas', 'Validated scale, mixed replications'),
 		missing: t('Qué vive cada persona a lo largo del tiempo', 'What each person goes through over time'),
 		useWhen: [
-			t('Vas a investigar una audiencia grande y necesitas datos comparables.', 'You are researching a large audience and need comparable data.'),
-			t('Sospechas que tu sistema sólo le habla a un tipo de usuario.', 'You suspect your system only speaks to one kind of user.')
+			t('Vas a estudiar una audiencia grande y necesitas datos que se puedan comparar.', 'You are going to study a large audience and need data you can compare.'),
+			t('Sospechas que tu sistema sólo le gusta a un tipo de persona (a menudo, a la que lo diseñó).', 'You suspect your system only appeals to one kind of person (often, the one who designed it).')
 		],
 		bemWhen: [
-			t('La misma persona cambia de motivo según el momento, y el diseño debe acompañarla.', 'The same person changes motives as things unfold, and the design has to keep up.'),
-			t('Necesitas pasar del perfil a metas, señales y consecuencias.', 'You need to go from profile to goals, signals and consequences.')
+			t('La misma persona se mueve por razones distintas según el momento, y el diseño tiene que seguirle el paso.', 'The same person is moved by different reasons at different moments, and the design has to keep up.'),
+			t('Ya tienes los perfiles y ahora necesitas metas, señales y consecuencias.', 'You already have the profiles and now you need goals, signals and consequences.')
 		],
 		together: [
 			t('Aplica Hexad-12 a una muestra de tu audiencia.', 'Run Hexad-12 with a sample of your audience.'),
-			t('Convierte la mezcla en una hipótesis: qué drivers pesan más y en qué momento.', 'Turn the mix into a hypothesis: which drivers matter most, and when.'),
-			t('Prueba esa hipótesis con un prototipo. Lo que la gente hace corrige lo que dijo.', 'Test that hypothesis with a prototype. What people do corrects what they said.')
+			t('Con el resultado arma una hipótesis: qué drivers pesan más y en qué momento.', 'Use the result to build a hypothesis: which drivers weigh more, and when.'),
+			t('Ponla a prueba con un prototipo, porque lo que la gente hace suele corregir lo que dijo en la encuesta.', 'Test it with a prototype, because what people do often corrects what they said in the survey.')
 		],
 		brief: t(
-			'Descubre que entre los operarios hay veteranos con ganas de enseñar. Hoy el curso no les da ningún papel.',
-			'It reveals that some operators are veterans who want to teach. Today the course gives them no role.'
+			'Descubre que entre los operarios hay veteranos con muchas ganas de enseñar, a los que el curso nunca les ha pedido nada.',
+			'It finds out that among the operators there are veterans who are very keen to teach, and the course has never asked them for anything.'
 		),
 		bridge: [
-			{ theirs: t('Filántropo', 'Philanthropist'), bem: t('Ayudar por convicción. Pagar esa ayuda puede dañarla.', 'Helping out of conviction. Paying for that help can damage it.'), drivers: ['identity'] },
+			{ theirs: t('Filántropo', 'Philanthropist'), bem: t('Ayudar porque le nace. Si le pagas por eso, puedes dañarlo.', 'Helping because they want to. If you pay for it, you can spoil it.'), drivers: ['identity'] },
 			{ theirs: t('Socializador', 'Socialiser'), bem: t('Pertenecer y ser visto por otros.', 'Belonging and being seen by others.'), drivers: ['relatedness'] },
 			{ theirs: t('Espíritu libre', 'Free Spirit'), bem: t('Explorar a su manera: curiosidad y autonomía a la vez.', 'Exploring their own way: curiosity and autonomy at once.'), drivers: ['discovery', 'empowerment'] },
 			{ theirs: t('Triunfador', 'Achiever'), bem: t('Volverse más capaz.', 'Becoming more capable.'), drivers: ['mastery'] },
-			{ theirs: t('Jugador', 'Player'), bem: t('Calcular si el esfuerzo vale lo que entrega.', 'Working out whether the effort is worth what it yields.'), drivers: ['efficiency'] },
-			{ theirs: t('Disruptor', 'Disruptor'), bem: t('Cambiar el sistema. Necesita una vía legítima para influir.', 'Changing the system. They need a legitimate way to influence it.'), drivers: ['empowerment', 'identity'] }
+			{ theirs: t('Jugador', 'Player'), bem: t('Calcular si lo que recibe vale el esfuerzo.', 'Working out whether what they get is worth the effort.'), drivers: ['efficiency'] },
+			{ theirs: t('Disruptor', 'Disruptor'), bem: t('Cambiar el sistema. Le hace falta una forma legítima de hacerlo, o buscará otra.', 'Changing the system. They need a legitimate way to do it, or they will find another one.'), drivers: ['empowerment', 'identity'] }
 		],
 		sources: [
 			{ label: 'Marczewski · Hexad', url: 'https://www.gamified.uk/user-types/' },
@@ -233,57 +233,57 @@ export const compareEntries: Record<CompareSlug, CompareEntry> = {
 			'6D is the six-step process from the book “For the Win” by Kevin Werbach and Dan Hunter: define business objectives, delineate target behaviours, describe your players, devise activity loops, don’t forget the fun, and deploy the appropriate tools.'
 		),
 		strengths: [
-			t('Empieza por el objetivo y deja las herramientas para el final.', 'It starts with the objective and leaves the tools for last.'),
-			t('Fácil de explicar a un comité: cada paso tiene un entregable.', 'Easy to explain to a committee: each step has a deliverable.'),
+			t('Empieza por el objetivo y deja las herramientas para el final, aunque den ganas de empezar por ahí.', 'It starts with the objective and leaves the tools for the end, tempting as it is to start there.'),
+			t('Es fácil de explicar en un comité, porque cada paso tiene un entregable.', 'It is easy to explain to a committee, because each step has a deliverable.'),
 			t('Su «pirámide de elementos» ordena dinámicas, mecánicas y componentes.', 'Its “pyramid of elements” sorts dynamics, mechanics and components.')
 		],
 		limits: [
 			t(
-				'Una revisión sistemática de 2017 partió de 2.314 trabajos y analizó 40 frameworks de diseño: existen muchos procesos, y escoger el adecuado para el contexto sigue siendo decisivo.',
-				'A 2017 systematic review started from 2,314 works and analysed 40 on design frameworks: there are many processes, and choosing the right one for the context remains decisive.'
+				'Una revisión sistemática de 2017 partió de 2.314 trabajos y analizó 40 frameworks de diseño. Procesos hay muchos, y lo difícil sigue siendo escoger el que le sirve a tu contexto.',
+				'A 2017 systematic review started from 2,314 papers and analysed 40 design frameworks. There are plenty of processes, and the hard part is still choosing the one that suits your context.'
 			),
 			t(
-				'Lectura de BEM: «no olvides la diversión» aparece como paso cinco. En BEM la experiencia que se quiere provocar se define antes que cualquier mecánica.',
-				'BEM’s reading: “don’t forget the fun” comes in as step five. In BEM, the experience you want to create is defined before any mechanic.'
+				'Nuestra lectura: «no olvides la diversión» llega en el paso cinco. En BEM definimos qué queremos que sienta la persona antes de escoger cualquier mecánica.',
+				'Our reading: “don’t forget the fun” arrives at step five. In BEM we define what we want people to feel before choosing any mechanic.'
 			)
 		],
 		myth: {
 			claim: t('«Es el modelo de puntos, insignias y tablas.»', '“It is the points, badges and leaderboards model.”'),
 			fact: t(
-				'Werbach ha dicho lo contrario: en un buen juego, los puntos y las tablas no son lo que importa.',
-				'Werbach has said the opposite: in a good game, points and leaderboards are not what really matters.'
+				'Werbach ha dicho lo contrario: que en un buen juego los puntos y las tablas no son lo que importa.',
+				'Werbach has said the opposite: that in a good game, points and leaderboards aren’t what matters.'
 			)
 		},
 		evidence: t(
-			'Lo respaldan un libro de Wharton y un curso en línea muy difundido. No encontramos un estudio que mida el efecto de seguir los seis pasos.',
-			'It is backed by a Wharton book and a widely taken online course. We found no study measuring the effect of following the six steps.'
+			'Lo respaldan un libro de Wharton y un curso en línea que ha tomado muchísima gente. Buscamos un estudio que midiera el efecto de seguir los seis pasos y no lo encontramos.',
+			'It is backed by a Wharton book and an online course that a great many people have taken. We looked for a study measuring the effect of following the six steps and didn’t find one.'
 		),
 		evidenceShort: t('Muy enseñado, efecto sin medir', 'Widely taught, effect unmeasured'),
 		missing: t('Cómo se diseña la experiencia que sostiene cada paso', 'How to design the experience behind each step'),
 		useWhen: [
-			t('Es tu primer proyecto y necesitas un orden claro.', 'It is your first project and you need a clear order.'),
-			t('Tienes que alinear a varias áreas antes de diseñar.', 'You have to align several departments before designing.')
+			t('Es tu primer proyecto y quieres saber qué va primero.', 'It is your first project and you want to know what goes first.'),
+			t('Tienes que poner de acuerdo a varias áreas antes de diseñar nada.', 'You need to get several areas to agree before designing anything.')
 		],
 		bemWhen: [
-			t('Ya hiciste los pasos y el sistema se siente como una tarea con puntos.', 'You followed the steps and the system feels like a chore with points.'),
-			t('Necesitas criterio para escoger un ciclo y descartar otro.', 'You need criteria to pick one loop and discard another.')
+			t('Ya hiciste los seis pasos y el resultado se siente como una tarea con puntos.', 'You have done the six steps and the result feels like homework with points.'),
+			t('Tienes tres ciclos posibles y no sabes cuál escoger.', 'You have three possible loops and don’t know which one to choose.')
 		],
 		together: [
 			t('Usa los tres primeros pasos como carta del proyecto.', 'Use the first three steps as your project charter.'),
 			t('En el cuarto, diseña cada ciclo con la gramática GFR y un driver explícito.', 'In the fourth, design each loop with the GFR grammar and an explicit driver.'),
-			t('Antes del sexto, apaga los premios en el prototipo y mira qué queda.', 'Before the sixth, switch off the prizes in the prototype and see what remains.')
+			t('Antes del sexto, apaga los premios en el prototipo y mira quién sigue jugando.', 'Before the sixth, switch off the prizes in the prototype and see who keeps playing.')
 		],
 		brief: t(
-			'Obliga a decir qué se busca: ¿certificados completos, o menos incidentes? Son dos proyectos distintos.',
-			'It forces you to say what you want: completed certificates, or fewer incidents? Those are two different projects.'
+			'Te obliga a decir qué estás buscando. Si son certificados completos, es un proyecto, y si son menos accidentes, es otro completamente distinto.',
+			'It makes you say what you are after. If it is completed certificates, that is one project, and if it is fewer accidents, it is a completely different one.'
 		),
 		bridge: [
-			{ theirs: t('1 · Definir objetivos de negocio', '1 · Define business objectives'), bem: t('Coincide: sin resultado esperado no hay diseño.', 'Same starting point: no expected result, no design.') },
+			{ theirs: t('1 · Definir objetivos de negocio', '1 · Define business objectives'), bem: t('Estamos de acuerdo. Sin saber qué se busca, no hay nada que diseñar.', 'We agree. Without knowing what you are after, there is nothing to design.') },
 			{ theirs: t('2 · Delinear conductas', '2 · Delineate target behaviours'), bem: t('Behavior: ¿por qué lo haría alguien por voluntad propia?', 'Behavior: why would anyone do this of their own free will?') },
 			{ theirs: t('3 · Describir a los jugadores', '3 · Describe your players'), bem: t('Hipótesis de drivers, que cambian con el momento.', 'Driver hypotheses, which change as things unfold.') },
 			{ theirs: t('4 · Diseñar ciclos de actividad', '4 · Devise activity loops'), bem: t('Experience: la gramática GFR de metas y feedback.', 'Experience: the GFR grammar of goals and feedback.') },
-			{ theirs: t('5 · No olvidar la diversión', '5 · Don’t forget the fun'), bem: t('Pasa al principio: la emoción buscada guía lo demás.', 'Moves to the start: the intended emotion guides the rest.') },
-			{ theirs: t('6 · Escoger herramientas', '6 · Deploy the tools'), bem: t('También al final. Se suma Meaning: qué queda después.', 'Also last. Meaning is added: what remains afterwards.') }
+			{ theirs: t('5 · No olvidar la diversión', '5 · Don’t forget the fun'), bem: t('La pasamos al principio, porque la emoción que buscamos decide todo lo demás.', 'We move it to the beginning, because the emotion we are after decides everything else.') },
+			{ theirs: t('6 · Escoger herramientas', '6 · Deploy the tools'), bem: t('También van al final. Agregamos Meaning: qué se lleva la persona después.', 'They go last for us too. We add Meaning: what the person takes away afterwards.') }
 		],
 		sources: [
 			{ label: 'Wharton · For the Win', url: 'https://knowledge.wharton.upenn.edu/article/for-the-win/' },
@@ -301,13 +301,13 @@ export const compareEntries: Record<CompareSlug, CompareEntry> = {
 		kind: t('Lente formal de diseño de juegos', 'A formal lens for game design'),
 		question: t('¿Cómo pasan las reglas a convertirse en emoción?', 'How do rules turn into emotion?'),
 		core: t(
-			'MDA analiza un juego en tres capas: mecánicas (las reglas), dinámicas (lo que ocurre cuando alguien juega) y estéticas (la emoción que aparece). El diseñador construye desde las reglas; el jugador vive primero la emoción.',
-			'MDA analyses a game in three layers: mechanics (the rules), dynamics (what happens when someone plays) and aesthetics (the emotion that emerges). Designers build from the rules; players meet the emotion first.'
+			'MDA analiza un juego en tres capas: las mecánicas, que son las reglas; las dinámicas, que son lo que pasa cuando alguien juega; y las estéticas, que son la emoción que aparece. Quien diseña construye desde las reglas, y quien juega se encuentra primero con la emoción.',
+			'MDA analyses a game in three layers: mechanics, which are the rules; dynamics, which are what happens when someone plays; and aesthetics, which are the emotion that comes out of it. Designers build from the rules, and players meet the emotion first.'
 		),
 		strengths: [
-			t('Explica por qué un cambio pequeño en una regla altera toda la experiencia.', 'It explains why a small rule change alters the whole experience.'),
-			t('Invita a partir de la experiencia y no de la lista de funciones.', 'It encourages starting from the experience, not the feature list.'),
-			t('Cambia la palabra «divertido» por ocho formas concretas de disfrute.', 'It replaces the word “fun” with eight concrete kinds of enjoyment.')
+			t('Explica por qué cambiar una sola regla puede volver aburrido un juego que funcionaba.', 'It explains why changing a single rule can turn a game that worked into a boring one.'),
+			t('Te invita a empezar por la experiencia y a dejar para después la lista de funciones.', 'It invites you to start with the experience and leave the feature list for later.'),
+			t('Cambia la palabra «divertido», que cada quien entiende a su manera, por ocho formas concretas de disfrutar.', 'It replaces the word “fun”, which everyone understands in their own way, with eight specific ways of enjoying something.')
 		],
 		limits: [
 			t(
@@ -315,53 +315,53 @@ export const compareEntries: Record<CompareSlug, CompareEntry> = {
 				'Game designer Wolfgang Walk argues it leaves no place for narrative design. With Görlich and Barrett he proposed a revision called DDE (2017).'
 			),
 			t(
-				'Lectura de BEM: nació para juegos que la gente elige jugar. En una empresa o un aula hay que resolver antes por qué alguien querría entrar.',
-				'BEM’s reading: it was made for games people choose to play. In a company or a classroom you first have to solve why anyone would want in.'
+				'Nuestra lectura: nació para juegos que la gente escoge jugar. En una empresa o en un salón de clases hay que resolver antes por qué alguien querría entrar.',
+				'Our reading: it was made for games people choose to play. In a company or a classroom you first have to work out why anyone would want to come in.'
 			)
 		],
 		myth: {
 			claim: t('«MDA dice que hay que empezar por las mecánicas.»', '“MDA says you should start with mechanics.”'),
 			fact: t(
-				'El artículo original pide mirar en los dos sentidos y empieza su propio análisis por las estéticas. BEM toma ese camino y lo vuelve regla.',
-				'The original paper asks you to look in both directions and starts its own analysis with aesthetics. BEM takes that path and makes it a rule.'
+				'El artículo original pide mirar en los dos sentidos, y de hecho sus autores empiezan su análisis por las estéticas. BEM tomó ese camino y lo volvió regla.',
+				'The original paper asks you to look both ways, and in fact its authors start their analysis with aesthetics. BEM took that path and turned it into a rule.'
 			)
 		},
 		evidence: t(
-			'Es un marco conceptual, no una teoría que prediga resultados. Se enseña en escuelas de diseño de juegos desde hace dos décadas.',
-			'It is a conceptual framework, not a theory that predicts results. It has been taught in game design schools for two decades.'
+			'Es una forma de mirar los juegos, y nunca prometió predecir resultados. Lleva dos décadas enseñándose en las escuelas de diseño de juegos.',
+			'It is a way of looking at games, and it never promised to predict results. It has been taught in game design schools for two decades.'
 		),
 		evidenceShort: t('Marco conceptual, base de la disciplina', 'Conceptual framework, a cornerstone of the discipline'),
 		missing: t('Por qué alguien entraría si no es un juego', 'Why anyone would join when it is not a game'),
 		useWhen: [
-			t('Diseñas un juego, digital o de mesa, y quieres ajustar reglas.', 'You are designing a game, digital or tabletop, and want to tune rules.'),
-			t('El equipo discute mecánicas sin acordar qué debe sentirse.', 'The team argues about mechanics without agreeing on how it should feel.')
+			t('Estás diseñando un juego, digital o de mesa, y quieres ajustar las reglas.', 'You are designing a game, digital or tabletop, and want to adjust the rules.'),
+			t('El equipo lleva una hora discutiendo mecánicas y nadie ha dicho qué debería sentir la gente.', 'The team has spent an hour arguing about mechanics and nobody has said what people should feel.')
 		],
 		bemWhen: [
-			t('El sistema vive fuera de un juego: trabajo, estudio, salud, servicio.', 'The system lives outside a game: work, study, health, service.'),
-			t('Tienes que sostener la experiencia durante meses.', 'You have to sustain the experience for months.')
+			t('Lo que diseñas pasa por fuera de un juego: en el trabajo, en el estudio, en la salud o en un servicio.', 'What you are designing happens outside a game: at work, in education, in health or in a service.'),
+			t('La experiencia tiene que durar meses.', 'The experience has to last for months.')
 		],
 		together: [
-			t('Define la estética: qué debería sentir la persona y con qué driver.', 'Define the aesthetics: what the person should feel, and through which driver.'),
-			t('Traza la dinámica: cómo evoluciona desde el inicio hasta el uso experto.', 'Map the dynamics: how it evolves from first contact to expert use.'),
-			t('Escoge al final las mecánicas, y descarta las que rompen ese driver.', 'Pick mechanics last, and drop those that break that driver.')
+			t('Empieza por la estética: qué debería sentir la persona y con qué driver.', 'Start with the aesthetics: what people should feel, and with which driver.'),
+			t('Dibuja la dinámica, desde el primer día hasta que la persona ya es experta.', 'Draw the dynamics, from day one until the person is an expert.'),
+			t('Deja las mecánicas para el final, y descarta las que le hagan daño a ese driver.', 'Leave the mechanics for last, and rule out the ones that harm that driver.')
 		],
 		brief: t(
-			'Cambia la pregunta de «¿qué quiz ponemos?» a «¿qué debe sentir alguien frente a una válvula mal cerrada?».',
-			'It shifts the question from “which quiz do we add?” to “what should someone feel in front of a badly closed valve?”.'
+			'Cambia la pregunta. En vez de «¿qué quiz ponemos?», el equipo empieza a hablar de qué debería sentir alguien frente a una válvula mal cerrada.',
+			'It changes the question. Instead of “which quiz shall we use?”, the team starts talking about what someone should feel in front of a badly closed valve.'
 		),
 		bridge: [
 			{ theirs: t('Sensación', 'Sensation'), bem: t('Placer sensorial.', 'Sensory pleasure.'), drivers: ['hedonism'] },
 			{ theirs: t('Fantasía', 'Fantasy'), bem: t('Ser alguien dentro de otro mundo.', 'Being someone in another world.'), drivers: ['identity'] },
 			{ theirs: t('Narrativa', 'Narrative'), bem: t('Una historia en la que tu papel importa.', 'A story in which your role matters.'), drivers: ['identity'] },
 			{ theirs: t('Reto', 'Challenge'), bem: t('Superar algo difícil y alcanzable.', 'Overcoming something hard but within reach.'), drivers: ['mastery'] },
-			{ theirs: t('Compañerismo', 'Fellowship'), bem: t('El vínculo se diseña con verbos: intercambiar, aliarse.', 'Bonds are designed through verbs: trading, allying.'), drivers: ['relatedness'] },
+			{ theirs: t('Compañerismo', 'Fellowship'), bem: t('El vínculo, que se diseña con verbos: intercambiar, aliarse.', 'Bonds, which are designed with verbs: trading, allying.'), drivers: ['relatedness'] },
 			{ theirs: t('Descubrimiento', 'Discovery'), bem: t('Territorio por revelar.', 'Territory to reveal.'), drivers: ['discovery'] },
 			{ theirs: t('Expresión', 'Expression'), bem: t('Crear algo propio.', 'Making something of your own.'), drivers: ['discovery', 'empowerment'] },
 			{ theirs: t('Sumisión (pasatiempo)', 'Submission (pastime)'), bem: t('Descansar en una actividad cómoda.', 'Resting in a comfortable activity.'), drivers: ['hedonism'] }
 		],
 		bridgeNote: t(
-			'MDA no propone equivalente para Eficiencia. En el trabajo suele ser el driver más presente, y por eso BEM lo nombra.',
-			'MDA offers no equivalent for Efficiency. At work it is often the most common driver, which is why BEM names it.'
+			'MDA no tiene un equivalente para Eficiencia. En el trabajo ese driver aparece todo el tiempo, y por eso en BEM tiene nombre propio.',
+			'MDA has no equivalent for Efficiency. At work that driver shows up all the time, which is why it has a name of its own in BEM.'
 		),
 		sources: [
 			{ label: 'Hunicke, LeBlanc y Zubek (2004)', url: 'https://users.cs.northwestern.edu/~hunicke/MDA.pdf' },
@@ -383,49 +383,49 @@ export const compareEntries: Record<CompareSlug, CompareEntry> = {
 			'Self-Determination Theory (SDT), by Edward Deci and Richard Ryan, holds that the best-quality motivation appears when the environment supports three needs: autonomy, competence and relatedness.'
 		),
 		strengths: [
-			t('Es la base científica más sólida de esta lista, y uno de los cimientos de BEM.', 'It is the strongest scientific foundation on this list, and one of BEM’s cornerstones.'),
-			t('Explica cuándo un premio ayuda y cuándo estropea el interés.', 'It explains when a prize helps and when it spoils interest.'),
-			t('Describe grados: algo impuesto puede volverse propio con el tiempo.', 'It describes degrees: something imposed can become one’s own over time.')
+			t('Es la base científica más sólida de esta lista, y uno de los cimientos de BEM.', 'It is the most solid scientific base on this list, and one of the foundations of BEM.'),
+			t('Explica cuándo un premio ayuda y cuándo le quita el gusto a lo que ya te gustaba.', 'It explains when a prize helps and when it takes the pleasure out of something you already liked.'),
+			t('Reconoce que hay grados, y que algo que empezó impuesto se puede volver propio con el tiempo.', 'It recognises that there are degrees, and that something imposed at first can become your own over time.')
 		],
 		limits: [
 			t(
-				'Es una teoría, no un método de diseño. Dice qué apoyar, y deja abierto cómo se ve eso en una pantalla o en una reunión.',
-				'It is a theory, not a design method. It says what to support, and leaves open what that looks like on a screen or in a meeting.'
+				'Como es una teoría, te dice qué hay que cuidar y deja en tus manos cómo se ve eso en una pantalla o en una reunión.',
+				'Being a theory, it tells you what to look after and leaves it to you to work out what that looks like on a screen or in a meeting.'
 			),
 			t(
-				'Aplicarla en gamificación no garantiza el efecto: un metaanálisis de 35 intervenciones encontró una mejora pequeña en motivación intrínseca (g = 0,26) y un impacto mínimo en la sensación de competencia.',
-				'Applying it in gamification does not guarantee the effect: a meta-analysis of 35 interventions found a small gain in intrinsic motivation (g = 0.26) and minimal impact on perceived competence.'
+				'Usarla en gamificación no garantiza el efecto. Un metaanálisis de 35 intervenciones encontró una mejora pequeña en motivación intrínseca (g = 0,26) y un impacto mínimo en la sensación de competencia.',
+				'Using it in gamification doesn’t guarantee the effect. A meta-analysis of 35 interventions found a small improvement in intrinsic motivation (g = 0.26) and a minimal impact on the feeling of competence.'
 			)
 		],
 		myth: {
 			claim: t('«SDT dice que toda motivación externa es mala.»', '“SDT says all extrinsic motivation is bad.”'),
 			fact: t(
-				'La teoría describe un continuo: una razón externa puede interiorizarse hasta sentirse propia. Esa parte se llama Teoría de la Integración Orgánica (OIT), y BEM se apoya en ella.',
-				'The theory describes a continuum: an external reason can be internalised until it feels like your own. That part is called Organismic Integration Theory (OIT), and BEM builds on it.'
+				'La teoría habla de un continuo, en el que una razón externa se puede ir interiorizando hasta sentirse propia. Esa parte se llama Teoría de la Integración Orgánica (OIT), y BEM se apoya en ella.',
+				'The theory talks about a continuum, where an external reason can be internalised until it feels like your own. That part is called Organismic Integration Theory (OIT), and BEM builds on it.'
 			)
 		},
 		evidence: t(
-			'Décadas de investigación. Un metaanálisis de 128 estudios (1999) concluyó que los premios tangibles pueden debilitar la motivación intrínseca, un resultado que otros autores han discutido.',
-			'Decades of research. A 1999 meta-analysis of 128 studies concluded that tangible prizes can undermine intrinsic motivation, a finding other authors have disputed.'
+			'Tiene décadas de investigación detrás. Un metaanálisis de 128 estudios (1999) concluyó que los premios tangibles pueden debilitar la motivación intrínseca, un resultado que otros autores han discutido.',
+			'It has decades of research behind it. A meta-analysis of 128 studies (1999) concluded that tangible rewards can weaken intrinsic motivation, a result other authors have disputed.'
 		),
 		evidenceShort: t('Décadas de investigación experimental', 'Decades of experimental research'),
 		missing: t('Cómo se traduce a decisiones de diseño', 'How it translates into design decisions'),
 		useWhen: [
-			t('Quieres evaluar si un sistema respeta a las personas.', 'You want to assess whether a system respects people.'),
-			t('Vas a investigar o publicar, y necesitas una teoría contrastada.', 'You are going to research or publish, and need a tested theory.')
+			t('Quieres revisar si un sistema trata bien a la gente.', 'You want to check whether a system treats people well.'),
+			t('Vas a investigar o a publicar, y necesitas una teoría bien contrastada.', 'You are going to do research or publish, and need a well-tested theory.')
 		],
 		bemWhen: [
-			t('Tienes que convertir «apoyar la autonomía» en decisiones concretas.', 'You have to turn “support autonomy” into concrete decisions.'),
-			t('Necesitas distinguir motivos que la SDT agrupa o deja por fuera, como placer o eficiencia.', 'You need to tell apart motives that SDT groups together or leaves out, such as pleasure or efficiency.')
+			t('Alguien escribió «apoyar la autonomía» en la pizarra y ahora toca convertirlo en decisiones.', 'Someone wrote “support autonomy” on the whiteboard and now it has to be turned into decisions.'),
+			t('Necesitas distinguir motivos que la SDT agrupa o deja por fuera, como el placer o la eficiencia.', 'You need to tell apart motives that SDT groups together or leaves out, like pleasure or efficiency.')
 		],
 		together: [
-			t('Usa las tres necesidades como control de calidad: ¿cuál estamos frustrando?', 'Use the three needs as quality control: which one are we thwarting?'),
-			t('Escoge el driver BEM que atiende la necesidad débil.', 'Choose the BEM driver that addresses the weak need.'),
-			t('Diseña feedback que informe sin controlar, y mide otra vez.', 'Design feedback that informs without controlling, and measure again.')
+			t('Usa las tres necesidades como control de calidad y pregúntate cuál estás frustrando.', 'Use the three needs as quality control and ask yourself which one you are frustrating.'),
+			t('Escoge el driver BEM que atiende la necesidad más débil.', 'Choose the BEM driver that addresses the weakest need.'),
+			t('Diseña un feedback que le dé información a la persona sin controlarla, y vuelve a medir.', 'Design feedback that gives people information without controlling them, and measure again.')
 		],
 		brief: t(
-			'Señala que obligar, repetir y vigilar frustra la autonomía y la competencia a la vez.',
-			'It points out that mandating, repeating and policing thwart autonomy and competence at once.'
+			'Explica por qué el curso se siente tan mal: obligar, repetir y vigilar golpea a la autonomía y a la competencia al mismo tiempo.',
+			'It explains why the course feels so bad: forcing, repeating and watching hits autonomy and competence at the same time.'
 		),
 		bridge: [
 			{ theirs: t('Autonomía', 'Autonomy'), bem: t('Decidir con consecuencias reales.', 'Making decisions with real consequences.'), drivers: ['empowerment'] },
@@ -433,8 +433,8 @@ export const compareEntries: Record<CompareSlug, CompareEntry> = {
 			{ theirs: t('Relación con otros', 'Relatedness'), bem: t('Confianza, empatía y cooperación.', 'Trust, empathy and cooperation.'), drivers: ['relatedness'] }
 		],
 		bridgeNote: t(
-			'Propósito, Descubrir, Eficiencia y Placer amplían el mapa. En BEM son lentes de diseño; no se proponen como nuevas necesidades psicológicas.',
-			'Purpose, Discovery, Efficiency and Pleasure widen the map. In BEM they are design lenses; they are not proposed as new psychological needs.'
+			'Propósito, Descubrir, Eficiencia y Placer completan el mapa. En BEM los usamos para diseñar, y no los proponemos como nuevas necesidades psicológicas.',
+			'Purpose, Discovery, Efficiency and Pleasure complete the map. In BEM we use them to design, and we don’t propose them as new psychological needs.'
 		),
 		sources: [
 			{ label: 'Center for Self-Determination Theory', url: 'https://selfdeterminationtheory.org/theory/' },
@@ -456,9 +456,9 @@ export const compareEntries: Record<CompareSlug, CompareEntry> = {
 			'Nir Eyal’s Hook Model describes four phases that build a usage habit: a trigger, a simple action, a variable reward and an investment that makes the product more valuable next time.'
 		),
 		strengths: [
-			t('Corto, claro y pensado para productos digitales de uso frecuente.', 'Short, clear and made for frequently used digital products.'),
-			t('La fase de inversión explica por qué la gente no se cambia de herramienta.', 'The investment phase explains why people do not switch tools.'),
-			t('Obliga a reducir la fricción del primer paso.', 'It forces you to reduce friction in the first step.')
+			t('Es corto, se entiende rápido y está pensado para productos digitales de uso frecuente.', 'It is short, quick to understand and made for digital products people use often.'),
+			t('La fase de inversión explica muy bien por qué da tanta pereza cambiarse de herramienta.', 'The investment phase explains very well why switching tools is such a pain.'),
+			t('Te obliga a quitarle fricción al primer paso.', 'It makes you take friction out of the first step.')
 		],
 		limits: [
 			t(
@@ -466,44 +466,44 @@ export const compareEntries: Record<CompareSlug, CompareEntry> = {
 				'It seeks to create desire through variability, and Eyal himself mentions slot machines and lotteries as classic examples.'
 			),
 			t(
-				'Lectura de BEM: mide si la persona vuelve, no si avanza. Un hábito fuerte puede dejarla exactamente donde estaba.',
-				'BEM’s reading: it measures whether people return, not whether they progress. A strong habit can leave them exactly where they were.'
+				'Nuestra lectura: te dice si la persona vuelve, y se queda callado sobre si avanzó. Uno puede tener un hábito fortísimo y estar exactamente donde empezó.',
+				'Our reading: it tells you whether people come back, and says nothing about whether they moved forward. You can have an extremely strong habit and be exactly where you started.'
 			)
 		],
 		myth: {
 			claim: t('«Eyal ignora el problema ético.»', '“Eyal ignores the ethical problem.”'),
 			fact: t(
-				'Propuso una «matriz de manipulación» con dos preguntas para el creador: ¿usarías tú este producto? y ¿mejora de verdad la vida de quien lo usa? Sus críticos responden que eso deja la decisión en manos del mismo diseñador.',
-				'He proposed a “Manipulation Matrix” with two questions for the maker: would you use this product yourself, and does it materially improve the user’s life? Critics reply that this leaves the decision with the designer.'
+				'Eyal propuso una «matriz de manipulación» con dos preguntas para quien crea el producto: si lo usaría y si de verdad mejora la vida de la gente. Sus críticos responden que así la decisión queda en manos del mismo diseñador.',
+				'Eyal proposed a “manipulation matrix” with two questions for the maker of a product: whether they would use it themselves and whether it really improves people’s lives. His critics reply that this leaves the decision in the hands of that same designer.'
 			)
 		},
 		evidence: t(
-			'Se construyó a partir de patrones que Eyal observó en videojuegos y publicidad en línea. Es un modelo de práctica, no un resultado experimental.',
-			'It was built from patterns Eyal observed in video games and online advertising. It is a practice-based model, not an experimental result.'
+			'Eyal lo armó con patrones que observó en videojuegos y en publicidad en línea. Viene de la práctica, y no de un experimento.',
+			'Eyal put it together from patterns he observed in video games and online advertising. It comes from practice, and not from an experiment.'
 		),
 		evidenceShort: t('Observación de productos, sin validación propia', 'Product observation, no validation of its own'),
 		missing: t('Si el hábito le sirve a la persona', 'Whether the habit serves the person'),
 		useWhen: [
-			t('El uso frecuente ya es bueno para la persona, como registrar una medicina.', 'Frequent use is already good for the person, like logging a medicine.'),
-			t('El producto se abandona en el primer minuto por fricción.', 'People drop the product in the first minute because of friction.')
+			t('Usarlo seguido ya le hace bien a la persona, como cuando registra una medicina.', 'Using it often is already good for people, as when they log a medicine.'),
+			t('La gente abandona el producto en el primer minuto porque entrar es complicado.', 'People drop the product in the first minute because getting in is complicated.')
 		],
 		bemWhen: [
-			t('Lo que importa es que la persona aprenda, decida mejor o cambie.', 'What matters is that people learn, decide better or change.'),
-			t('Volver por costumbre no basta: tiene que haber un motivo propio.', 'Returning out of habit is not enough: there has to be a reason of one’s own.')
+			t('Quieres que la persona aprenda, decida mejor o cambie algo.', 'You want people to learn, decide better or change something.'),
+			t('Que vuelvan por costumbre te sabe a poco.', 'Having them come back out of habit isn’t enough for you.')
 		],
 		together: [
 			t('Usa el disparador y la acción sencilla para el primer contacto.', 'Use the trigger and the simple action for first contact.'),
-			t('Haz que la sorpresa revele algo útil. En BEM, la incertidumbre alimenta Descubrir.', 'Make the surprise reveal something useful. In BEM, uncertainty feeds Discovery.'),
-			t('Decide cuándo debe terminar el ciclo. Un buen sistema también sabe soltar.', 'Decide when the loop should end. A good system also knows when to let go.')
+			t('Haz que la sorpresa le cuente algo útil. En BEM, la incertidumbre alimenta Descubrir.', 'Make the surprise tell them something useful. In BEM, uncertainty feeds Discovery.'),
+			t('Decide también cuándo se acaba el ciclo, que un buen sistema sabe despedirse.', 'Decide when the loop ends too, because a good system knows how to say goodbye.')
 		],
 		brief: t(
-			'Puede lograr que abran la app todos los días. No dice si reconocen un riesgo cuando lo tienen enfrente.',
-			'It can get them to open the app every day. It does not tell you whether they recognise a hazard when it is in front of them.'
+			'Puede conseguir que todos abran la app a diario. Nos seguiría faltando saber si reconocen un riesgo cuando lo tienen enfrente.',
+			'It can get everyone to open the app every day. We would still need to know whether they recognise a risk when it is right in front of them.'
 		),
 		bridge: [
 			{ theirs: t('Disparador', 'Trigger'), bem: t('Una meta que da dirección, además de un aviso.', 'A goal that gives direction, beyond a notification.') },
 			{ theirs: t('Acción', 'Action'), bem: t('Una decisión con consecuencias, además de un clic fácil.', 'A decision with consequences, beyond an easy click.') },
-			{ theirs: t('Resultado variable', 'Variable reward'), bem: t('Feedback que informa. La sorpresa cabe si enseña algo.', 'Feedback that informs. Surprise fits if it teaches something.'), drivers: ['discovery', 'hedonism'] },
+			{ theirs: t('Resultado variable', 'Variable reward'), bem: t('Feedback con información. La sorpresa cabe, si enseña algo.', 'Feedback with information. There is room for surprise, if it teaches something.'), drivers: ['discovery', 'hedonism'] },
 			{ theirs: t('Inversión', 'Investment'), bem: t('Construir algo propio que la persona pueda llevarse.', 'Building something of one’s own that people can take with them.'), drivers: ['empowerment'] }
 		],
 		sources: [
@@ -526,56 +526,56 @@ export const compareEntries: Record<CompareSlug, CompareEntry> = {
 			'ADDIE names the five phases of instructional design: analysis, design, development, implementation and evaluation. Its concepts come from a model made at Florida State University for the US armed forces in the mid-1970s.'
 		),
 		strengths: [
-			t('Es el idioma común de las áreas de formación.', 'It is the shared language of training departments.'),
-			t('Pone el análisis de necesidades antes del contenido.', 'It puts needs analysis before content.'),
-			t('Deja trazabilidad para auditorías y acreditaciones.', 'It leaves a trail for audits and accreditation.')
+			t('Es el idioma en el que hablan casi todas las áreas de formación.', 'It is the language almost every training department speaks.'),
+			t('Te obliga a entender la necesidad antes de escribir contenido.', 'It makes you understand the need before writing content.'),
+			t('Todo queda documentado, y eso se agradece mucho el día de la auditoría.', 'Everything is documented, which you are very grateful for on audit day.')
 		],
 		limits: [
 			t(
-				'Sus críticos señalan que, aplicado en secuencia estricta, los errores graves aparecen al final, cuando corregirlos cuesta más.',
-				'Critics point out that, applied in strict sequence, serious flaws surface at the end, when fixing them costs most.'
+				'Sus críticos dicen que, si se sigue en estricto orden, los errores graves aparecen al final, cuando corregirlos cuesta más.',
+				'Its critics say that, followed in strict order, serious mistakes show up at the end, when fixing them costs more.'
 			),
 			t(
-				'Lectura de BEM: organiza el trabajo de quien enseña. No dice qué siente ni qué decide quien aprende.',
-				'BEM’s reading: it organises the work of those who teach. It does not say what learners feel or decide.'
+				'Nuestra lectura: organiza muy bien el trabajo de quien enseña, y de quien aprende dice poco. ¿Qué siente? ¿Qué decide?',
+				'Our reading: it organises the teacher’s work very well, and says little about the learner. What do they feel? What do they decide?'
 			)
 		],
 		myth: {
 			claim: t('«ADDIE es lineal y rígido.»', '“ADDIE is linear and rigid.”'),
 			fact: t(
-				'Michael Molenda, que rastreó su origen, encontró que se entiende como un proceso en secuencia y también iterativo. Además concluyó que ADDIE es una etiqueta para una familia de modelos, sin un autor único.',
-				'Michael Molenda, who traced its origins, found it is understood as sequential but also iterative. He also concluded that ADDIE is a label for a family of models, with no single author.'
+				'Michael Molenda, que rastreó su origen, encontró que se entiende como un proceso en secuencia y también iterativo. Y concluyó que ADDIE es la etiqueta de una familia de modelos, sin un autor único.',
+				'Michael Molenda, who traced its origin, found that it is understood as a process that is sequential and also iterative. And he concluded that ADDIE is the label for a family of models, with no single author.'
 			)
 		},
 		evidence: t(
-			'Medio siglo de uso. Al ser una etiqueta genérica, no hay una sola versión que se pueda poner a prueba.',
-			'Half a century of use. Being a generic label, there is no single version to put to the test.'
+			'Lleva medio siglo en uso. Como es una etiqueta genérica, no hay una versión única que se pueda poner a prueba.',
+			'It has been in use for half a century. Since it is a generic label, there is no single version that can be put to the test.'
 		),
 		evidenceShort: t('Medio siglo de uso, sin versión única', 'Half a century of use, no single version'),
 		missing: t('Qué vive y decide quien aprende', 'What learners experience and decide'),
 		useWhen: [
-			t('Produces formación a escala, con varios equipos y proveedores.', 'You produce training at scale, with several teams and vendors.'),
-			t('Debes demostrar cumplimiento ante un tercero.', 'You must demonstrate compliance to a third party.')
+			t('Produces muchos cursos a la vez, con varios equipos y proveedores.', 'You produce many courses at once, with several teams and vendors.'),
+			t('Tienes que demostrarle a un tercero que cumpliste.', 'You have to show a third party that you complied.')
 		],
 		bemWhen: [
-			t('La gente termina el curso y nada cambia en el trabajo.', 'People finish the course and nothing changes at work.'),
-			t('Quieres que el error enseñe en lugar de restar nota.', 'You want mistakes to teach instead of lowering a grade.')
+			t('La gente termina el curso, recibe su certificado y en el trabajo todo sigue igual.', 'People finish the course, get their certificate and everything at work stays the same.'),
+			t('Quieres que equivocarse le enseñe algo a la persona, sin bajarle la nota.', 'You want getting it wrong to teach people something, without lowering their mark.')
 		],
 		together: [
-			t('Conserva ADDIE como plan del proyecto.', 'Keep ADDIE as your project plan.'),
-			t('En el diseño, sustituye la lista de temas por decisiones que alguien debe tomar.', 'In design, replace the topic list with decisions someone has to make.'),
-			t('Prueba un prototipo jugable antes de producir, y evalúa lo que la gente hace.', 'Test a playable prototype before production, and evaluate what people do.')
+			t('Quédate con ADDIE como plan del proyecto.', 'Keep ADDIE as your project plan.'),
+			t('En la fase de diseño, cambia la lista de temas por decisiones que alguien tenga que tomar.', 'In the design phase, swap the list of topics for decisions someone has to make.'),
+			t('Prueba un prototipo que se pueda jugar antes de producir, y evalúa lo que la gente hace con él.', 'Try a prototype people can play before you produce, and evaluate what they do with it.')
 		],
 		brief: t(
-			'Ordena quién produce qué y cuándo. El curso sale a tiempo, y puede seguir siendo el mismo curso.',
-			'It sets who produces what and when. The course ships on time, and it may still be the same course.'
+			'Ordena quién produce qué y cuándo. El curso sale a tiempo, aunque puede seguir siendo el mismo curso que nadie recuerda.',
+			'It sorts out who produces what and when. The course comes out on time, although it may still be the same course nobody remembers.'
 		),
 		bridge: [
-			{ theirs: t('Análisis', 'Analysis'), bem: t('Se suma una pregunta: ¿qué motivo propio tendría la persona?', 'One more question: what reason of their own would people have?') },
+			{ theirs: t('Análisis', 'Analysis'), bem: t('Agregamos una pregunta: ¿qué razón propia tendría la persona?', 'We add a question: what reason of their own would people have?') },
 			{ theirs: t('Diseño', 'Design'), bem: t('Objetivos convertidos en metas, decisiones y feedback.', 'Objectives turned into goals, decisions and feedback.') },
 			{ theirs: t('Desarrollo', 'Development'), bem: t('Prototipos que se juegan antes de producir.', 'Prototypes people play before production.') },
 			{ theirs: t('Implementación', 'Implementation'), bem: t('La experiencia cambia desde el inicio hasta el uso experto.', 'The experience changes from first contact to expert use.') },
-			{ theirs: t('Evaluación', 'Evaluation'), bem: t('Ocurre dentro del juego: cada error es información.', 'It happens inside the game: every mistake is information.') }
+			{ theirs: t('Evaluación', 'Evaluation'), bem: t('Pasa dentro del mismo juego, porque cada error trae información.', 'It happens inside the game itself, because every mistake brings information.') }
 		],
 		sources: [
 			{ label: 'Molenda (2003) · In Search of the Elusive ADDIE Model', url: 'https://doi.org/10.1002/pfi.4930420508' },
@@ -589,16 +589,16 @@ export const bemRow = {
 	kind: t('Disciplina de diseño de sistemas', 'A systems design discipline'),
 	question: t('¿Qué sistema haría que alguien quiera seguir sin premios?', 'What system would make someone want to go on without prizes?'),
 	evidenceShort: t('Apoyado en SDT y en más de diez años de práctica', 'Built on SDT and over ten years of practice'),
-	missing: t('No es un test ni garantiza resultados: propone hipótesis que se prueban', 'It is not a test and guarantees nothing: it offers hypotheses to be tested'),
+	missing: t('No trae un test ni garantiza resultados. Propone hipótesis, y hay que probarlas.', 'It brings no test and guarantees no results. It proposes hypotheses, and they have to be tested.'),
 	brief: t(
-		'Diseña una ronda donde alguien busca el accidente antes de que ocurra, decide, ve la consecuencia y quiere intentarlo otra vez.',
-		'It designs a round where someone looks for the accident before it happens, decides, sees the consequence and wants another try.'
+		'Diseña una ronda en la que alguien busca el accidente antes de que ocurra, decide, ve la consecuencia y pide que lo dejen intentarlo otra vez.',
+		'It designs a round where someone looks for the accident before it happens, decides, sees the consequence and asks to be allowed another go.'
 	)
 };
 
 export const briefText = t(
-	'Una planta tiene un curso de seguridad obligatorio. Todos lo terminan, casi nadie lo recuerda.',
-	'A plant runs a mandatory safety course. Everyone finishes it, hardly anyone remembers it.'
+	'Una planta tiene un curso de seguridad obligatorio. Todo el mundo lo termina y casi nadie se acuerda de lo que decía.',
+	'A plant has a compulsory safety course. Everyone finishes it and hardly anyone remembers what it said.'
 );
 
 /* ── «¿Qué necesitas resolver?» ───────────────────────────────────────── */
@@ -617,29 +617,29 @@ export const compareFaq: { q: T; a: T }[] = [
 	{
 		q: t('¿Cuál es el mejor framework de gamificación?', 'What is the best gamification framework?'),
 		a: t(
-			'Depende de la pregunta. Octalysis sirve para auditar motivaciones, Hexad para conocer audiencias, 6D para ordenar un proyecto, MDA para analizar juegos y SDT para fundamentar el diseño. BEM sirve para diseñar el sistema completo: metas, feedback y lo que queda cuando se apagan los premios.',
-			'It depends on the question. Octalysis is good for auditing motivations, Hexad for understanding audiences, 6D for organising a project, MDA for analysing games and SDT for grounding the design. BEM is for designing the whole system: goals, feedback and what remains when the prizes are switched off.'
+			'Depende de lo que quieras resolver. Octalysis sirve para revisar motivaciones, Hexad para conocer a tu audiencia, 6D para ordenar un proyecto, MDA para analizar juegos y la SDT para darle fundamento al diseño. BEM te sirve cuando ya toca diseñar el sistema completo, con sus metas, su feedback y lo que queda cuando se apagan los premios.',
+			'It depends on what you want to solve. Octalysis is good for reviewing motivations, Hexad for getting to know your audience, 6D for putting a project in order, MDA for analysing games and SDT for giving your design a foundation. BEM helps when it is time to design the whole system, with its goals, its feedback and what is left when the prizes are switched off.'
 		)
 	},
 	{
 		q: t('¿En qué se diferencian BEM y Octalysis?', 'How do BEM and Octalysis differ?'),
 		a: t(
-			'Octalysis identifica qué motivaciones activa un producto. BEM parte de una motivación y diseña el ciclo de metas y feedback que la sostiene. Se pueden usar juntos: primero la auditoría, después el diseño.',
-			'Octalysis identifies which motivations a product triggers. BEM starts from a motivation and designs the cycle of goals and feedback that sustains it. They can be used together: audit first, design second.'
+			'Octalysis te ayuda a ver qué motivaciones activa un producto. BEM arranca desde una motivación y diseña el ciclo de metas y feedback que la mantiene viva. Se llevan bien: primero revisas con uno y después diseñas con el otro.',
+			'Octalysis helps you see which motivations a product activates. BEM starts from a motivation and designs the loop of goals and feedback that keeps it alive. They get along well: first you review with one and then you design with the other.'
 		)
 	},
 	{
 		q: t('¿BEM reemplaza a la Teoría de la Autodeterminación?', 'Does BEM replace Self-Determination Theory?'),
 		a: t(
-			'No. BEM se apoya en ella. La SDT explica qué necesita una persona para actuar por voluntad propia, y BEM ayuda a convertir esa explicación en decisiones de diseño.',
-			'No. BEM builds on it. SDT explains what people need to act of their own free will, and BEM helps turn that explanation into design decisions.'
+			'No, BEM se apoya en ella. La SDT explica qué necesita una persona para actuar porque quiere, y BEM ayuda a convertir esa explicación en decisiones de diseño.',
+			'No, BEM builds on it. SDT explains what people need in order to act because they want to, and BEM helps turn that explanation into design decisions.'
 		)
 	},
 	{
 		q: t('¿Se pueden combinar varios frameworks?', 'Can you combine several frameworks?'),
 		a: t(
-			'Sí, y suele ser lo mejor, porque resuelven problemas distintos. Conviene que uno solo gobierne el diseño del sistema y los demás informen decisiones puntuales.',
-			'Yes, and it is usually the best option, because they solve different problems. It helps to let a single one govern the system design while the others inform specific decisions.'
+			'Sí, y muchas veces es lo mejor, porque cada uno resuelve un problema distinto. Te recomendamos que uno solo mande en el diseño del sistema y que los demás te ayuden con decisiones puntuales.',
+			'Yes, and it is often the best option, because each one solves a different problem. We recommend that only one is in charge of the system’s design and the others help you with specific decisions.'
 		)
 	}
 ];

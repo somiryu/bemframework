@@ -14,11 +14,11 @@
 				hit: 'de aciertos',
 				read: (d: number, a: number, w: number) =>
 					d < 10
-						? 'Las dos cuentan lo mismo: está empezando.'
+						? 'Por ahora las dos dicen lo mismo, porque la persona está empezando.'
 						: w - a < 12
-							? 'Empiezan a separarse. La de la derecha se entera primero.'
+							? 'Empiezan a separarse, y la de la derecha se entera primero.'
 							: w < 75
-								? 'La persona ya mejoró. El promedio de siempre sigue cargando los errores de la primera semana.'
+								? 'La persona ya mejoró, pero el promedio de siempre sigue cargando los errores de la primera semana.'
 								: `Hoy acierta casi siempre. El promedio dice ${Math.round(a)} %, y con ese dato alguien le asignaría otra vez el curso básico.`,
 				table: 'Ver los datos',
 				th: ['Día', 'Aciertos de 10', 'Desde el día 1', 'Últimos cinco'],
@@ -30,11 +30,11 @@
 				hit: 'correct',
 				read: (d: number, a: number, w: number) =>
 					d < 10
-						? 'Both say the same: they are just starting.'
+						? 'For now both say the same, because the person is just starting.'
 						: w - a < 12
-							? 'They begin to separate. The one on the right notices first.'
+							? 'They begin to separate, and the one on the right notices first.'
 							: w < 75
-								? 'The person has already improved. The all-time average still carries the errors of the first week.'
+								? 'The person has already improved, but the all-time average still carries the errors of the first week.'
 								: `Today they are right almost every time. The average says ${Math.round(a)}%, and with that figure someone would send them back to the basic course.`,
 				table: 'See the data',
 				th: ['Day', 'Correct out of 10', 'Since day 1', 'Last five'],

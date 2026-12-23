@@ -12,7 +12,7 @@
 				got: ['Medallas', 'Herramientas'],
 				tool: ['Lupa', 'Archivo', 'Contacto', 'Método'],
 				out: ['16 pasos. El último caso te costó lo mismo que el primero.', '10 pasos. El último caso lo resolviste de uno.'],
-				end: 'La medalla dice que terminaste. La herramienta cambia lo que puedes hacer después, y por eso dan ganas de abrir otro caso. BEM llama a lo primero cierre de ciclo y a lo segundo bucle funcional.',
+				end: 'La medalla te dice que terminaste. Con la herramienta el siguiente caso te sale más fácil, y por eso dan ganas de abrirlo. A lo primero lo llamamos cierre de ciclo, y a lo segundo, bucle funcional.',
 				reset: 'Volver a empezar'
 			},
 			en: {
@@ -24,7 +24,7 @@
 				got: ['Medals', 'Tools'],
 				tool: ['Lens', 'Archive', 'Contact', 'Method'],
 				out: ['16 steps. The last case cost you as much as the first.', '10 steps. You solved the last case in one go.'],
-				end: 'The medal says you finished. The tool changes what you can do next, and that is why you want to open another case. BEM calls the first a cycle closer and the second a functional loop.',
+				end: 'The medal tells you that you finished. With the tool the next case is easier, and that is why you want to open it. We call the first a cycle closer, and the second a functional loop.',
 				reset: 'Start again'
 			}
 		}[lang]

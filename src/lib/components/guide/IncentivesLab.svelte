@@ -16,14 +16,14 @@
 				yn: ['Sí', 'No'],
 				head: { never: 'No la premies', no: 'Todavía no', yes: 'Sí, con fecha de salida', wait: 'Responde las cinco preguntas' },
 				why: {
-					0: 'Es un gesto por los demás. Un premio lo convierte en una tarea y le quita el sentido. Muestra a quién le sirvió.',
-					1: 'Si pide criterio, el premio empuja a la respuesta rápida. Usa retos y retroalimentación sobre la calidad.',
-					2: 'Un premio pierde fuerza con el tiempo y después hay que subirlo. Acórtalo, o diseña un motivo que dure más que él.',
-					3: 'La gente va a mejorar el número, no el trabajo. Cambia lo que se cuenta antes de premiarlo.',
-					4: 'Pagar por algo que ya gusta puede apagar ese gusto. Pregunta qué lo hace agradable y protégelo.'
+					0: 'La gente lo hace por los demás. Con un premio se vuelve una tarea y pierde el sentido. Muéstrale a quién le sirvió.',
+					1: 'Si la acción pide criterio, el premio empuja a la gente a la respuesta rápida. Prueba con retos y con feedback sobre la calidad.',
+					2: 'El premio va perdiendo fuerza y después te toca subirlo. Hazlo más corto, o diseña una razón que dure más que él.',
+					3: 'La gente va a mejorar el número y se va a olvidar del trabajo. Antes de poner un premio, cambia lo que cuentas.',
+					4: 'Si le pagas a alguien por lo que ya le gusta, puede dejar de gustarle. Pregunta por qué lo disfruta y cuida eso.'
 				} as Record<number, string>,
-				yes: 'La tarea lo admite. Decide desde ahora qué va a sostener la conducta cuando el premio termine, y anúncialo desde el principio.',
-				note: 'Es una lectura para conversar con tu equipo, no un veredicto.'
+				yes: 'Esta tarea aguanta un premio. Piensa desde ahora por qué seguiría la gente cuando se acabe, y avisa desde el comienzo que se va a acabar.',
+				note: 'Úsalo para conversar con tu equipo. La decisión sigue siendo de ustedes.'
 			},
 			en: {
 				pick: 'The action',
@@ -38,14 +38,14 @@
 				yn: ['Yes', 'No'],
 				head: { never: 'Don’t attach a prize', no: 'Not yet', yes: 'Yes, with an end date', wait: 'Answer the five questions' },
 				why: {
-					0: 'It is a gesture towards others. A prize turns it into a task and takes its meaning away. Show who it helped.',
-					1: 'If it calls for judgement, a prize pushes people to the quick answer. Use challenges and feedback on quality.',
-					2: 'A prize loses strength over time and then has to grow. Shorten it, or design a motive that outlasts it.',
-					3: 'People will improve the number, not the work. Change what you count before you reward it.',
-					4: 'Paying for something people already enjoy can switch off that enjoyment. Ask what makes it pleasant and protect it.'
+					0: 'People do it for others. With a prize it turns into a task and loses its meaning. Show them who it helped.',
+					1: 'If the action calls for judgement, a prize pushes people to the quick answer. Try challenges and feedback on quality.',
+					2: 'The prize loses strength and then you have to raise it. Make it shorter, or design a reason that outlasts it.',
+					3: 'People will improve the number and forget about the work. Before putting a prize on it, change what you count.',
+					4: 'If you pay someone for what they already like, they may stop liking it. Ask why they enjoy it and look after that.'
 				} as Record<number, string>,
-				yes: 'The task allows it. Decide now what will sustain the behaviour when the prize ends, and say so from the start.',
-				note: 'It is a reading to discuss with your team, not a verdict.'
+				yes: 'This task can take a prize. Start thinking now about why people would go on when it ends, and tell them from the start that it will end.',
+				note: 'Use it to talk it over with your team. The decision is still yours.'
 			}
 		}[lang]
 	);

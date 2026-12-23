@@ -6,7 +6,7 @@
 		{
 			es: {
 				rounds: ['Ronda 1: el error castiga', 'Ronda 2: el error enseña'],
-				rule: ['Cada candado se abre con un número del 1 al 9.', 'Los números son nuevos. El reto es el mismo.'],
+				rule: ['Cada candado se abre con un número del 1 al 9.', 'Cambiamos los números. El reto es el mismo.'],
 				lock: (n: number) => `Candado ${n} de 3`,
 				start: 'Escoge un número.',
 				bad: 'Incorrecto. Vuelves al primer candado.',
@@ -15,17 +15,17 @@
 				help: 'Llevas varios intentos: te descartamos los que ya no pueden ser.',
 				ok: 'Se abrió.',
 				quit: 'Me rindo',
-				quitNote: 'Rendirse también es un resultado, y aquí es uno razonable.',
+				quitNote: 'Rendirse también es un resultado, y con estas reglas nos parece muy razonable.',
 				next: 'Pasar a la ronda 2',
 				gave: 'Lo dejaste',
 				won: 'Abriste los tres',
 				tries: (n: number) => (n === 1 ? '1 error' : `${n} errores`),
-				end: 'El candado era igual de difícil. En la primera ronda cada error te costó el avance y no te enseñó nada. En la segunda, cada error te acercó. Eso se decide al diseñar.',
+				end: 'Los candados eran igual de difíciles. En la primera ronda cada error te devolvió al comienzo sin explicarte nada, y en la segunda te fue acercando. Esa diferencia la decide quien diseña.',
 				again: 'Jugar de nuevo'
 			},
 			en: {
 				rounds: ['Round 1: errors punish', 'Round 2: errors teach'],
-				rule: ['Each lock opens with a number from 1 to 9.', 'The numbers are new. The challenge is the same.'],
+				rule: ['Each lock opens with a number from 1 to 9.', 'We changed the numbers. The challenge is the same.'],
 				lock: (n: number) => `Lock ${n} of 3`,
 				start: 'Pick a number.',
 				bad: 'Incorrect. Back to the first lock.',
@@ -34,12 +34,12 @@
 				help: 'You have tried several times: we ruled out the ones it can’t be.',
 				ok: 'It opened.',
 				quit: 'I give up',
-				quitNote: 'Giving up is a result too, and a reasonable one here.',
+				quitNote: 'Giving up is a result too, and with these rules we find it very reasonable.',
 				next: 'Go to round 2',
 				gave: 'You gave up',
 				won: 'You opened all three',
 				tries: (n: number) => (n === 1 ? '1 error' : `${n} errors`),
-				end: 'The lock was just as hard. In the first round each error cost you your progress and taught you nothing. In the second, each error brought you closer. That is decided at the design stage.',
+				end: 'The locks were just as hard. In the first round each error sent you back to the start without explaining anything, and in the second it brought you closer. Whoever designs it decides that difference.',
 				again: 'Play again'
 			}
 		}[lang]

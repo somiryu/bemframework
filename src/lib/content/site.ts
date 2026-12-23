@@ -44,13 +44,13 @@ export const clients = [
 	{
 		name: 'Bancolombia',
 		unit: 'Volta',
-		descriptor: { es: 'Banca — equipo de innovación', en: 'Banking — innovation team' },
+		descriptor: { es: 'Banca, equipo de innovación', en: 'Banking, innovation team' },
 		anonymous: { es: 'Banco líder en Colombia', en: 'Leading Colombian bank' }
 	},
 	{
 		name: 'Totto',
 		unit: 'Innovación',
-		descriptor: { es: 'Retail — equipo de innovación', en: 'Retail — innovation team' },
+		descriptor: { es: 'Retail, equipo de innovación', en: 'Retail, innovation team' },
 		anonymous: { es: 'Marca global de retail', en: 'Global retail brand' }
 	},
 	{

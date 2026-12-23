@@ -26,9 +26,9 @@
 				off: 'Apaga los premios',
 				on: 'Vuelve a encenderlos',
 				people: 'personas activas',
-				hintOn: 'Los dos sistemas parecen funcionar igual de bien. Apaga los premios.',
-				hintOff: 'Los puntos traen gente. No la hacen quedarse.',
-				note: 'Simulación conceptual: ilustra la tesis, no son datos medidos.',
+				hintOn: 'Los dos sistemas parecen funcionar igual de bien. Prueba a apagar los premios.',
+				hintOff: 'Los puntos trajeron a mucha gente, y casi toda se fue con ellos.',
+				note: 'Es una simulación para mostrar la idea, así que no la leas como datos medidos.',
 				aria: 'Simulación: dos grupos de personas alrededor de dos sistemas. Al apagar los premios, el de puntos se vacía y el de BEM se mantiene.'
 			},
 			en: {
@@ -37,9 +37,9 @@
 				off: 'Switch the prizes off',
 				on: 'Switch them back on',
 				people: 'active people',
-				hintOn: 'Both systems seem to work equally well. Switch the prizes off.',
-				hintOff: 'Points bring people in. They don’t make them stay.',
-				note: 'Conceptual simulation: it illustrates the thesis, it is not measured data.',
+				hintOn: 'Both systems seem to work equally well. Try switching the prizes off.',
+				hintOff: 'Points brought in plenty of people, and almost all of them left with the points.',
+				note: 'This is a simulation to show the idea, so don’t read it as measured data.',
 				aria: 'Simulation: two groups of people around two systems. When prizes are switched off, the points one empties and the BEM one holds.'
 			}
 		}[lang]

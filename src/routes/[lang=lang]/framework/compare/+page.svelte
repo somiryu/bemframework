@@ -26,10 +26,10 @@
 		{
 			es: {
 				title: 'BEM frente a Octalysis, Hexad, 6D, MDA, SDT, Hook y ADDIE | Comparativa',
-				desc: 'Comparativa investigada de siete modelos de gamificación, motivación y diseño: qué responde cada uno, qué evidencia tiene, qué deja abierto y cómo combinarlo con BEM.',
+				desc: 'Comparamos siete modelos de gamificación, motivación y diseño: para qué sirve cada uno, qué evidencia tiene, qué deja abierto y cómo usarlo junto con BEM.',
 				eyebrow: 'Comparar',
 				h1: '¿Qué framework de gamificación necesitas?',
-				answer: 'Los frameworks de gamificación responden preguntas distintas. Octalysis audita motivaciones, Hexad describe audiencias, 6D ordena un proyecto, MDA analiza juegos, la SDT explica la motivación, Hook forma hábitos y ADDIE organiza cursos. BEM diseña el sistema de metas y feedback que sigue funcionando cuando se acaban los premios.',
+				answer: 'Cada uno sirve para algo distinto. Octalysis revisa motivaciones, Hexad describe audiencias, 6D ordena un proyecto, MDA analiza juegos, la SDT explica la motivación, Hook forma hábitos y ADDIE organiza cursos. BEM entra cuando hay que diseñar las metas y el feedback para que la gente siga ahí cuando se acaben los premios.',
 				reviewed: 'Investigado, con fuentes citadas',
 				needQ: '¿Qué necesitas resolver?',
 				start: 'Empieza con',
@@ -39,16 +39,16 @@
 				tableQ: '¿Qué responde cada modelo, y qué deja abierto?',
 				cols: ['Modelo', 'Qué es', 'La pregunta que responde', 'Evidencia', 'Lo que deja abierto'],
 				lensQ: 'Un mismo encargo, ocho lentes',
-				lensNote: 'Ejemplo ilustrativo, no es un proyecto de cliente.',
-				faqQ: 'Preguntas frecuentes',
-				bias: 'Esta comparación la escribe el equipo de BEM. Por eso cada ficha cita sus fuentes, corrige la crítica injusta más común al otro modelo y separa lo que está documentado de lo que es nuestra lectura.'
+				lensNote: 'Es un encargo inventado para poder comparar.',
+				faqQ: 'Lo que suelen preguntarnos',
+				bias: 'Somos el equipo de BEM, así que tenemos un favorito. Para compensarlo citamos las fuentes en cada ficha, corregimos la crítica injusta que más se le hace al otro modelo y te avisamos cuando algo es lectura nuestra.'
 			},
 			en: {
 				title: 'BEM vs. Octalysis, Hexad, 6D, MDA, SDT, Hook and ADDIE | Comparison',
-				desc: 'A researched comparison of seven gamification, motivation and design models: what each one answers, its evidence, what it leaves open and how to combine it with BEM.',
+				desc: 'We compare seven gamification, motivation and design models: what each one is for, its evidence, what it leaves open and how to use it together with BEM.',
 				eyebrow: 'Compare',
 				h1: 'Which gamification framework do you need?',
-				answer: 'Gamification frameworks answer different questions. Octalysis audits motivations, Hexad describes audiences, 6D organises a project, MDA analyses games, SDT explains motivation, Hook builds habits and ADDIE organises courses. BEM designs the system of goals and feedback that keeps working once the prizes run out.',
+				answer: 'Each one is good for something different. Octalysis reviews motivations, Hexad describes audiences, 6D puts a project in order, MDA analyses games, SDT explains motivation, Hook builds habits and ADDIE organises courses. BEM comes in when you need to design the goals and the feedback so that people are still there once the prizes run out.',
 				reviewed: 'Researched, with sources cited',
 				needQ: 'What do you need to solve?',
 				start: 'Start with',
@@ -58,9 +58,9 @@
 				tableQ: 'What does each model answer, and what does it leave open?',
 				cols: ['Model', 'What it is', 'The question it answers', 'Evidence', 'What it leaves open'],
 				lensQ: 'One brief, eight lenses',
-				lensNote: 'Illustrative example, not a client project.',
-				faqQ: 'Frequently asked questions',
-				bias: 'This comparison is written by the BEM team. That is why each entry cites its sources, corrects the most common unfair criticism of the other model and separates what is documented from what is our reading.'
+				lensNote: 'It is a made-up brief, so that we can compare.',
+				faqQ: 'What people usually ask us',
+				bias: 'We are the BEM team, so we have a favourite. To make up for it we cite the sources in every entry, correct the most common unfair criticism of the other model and tell you when something is our own reading.'
 			}
 		}[lang]
 	);

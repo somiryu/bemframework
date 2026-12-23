@@ -17,11 +17,11 @@
 					['«En el caso dos se equivocó, y yo sé por qué.»', '«Dora me mostró qué revisar.»', '«Ya sabemos para qué sirve y para qué no.»']
 				],
 				res: [
-					['Dicen que sí y nada cambia', 'El beneficio es real, pero lo contaste como una resta. Nadie sabe qué papel le queda.'],
-					['Mucho uso, poco cambio', 'Premiaste la actividad y eso obtuviste. El tablero está en verde y el trabajo sigue igual.'],
-					['Hay de qué hablar', 'Cada quien conserva su criterio y gana una tarea nueva: juzgar a la herramienta. No garantiza la adopción, pero abre la conversación correcta.']
+					['Dicen que sí y nada cambia', 'El beneficio es real, pero lo contaste como algo que les quitan. Nadie sabe qué papel le queda.'],
+					['Mucho uso, poco cambio', 'Premiaste la actividad, así que ahora tienes mucha actividad. El tablero está en verde y el trabajo sigue igual.'],
+					['Hay de qué hablar', 'Cada persona conserva su criterio y gana una tarea nueva, que es juzgar a la herramienta. Eso no garantiza que la adopten, pero ya están conversando sobre lo que importa.']
 				],
-				note: 'Situación y personajes ficticios. Es una hipótesis de diseño para probar en un piloto.'
+				note: 'La situación y los personajes son inventados. Tómalo como una hipótesis para probar en un piloto.'
 			},
 			en: {
 				ask: 'How do you introduce it?',
@@ -37,11 +37,11 @@
 					['“It got case two wrong, and I know why.”', '“Dora showed me what to check.”', '“Now we know what it is good for and what it isn’t.”']
 				],
 				res: [
-					['They say yes and nothing changes', 'The benefit is real, but you told it as a subtraction. Nobody knows what role is left for them.'],
-					['A lot of use, little change', 'You gave credit for activity and that is what you got. The dashboard is green and the work is the same.'],
-					['There is something to talk about', 'Everyone keeps their judgement and gains a new task: judging the tool. It does not guarantee adoption, but it opens the right conversation.']
+					['They say yes and nothing changes', 'The benefit is real, but you told it as something being taken from them. Nobody knows what role is left for them.'],
+					['A lot of use, little change', 'You gave prizes for activity, so now you have plenty of activity. The dashboard is green and the work is the same.'],
+					['There is something to talk about', 'Everyone keeps their judgement and gains a new task, which is judging the tool. That doesn’t guarantee they will adopt it, but they are already talking about what matters.']
 				],
-				note: 'Fictional situation and characters. It is a design hypothesis to test in a pilot.'
+				note: 'The situation and the characters are made up. Take it as a hypothesis to test in a pilot.'
 			}
 		}[lang]
 	);

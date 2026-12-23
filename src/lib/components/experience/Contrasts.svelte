@@ -9,8 +9,8 @@
 	const v = $derived(bem ? c.bem : c.points);
 	const t = $derived(
 		{
-			es: { a: 'Con puntos', b: 'Con BEM', g: 'Meta', f: 'Feedback', r: 'Lo que piensa la persona', note: 'Ejemplos ilustrativos, no son proyectos de clientes.', pick: 'Encargo' },
-			en: { a: 'With points', b: 'With BEM', g: 'Goal', f: 'Feedback', r: 'What the person thinks', note: 'Illustrative examples, not client projects.', pick: 'Brief' }
+			es: { a: 'Con puntos', b: 'Con BEM', g: 'Meta', f: 'Feedback', r: 'Lo que piensa la persona', note: 'Son ejemplos inventados para mostrar la diferencia.', pick: 'Encargo' },
+			en: { a: 'With points', b: 'With BEM', g: 'Goal', f: 'Feedback', r: 'What the person thinks', note: 'These are made-up examples to show the difference.', pick: 'Brief' }
 		}[lang]
 	);
 </script>

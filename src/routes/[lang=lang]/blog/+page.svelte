@@ -15,27 +15,27 @@
 		{
 			en: {
 				title: 'Articles on Systemic Gamification Design | BEM',
-				desc: 'Long-form writing on behaviour design, feedback loops, and why lazy gamification fails — from the practice behind the BEM framework.',
+				desc: 'Long-form writing on behaviour design, feedback loops, and why lazy gamification fails, written by the creator of the BEM framework.',
 				eyebrow: 'Writing',
 				header: 'Articles',
-				lede: 'Notes from the practice, not a content calendar: what breaks in real projects, why the obvious fix is usually the wrong one, and how the BEM framework came to be shaped the way it is.',
+				lede: 'I write here about what breaks in real projects, why the first fix that comes to mind is usually the wrong one, and how BEM came to be the way it is. I don’t follow a calendar, so I only publish when I have something to say.',
 				searchPlaceholder: 'Search articles…',
 				all: 'All',
 				readTime: 'min read',
 				by: 'By',
-				noResults: 'No articles match that search.'
+				noResults: 'We couldn’t find any articles for that search. Try another word.'
 			},
 			es: {
 				title: 'Artículos sobre Diseño de Gamificación Sistémica | BEM',
-				desc: 'Textos largos sobre diseño de comportamiento, bucles de feedback y por qué falla la gamificación perezosa — desde la práctica detrás del marco BEM.',
+				desc: 'Textos largos sobre diseño de comportamiento, bucles de feedback y por qué falla la gamificación perezosa, escritos por el creador del framework BEM.',
 				eyebrow: 'Escritura',
 				header: 'Artículos',
-				lede: 'Notas desde la práctica, no un calendario de contenido: qué se rompe en proyectos reales, por qué el arreglo obvio suele ser el equivocado, y cómo llegó el marco BEM a tener la forma que tiene.',
+				lede: 'Aquí escribo sobre lo que se daña en los proyectos reales, por qué el primer arreglo que a uno se le ocurre suele ser el equivocado, y cómo BEM llegó a ser lo que es. No sigo un calendario, así que publico cuando tengo algo que decir.',
 				searchPlaceholder: 'Buscar artículos…',
 				all: 'Todos',
 				readTime: 'min de lectura',
 				by: 'Por',
-				noResults: 'Ningún artículo coincide con esa búsqueda.'
+				noResults: 'No encontramos artículos con esa búsqueda. Prueba con otra palabra.'
 			}
 		}[lang]
 	);

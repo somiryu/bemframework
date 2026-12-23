@@ -10,12 +10,12 @@
 				again: 'Lanzar otra vez',
 				wait: ['', 'Rueda…', 'Lanzamiento registrado. Te avisamos.'],
 				after: [
-					'Llegó antes de que pudieras esperar algo. Sirve para confirmar que el botón funciona.',
-					'Durante dos segundos quisiste que cayera un número. Esa expectativa no estaba en el dado: la creó la espera.',
-					'Llegó el resultado de hace un rato. Es correcto, y ya no te sirve para nada.'
+					'Llegó antes de que pudieras esperar algo. Te sirve para saber que el botón funciona.',
+					'Durante dos segundos quisiste que cayera un número. Esa expectativa la creó la espera, porque el dado es el mismo.',
+					'Llegó el resultado de hace un rato. Es correcto, y a estas alturas ya no te sirve para nada.'
 				],
 				intro: ['El número aparece al instante.', 'El dado rueda antes de caer.', 'El resultado llega cuando ya estás en otra cosa.'],
-				end: 'Tres dados iguales y tres experiencias. Tardar no fue el problema: el problema fue llegar cuando ya no importaba.'
+				end: 'Lanzaste tres dados iguales y viviste tres cosas distintas. Que el segundo tardara te dio ganas de ver el número. El tercero llegó cuando ya no te importaba.'
 			},
 			en: {
 				names: ['Immediate', 'Deferred', 'Late'],
@@ -23,12 +23,12 @@
 				again: 'Roll again',
 				wait: ['', 'Rolling…', 'Roll recorded. We’ll let you know.'],
 				after: [
-					'It arrived before you could expect anything. Useful to confirm the button works.',
-					'For two seconds you wanted a number to come up. That anticipation wasn’t in the die: the wait created it.',
-					'The result from a while ago has arrived. It is correct, and no longer any use to you.'
+					'It arrived before you could expect anything. It is useful for knowing that the button works.',
+					'For two seconds you wanted a number to come up. The wait created that anticipation, because the die is the same.',
+					'The result from a while ago has arrived. It is correct, and by now it is no use to you at all.'
 				],
 				intro: ['The number appears at once.', 'The die rolls before it lands.', 'The result arrives when you are doing something else.'],
-				end: 'Three identical dice and three experiences. Taking time wasn’t the problem: arriving once it no longer mattered was.'
+				end: 'You rolled three identical dice and lived three different things. The second one took its time and made you want to see the number. The third arrived when you no longer cared.'
 			}
 		}[lang]
 	);

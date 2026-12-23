@@ -25,8 +25,8 @@
 				alt: 'Otra forma de diseñarlo',
 				sources: 'Fuentes',
 				next: 'Siguiente expediente',
-				change: 'Prueba otra opción: cada camino mueve algo distinto.',
-				all: 'Leer los tres expedientes sin jugar'
+				change: 'Prueba otra opción y mira qué cambia.',
+				all: 'Prefiero leer los tres expedientes'
 			},
 			en: {
 				file: 'Case file',
@@ -36,8 +36,8 @@
 				alt: 'Another way to design it',
 				sources: 'Sources',
 				next: 'Next case file',
-				change: 'Try another option: each path moves something different.',
-				all: 'Read all three case files without playing'
+				change: 'Try another option and see what changes.',
+				all: 'I’d rather read the three case files'
 			}
 		}[lang]
 	);

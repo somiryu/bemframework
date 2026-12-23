@@ -12,23 +12,23 @@
 				],
 				labels: ['Recorrido', 'Encuadre', 'Canal', 'La puerta'],
 				route: {
-					meseta: ['Un comienzo sin amenazas', 'Un espacio pequeño donde ya se puede hacer todo y nada sale mal. Después se suma una idea a la vez.', 'La primera pantalla de Super Mario Bros.'],
-					unfold: ['Funciones que aparecen de a una', 'Una regla nueva por sesión o por semana, y sólo cuando la anterior ya se usa sin pensar.', 'Papers, Please entrega una regla nueva cada día.'],
-					academy: ['Una academia antes de entrar', 'Se practica con casos ficticios, dentro de la historia, antes de tocar el sistema real.', '']
+					meseta: ['Un comienzo sin amenazas', 'Un espacio pequeño en el que ya puedes hacer de todo y nada sale mal. Después agregas una idea a la vez.', 'La primera pantalla de Super Mario Bros.'],
+					unfold: ['Funciones que aparecen de a una', 'Una regla nueva por sesión o por semana, y sólo cuando la anterior ya les sale sin pensar.', 'Papers, Please entrega una regla nueva cada día.'],
+					academy: ['Una academia antes de entrar', 'La gente practica con casos ficticios, dentro de la historia, antes de tocar el sistema real.', '']
 				},
 				frame: {
-					id: ['Identidad primero', 'La persona elige quién va a ser aquí, y con eso entiende para qué está.', 'World of Warcraft empieza por crear tu personaje.'],
-					diss: ['Una contradicción', 'Un caso que su método habitual no resuelve. Abre la pregunta sin decirle que no sabe.', '']
+					id: ['Identidad primero', 'La persona escoge quién va a ser aquí, y así entiende para qué vino.', 'World of Warcraft empieza por crear tu personaje.'],
+					diss: ['Una contradicción', 'Un caso que no se resuelve con su método de siempre. Le abre la pregunta sin que tengas que decirle que no sabe.', '']
 				},
 				chan: {
-					env: ['El entorno enseña', 'El primer uso correcto es casi inevitable, y nadie tiene que explicarlo.', 'En Plants vs. Zombies al principio sólo te alcanza para un girasol.'],
-					help: ['Ayuda que aparece cuando hace falta', 'Se muestra al rato, cuando la mayoría ya resolvió. Quien va bien nunca la ve.', 'RimWorld marca una lección como aprendida cuando la usas.']
+					env: ['El entorno enseña', 'Es casi imposible no usarlo bien la primera vez, y nadie tuvo que explicarlo.', 'En Plants vs. Zombies al principio sólo te alcanza para un girasol.'],
+					help: ['Ayuda que aparece cuando hace falta', 'Aparece al rato, cuando la mayoría ya resolvió. Quien va bien nunca la ve.', 'RimWorld marca una lección como aprendida cuando la usas.']
 				},
 				skip: ' Quien demuestre que ya sabe puede saltársela.',
 				must: ' Que nada de lo que pase aquí toque la nota, el sueldo ni la reputación.',
-				door: ['Una puerta que se note', 'Decide qué va a hacer sola la persona para darla por adentro, y conviértelo en un momento: ve el sistema completo y elige su primera meta.', 'En Fallout 3 se abre la puerta del refugio y aparece el mundo.'],
+				door: ['Una puerta que se note', 'Decide qué va a hacer sola la persona para que puedas decir que ya entró. Dale su momento: que vea el sistema completo y escoja su primera meta.', 'En Fallout 3 se abre la puerta del refugio y aparece el mundo.'],
 				eg: 'Un ejemplo:',
-				note: 'Viene del análisis de 72 videojuegos. Llevarlo a tu contexto es una hipótesis: pruébala con cinco personas antes de construir.'
+				note: 'La sacamos de analizar 72 videojuegos. Llevarla a tu contexto es una hipótesis, así que pruébala con cinco personas antes de construir.'
 			},
 			en: {
 				qs: [
@@ -39,23 +39,23 @@
 				],
 				labels: ['Route', 'Frame', 'Channel', 'The door'],
 				route: {
-					meseta: ['A start without threats', 'A small space where everything is already possible and nothing goes wrong. Then one idea at a time.', 'The first screen of Super Mario Bros.'],
-					unfold: ['Features that appear one at a time', 'One new rule per session or week, and only once the previous one is used without thinking.', 'Papers, Please hands out one new rule each day.'],
+					meseta: ['A start without threats', 'A small space where you can already do everything and nothing goes wrong. Then you add one idea at a time.', 'The first screen of Super Mario Bros.'],
+					unfold: ['Features that appear one at a time', 'One new rule per session or week, and only once the previous one comes without thinking.', 'Papers, Please hands out one new rule each day.'],
 					academy: ['An academy before going in', 'People practise with fictional cases, inside the story, before touching the real system.', '']
 				},
 				frame: {
-					id: ['Identity first', 'People choose who they will be here, and that tells them what they are here for.', 'World of Warcraft starts by creating your character.'],
-					diss: ['A contradiction', 'A case their usual method can’t solve. It opens the question without telling them they don’t know.', '']
+					id: ['Identity first', 'People choose who they are going to be here, and that tells them why they came.', 'World of Warcraft starts by creating your character.'],
+					diss: ['A contradiction', 'A case their usual method can’t solve. It opens the question without you having to tell them they don’t know.', '']
 				},
 				chan: {
-					env: ['The environment teaches', 'The first correct use is almost inevitable, and nobody has to explain it.', 'In Plants vs. Zombies you can only afford one sunflower at first.'],
-					help: ['Help that appears when needed', 'It shows up after a while, once most people have solved it. Those doing well never see it.', 'RimWorld marks a lesson as learned when you use it.']
+					env: ['The environment teaches', 'It is almost impossible not to use it well the first time, and nobody had to explain it.', 'In Plants vs. Zombies you can only afford one sunflower at first.'],
+					help: ['Help that appears when needed', 'It turns up after a while, once most people have solved it. Those doing well never see it.', 'RimWorld marks a lesson as learned when you use it.']
 				},
 				skip: ' Anyone who shows they already know can skip it.',
 				must: ' Nothing that happens here should touch grades, pay or reputation.',
-				door: ['A door people notice', 'Decide what the person will do alone to count as inside, and make it a moment: they see the whole system and choose their first goal.', 'In Fallout 3 the vault door opens and the world appears.'],
+				door: ['A door people notice', 'Decide what the person will do alone so that you can say they are in. Give them their moment: let them see the whole system and choose their first goal.', 'In Fallout 3 the vault door opens and the world appears.'],
 				eg: 'An example:',
-				note: 'It comes from an analysis of 72 video games. Taking it to your context is a hypothesis: test it with five people before you build.'
+				note: 'We drew it from an analysis of 72 video games. Taking it to your context is a hypothesis, so test it with five people before you build.'
 			}
 		}[lang]
 	);

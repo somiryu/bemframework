@@ -29,8 +29,8 @@
 
 	const t = $derived(
 		{
-			es: { guide: 'Guía de diseño', of: `Tema ${n + 1} de ${guideOrder.length}`, reviewed: 'Revisado contra el BEM Brain', check: 'Revisa tu diseño', checkLede: 'Si respondes que no a alguna, ahí hay algo que probar.', faq: 'Preguntas frecuentes', read: 'Lecturas académicas', blog: 'En el blog', terms: 'En el glosario', next: 'Sigue por aquí', help: '¿Quieres revisarlo con alguien?', cta: 'Contar mi proyecto', all: 'Ver los once temas' },
-			en: { guide: 'Design guide', of: `Topic ${n + 1} of ${guideOrder.length}`, reviewed: 'Reviewed against the BEM Brain', check: 'Review your design', checkLede: 'If you answer no to any of these, there is something to test.', faq: 'Frequently asked questions', read: 'Academic reading', blog: 'On the blog', terms: 'In the glossary', next: 'Where to go next', help: 'Want to review it with someone?', cta: 'Tell me about my project', all: 'See the eleven topics' }
+			es: { guide: 'Guía de diseño', of: `Tema ${n + 1} de ${guideOrder.length}`, reviewed: 'Actualizado', check: 'Revisa tu diseño', checkLede: 'Si a alguna respondes que no, ya sabes qué probar primero.', faq: 'Lo que suelen preguntarnos', read: 'Lecturas académicas', blog: 'En el blog', terms: 'En el glosario', next: 'Sigue por aquí', help: '¿Quieres revisarlo con alguien?', cta: 'Contar mi proyecto', all: 'Ver los once temas' },
+			en: { guide: 'Design guide', of: `Topic ${n + 1} of ${guideOrder.length}`, reviewed: 'Updated', check: 'Review your design', checkLede: 'If you answer no to any of these, you know what to test first.', faq: 'What people usually ask us', read: 'Academic reading', blog: 'On the blog', terms: 'In the glossary', next: 'Where to go next', help: 'Want to review it with someone?', cta: 'Tell me about my project', all: 'See the eleven topics' }
 		}[lang]
 	);
 	const schema = $derived([

@@ -36,34 +36,34 @@
 			es: {
 				seoTitle: 'Academia OMIE: curso gamificado para aprender el framework BEM',
 				seoDesc:
-					'La Academia OMIE es un curso gamificado de siete misiones para aprender diseño motivacional con el framework BEM: drivers, modelo GFR, ciclos de aprendizaje, metas, atención, decisiones y evaluación.',
+					'La Academia OMIE es un curso gamificado de siete misiones para aprender a diseñar con BEM: drivers, modelo GFR, ciclos de aprendizaje, metas, atención, decisiones y evaluación.',
 				hub: 'Juegos de aprendizaje',
 				eyebrow: 'Curso gamificado',
-				howTitle: '¿Cómo funciona cada misión?',
-				missionsTitle: '¿Qué se aprende en las siete misiones?',
+				howTitle: '¿Qué se hace en cada misión?',
+				missionsTitle: '¿Qué aprendes en las siete misiones?',
 				mentor: 'Mentor',
 				join: 'Entrar con mi código de clase',
 				code: 'Código de clase',
 				enter: 'Entrar',
-				faqTitle: 'Preguntas frecuentes',
+				faqTitle: 'Lo que suelen preguntarnos',
 				cta: 'Llevar la Academia a mi organización',
-				essay: 'Lee el ensayo que sustenta su arquitectura pedagógica'
+				essay: 'Lee el ensayo en el que se apoya el curso'
 			},
 			en: {
 				seoTitle: 'OMIE Academy: a gamified course for learning the BEM framework',
 				seoDesc:
-					'The OMIE Academy is a seven-mission gamified course for learning motivational design with the BEM framework: drivers, the GFR model, learning cycles, goals, attention, decisions and assessment.',
+					'The OMIE Academy is a gamified course of seven missions for learning to design with BEM: drivers, the GFR model, learning cycles, goals, attention, decisions and assessment.',
 				hub: 'Learning games',
 				eyebrow: 'Gamified course',
-				howTitle: 'How does each mission work?',
-				missionsTitle: 'What do the seven missions cover?',
+				howTitle: 'What do you do in each mission?',
+				missionsTitle: 'What do you learn in the seven missions?',
 				mentor: 'Mentor',
 				join: 'Join with my class code',
 				code: 'Class code',
 				enter: 'Join',
-				faqTitle: 'Frequently asked questions',
+				faqTitle: 'What people usually ask us',
 				cta: 'Bring the Academy to my organisation',
-				essay: 'Read the essay behind its pedagogical architecture'
+				essay: 'Read the essay the course builds on'
 			}
 		}[lang]
 	);
@@ -238,6 +238,7 @@
 	}
 	.join__row input {
 		flex: 1;
+		width: 100%; /* sin esto, el ancho propio del campo ensancha la columna en celular */
 		min-width: 0;
 		font-family: var(--f-mono);
 		letter-spacing: 0.1em;

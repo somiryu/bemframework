@@ -77,7 +77,7 @@
 				entonces: 'entonces es más probable que',
 				first: 'Lo primero que probaría esta semana',
 				watch: 'Lo que vigilaría',
-				watchT: 'Quién deja de venir y qué dice. Pregúntales antes de cambiar el diseño.',
+				watchT: 'Quién deja de venir y qué te dice. Pregúntale antes de cambiar el diseño.',
 				whoL: '¿Con quién lo vas a probar? (opcional)',
 				whoP: 'Ej.: con las doce personas de mi equipo de soporte',
 				copy: 'Copiar',
@@ -88,7 +88,7 @@
 				invited: 'Alguien te compartió este diseño. Hazlo pasar los 90 días y mejóralo.',
 				you: 'Y a ti, mientras jugabas, te movió:',
 				youB: 'Ver cómo está diseñado',
-				note: 'Simulación ilustrativa: las personas son ficticias y las reglas vienen de los principios de BEM, no de datos medidos. Con gente real, tu diseño es una hipótesis.',
+				note: 'Las personas son inventadas y las reglas salen de los principios de BEM, así que no hay datos medidos detrás. Con gente real, tu diseño es una hipótesis.',
 				canvas: 'Sesenta personas alrededor de tu sistema. Cada color es el driver que más busca cada una.',
 				chart: 'Personas activas del día 0 al día 90'
 			},
@@ -130,7 +130,7 @@
 				entonces: 'then it is more likely that they',
 				first: 'What I would test first this week',
 				watch: 'What I would keep an eye on',
-				watchT: 'Who stops coming and what they say. Ask them before you change the design.',
+				watchT: 'Who stops coming and what they tell you. Ask them before you change the design.',
 				whoL: 'Who will you test it with? (optional)',
 				whoP: 'E.g. the twelve people on my support team',
 				copy: 'Copy',
@@ -141,7 +141,7 @@
 				invited: 'Someone shared this design with you. Run it through the 90 days and improve it.',
 				you: 'And you, while playing, were moved by:',
 				youB: 'See how it is designed',
-				note: 'Illustrative simulation: the people are fictional and the rules come from BEM principles, not measured data. With real people, your design is a hypothesis.',
+				note: 'The people are made up and the rules come from BEM principles, so there is no measured data behind them. With real people, your design is a hypothesis.',
 				canvas: 'Sixty people around your system. Each colour is the driver each person looks for most.',
 				chart: 'Active people from day 0 to day 90'
 			}

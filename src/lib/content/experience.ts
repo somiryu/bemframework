@@ -46,30 +46,30 @@ export const caseFiles: CaseFile[] = [
 		name: 'Uber',
 		place: { es: 'Equipos de ingeniería · 2026', en: 'Engineering teams · 2026' },
 		situation: {
-			es: 'Uber quiere que sus ingenieros adopten herramientas de programación con IA. La dirección parte de una idea razonable: si la gente las usa más, será más productiva. Falta decidir cómo impulsar el cambio.',
-			en: 'Uber wants its engineers to adopt AI coding tools. Leadership starts from a reasonable idea: the more people use them, the more productive they will be. What is left is deciding how to drive the change.'
+			es: 'Uber quiere que sus ingenieros empiecen a programar con IA. La dirección cree que mientras más la usen, más productivos van a ser, y suena razonable. Falta decidir cómo animar a la gente.',
+			en: 'Uber wants its engineers to start coding with AI. Leadership believes that the more they use it, the more productive they will be, and that sounds reasonable. What is left is deciding how to get people going.'
 		},
 		question: { es: '¿Qué pondrías en marcha?', en: 'What would you launch?' },
 		options: [
 			{
 				label: { es: 'Una tabla de posiciones por uso de IA', en: 'A leaderboard of AI usage' },
 				effect: {
-					es: 'La adopción sube rápido y es fácil de medir. Pero la tabla premia el consumo: quien quiera subir sólo tiene que gastar más, produzca algo útil o no.',
-					en: 'Adoption climbs fast and is easy to measure. But the board prizes consumption: to move up you only have to spend more, whether or not you produce anything useful.'
+					es: 'El uso sube rápido y es facilísimo de medir. El problema es que la tabla premia el gasto, así que para subir basta con gastar más, hayas producido algo útil o no.',
+					en: 'Usage climbs fast and is very easy to measure. The problem is that the board prizes spending, so all you need to climb is to spend more, whether or not you produced anything useful.'
 				}
 			},
 			{
 				label: { es: 'Una meta corta: usarla en tres tareas esta semana', en: 'A short goal: use it on three tasks this week' },
 				effect: {
-					es: 'Tiene techo. La gente prueba, descubre dónde le sirve y no gana nada por usarla de más. Después hace falta otra señal que hable de resultados.',
-					en: 'It has a ceiling. People try it, find out where it helps and gain nothing from overusing it. Afterwards you need another signal, one about results.'
+					es: 'Como tiene un límite, la gente la prueba, descubre dónde le sirve y no gana nada por usarla de más. Después va a hacer falta otra señal, que ya hable de resultados.',
+					en: 'Since it has a limit, people try it, find out where it helps and gain nothing from overusing it. Later on you will need another signal, one that talks about results.'
 				}
 			},
 			{
 				label: { es: 'Mostrar a cada equipo qué cambió en su trabajo', en: 'Show each team what changed in its work' },
 				effect: {
-					es: 'El feedback habla de lo que importa: errores resueltos, tiempo de ciclo. Es más lento de construir, y obliga a definir antes qué significa «productivo».',
-					en: 'Feedback speaks about what matters: bugs solved, cycle time. It is slower to build, and it forces you to define “productive” first.'
+					es: 'El feedback habla de lo que le importa al equipo: errores resueltos, tiempo de ciclo. Es más lento de construir, y antes hay que ponerse de acuerdo en qué significa «productivo».',
+					en: 'The feedback talks about what the team cares about: bugs solved, cycle time. It takes longer to build, and first you all have to agree on what “productive” means.'
 				}
 			}
 		],
@@ -78,12 +78,12 @@ export const caseFiles: CaseFile[] = [
 			en: 'Uber ran an internal leaderboard ranking teams by total AI usage. According to its CTO, the 2026 budget for two of those tools ran out in four months. In May the COO publicly questioned whether the spending showed in the product. In August the company called that phase over.'
 		},
 		lens: {
-			es: 'Nadie hizo trampa: la gente jugó el juego que le pusieron. Cuando una medida se vuelve la meta, deja de medir. La tabla contaba consumo y el objetivo era producir mejor.',
-			en: 'Nobody cheated: people played the game they were given. When a measure becomes the goal, it stops measuring. The board counted consumption, and the aim was to produce better work.'
+			es: 'Aquí nadie hizo trampa, la gente jugó el juego que le pusieron. La tabla contaba consumo y la empresa quería producir mejor. En cuanto una medida se convierte en la meta, deja de servir para medir.',
+			en: 'Nobody cheated here, people played the game they were given. The board counted consumption and the company wanted better work. As soon as a measure becomes the goal, it is no longer any good for measuring.'
 		},
 		alternative: {
-			es: 'Una meta de arranque con techo y, después, señales atadas a resultados que se puedan verificar. Y que quien diseña el incentivo vea también lo que cuesta.',
-			en: 'A starter goal with a ceiling and, after that, signals tied to results that can be verified. And whoever designs the incentive should also see what it costs.'
+			es: 'Pondríamos una meta de arranque con límite y después señales atadas a resultados que se puedan verificar. También haríamos que quien diseña el incentivo vea lo que está costando.',
+			en: 'We would set a starter goal with a limit and, after that, signals tied to results that can be verified. We would also make sure that whoever designs the incentive sees what it is costing.'
 		},
 		principle: { es: 'Ley de Goodhart', en: 'Goodhart’s law' },
 		sources: [
@@ -96,44 +96,44 @@ export const caseFiles: CaseFile[] = [
 		name: 'Waze',
 		place: { es: 'App de navegación', en: 'Navigation app' },
 		situation: {
-			es: 'Waze funciona porque los conductores avisan de choques, huecos y retenes. Avisar ayuda a otros y le cuesta atención a quien conduce. Necesitas que la gente lo siga haciendo.',
-			en: 'Waze works because drivers report crashes, potholes and checkpoints. Reporting helps others and costs the driver some attention. You need people to keep doing it.'
+			es: 'Waze funciona porque los conductores avisan de choques, huecos y retenes. Avisar ayuda a los demás, aunque le pide algo de atención a quien conduce. Necesitas que lo sigan haciendo.',
+			en: 'Waze works because drivers report crashes, potholes and checkpoints. Reporting helps everyone else, although it asks the driver for some attention. You need them to keep doing it.'
 		},
-		question: { es: '¿Cómo sostienes los reportes?', en: 'How do you keep the reports coming?' },
+		question: { es: '¿Cómo haces para que sigan avisando?', en: 'How do you keep them reporting?' },
 		options: [
 			{
 				label: { es: 'Puntos, niveles y una tabla por reportar', en: 'Points, levels and a leaderboard for reporting' },
 				effect: {
-					es: 'Al principio todo el mundo reporta más. Con el tiempo, avisar deja de sentirse como ayudar y pasa a sentirse como puntuar. Si los puntos aburren, ya no queda otro motivo.',
-					en: 'At first everyone reports more. Over time, reporting stops feeling like helping and starts feeling like scoring. If the points get boring, no other motive is left.'
+					es: 'Al principio todo el mundo reporta más. Con el tiempo, avisar se va pareciendo menos a ayudar y más a sumar puntos, y el día en que los puntos aburren ya no queda otra razón para hacerlo.',
+					en: 'At first everyone reports more. Over time, reporting feels less like helping and more like scoring, and the day the points get boring there is no other reason left to do it.'
 				}
 			},
 			{
 				label: { es: 'Decirle a cada quien a cuántos ayudó', en: 'Tell each person how many they helped' },
 				effect: {
-					es: 'El aviso conserva su sentido: ves que tu reporte cambió la ruta de alguien. Apoya el vínculo, que era el motivo original.',
-					en: 'The report keeps its meaning: you see that yours changed someone’s route. It supports relatedness, which was the original motive.'
+					es: 'Ves que tu aviso le cambió la ruta a alguien, y eso le habla al vínculo, que era la razón por la que avisabas.',
+					en: 'You see that your report changed someone’s route, and that speaks to relatedness, which was the reason you were reporting.'
 				}
 			},
 			{
 				label: { es: 'Pedir el reporte de forma obligatoria', en: 'Make reporting mandatory' },
 				effect: {
-					es: 'Lo que era un gesto se vuelve una tarea. La gente cumple con lo mínimo o reporta cualquier cosa para poder seguir.',
-					en: 'What was a gesture becomes a chore. People do the minimum, or report anything just to move on.'
+					es: 'Lo que hacías por amabilidad se vuelve una tarea más. La gente cumple con lo mínimo, o reporta cualquier cosa para que la dejen seguir.',
+					en: 'What you did out of kindness becomes one more chore. People do the minimum, or report anything at all just to be allowed to move on.'
 				}
 			}
 		],
 		happened: {
-			es: 'Waze usó puntos, niveles y tabla de posiciones durante años. Después sacó la tabla de la app y la dejó en una página web aparte. La empresa lo explicó como un paso hacia un sistema nuevo, no como un fracaso.',
-			en: 'Waze used points, levels and a leaderboard for years. It later took the board out of the app and left it on a separate web page. The company described this as a step towards a new system, not as a failure.'
+			es: 'Waze usó puntos, niveles y tabla de posiciones durante años. Después sacó la tabla de la app y la dejó en una página web aparte. La empresa lo explicó como un paso hacia un sistema nuevo, así que no hay que leerlo como un fracaso.',
+			en: 'Waze used points, levels and a leaderboard for years. It later took the board out of the app and left it on a separate web page. The company described this as a step towards a new system, so it shouldn’t be read as a failure.'
 		},
 		lens: {
-			es: 'Nuestra lectura: a una acción que se hacía por los demás se le puso encima el molde de un videojuego. En un sistema colaborativo el valor nace de aportar, y la lógica de acumular lo desgasta.',
-			en: 'Our reading: an action people did for others had a video game template placed on top of it. In a collaborative system value comes from contributing, and the logic of accumulating wears it down.'
+			es: 'Nuestra lectura es que a algo que la gente hacía por los demás le pusieron encima el molde de un videojuego. En un sistema colaborativo el valor está en aportar, y acumular puntos lo va desgastando.',
+			en: 'Our reading is that something people did for others had a video game template put on top of it. In a collaborative system the value is in contributing, and piling up points wears it down.'
 		},
 		alternative: {
-			es: 'Feedback dentro del mismo viaje: cuánto tiempo ahorraste, a quién le sirvió tu aviso y qué avisos de otros te sirvieron a ti.',
-			en: 'Feedback within the same trip: how much time you saved, who your report helped and which reports from others helped you.'
+			es: 'Daríamos el feedback dentro del mismo viaje: cuánto tiempo ahorraste, a quién le sirvió tu aviso y qué avisos de otros te sirvieron a ti.',
+			en: 'We would give the feedback within the same trip: how much time you saved, who your report helped and which reports from others helped you.'
 		},
 		principle: { es: 'Sobrejustificación', en: 'Overjustification' },
 		sources: [
@@ -146,30 +146,30 @@ export const caseFiles: CaseFile[] = [
 		name: 'Disneyland',
 		place: { es: 'Lavandería de los hoteles · reportado en 2011', en: 'Hotel laundry · reported in 2011' },
 		situation: {
-			es: 'En la lavandería de los hoteles se quiere mejorar el ritmo de trabajo. Hasta ahora la productividad se anotaba en papel. Vas a instalar pantallas y debes decidir qué muestran.',
-			en: 'The hotel laundry wants to improve its working pace. Until now, productivity was tracked on paper. You are about to install screens and must decide what they show.'
+			es: 'Los hoteles quieren mejorar el ritmo de su lavandería. Hasta ahora la productividad se anotaba en papel. Te piden instalar unas pantallas y tienes que decidir qué va a salir en ellas.',
+			en: 'The hotels want to improve the pace of their laundry. Until now, productivity was tracked on paper. You are asked to install some screens and have to decide what goes on them.'
 		},
 		question: { es: '¿Qué pones en la pantalla?', en: 'What goes on the screen?' },
 		options: [
 			{
 				label: { es: 'El ritmo de cada persona, con nombre y color', en: 'Each person’s pace, with name and colour' },
 				effect: {
-					es: 'Todos ven quién va en rojo, todo el día. Quien no alcanza el ritmo del más rápido aprende que esforzarse no cambia nada, y recorta por donde no debe.',
-					en: 'Everyone sees who is in red, all day long. Those who cannot match the fastest learn that effort changes nothing, and cut corners where they should not.'
+					es: 'Todos ven quién va en rojo, todo el día. Quien no alcanza al más rápido aprende que esforzarse no cambia nada, y empieza a recortar por donde no debería.',
+					en: 'Everyone sees who is in red, all day long. People who can’t catch up with the fastest learn that trying harder changes nothing, and start cutting corners where they shouldn’t.'
 				}
 			},
 			{
 				label: { es: 'El avance del turno completo', en: 'The progress of the whole shift' },
 				effect: {
-					es: 'La meta es compartida y nadie queda expuesto. Falta una señal personal para que cada quien sepa cómo va.',
-					en: 'The goal is shared and nobody is exposed. A personal signal is still missing, so each person knows how they are doing.'
+					es: 'La meta es de todos y nadie queda expuesto. Eso sí, falta algo que le diga a cada quien cómo va.',
+					en: 'The goal belongs to everyone and nobody is exposed. That said, something is missing to tell each person how they are doing.'
 				}
 			},
 			{
 				label: { es: 'Nada público: cada quien ve su propia mejora', en: 'Nothing public: each person sees their own progress' },
 				effect: {
-					es: 'La comparación es contigo mismo. Informa sin castigar y deja una vía para recuperarse de un mal día.',
-					en: 'You compare yourself with yourself. It informs without punishing and leaves a way to recover from a bad day.'
+					es: 'Te comparas contigo. Sabes cómo vas sin que nadie te castigue, y si tuviste un mal día lo puedes recuperar.',
+					en: 'You compare yourself with yourself. You know how you are doing without being punished for it, and you can make up for a bad day.'
 				}
 			}
 		],
@@ -178,12 +178,12 @@ export const caseFiles: CaseFile[] = [
 			en: 'The screens compared each worker with their colleagues: green for keeping pace, yellow for slowing down, red for falling behind. Employees called it “the electronic whip”. Union organisers said people were skipping bathroom breaks and that injuries went up.'
 		},
 		lens: {
-			es: 'Una tabla pública y permanente no mide productividad: mide y castiga la posición. En un juego la gente se va. En un trabajo no puede irse, así que compensa con atajos peligrosos.',
-			en: 'A public, permanent board does not measure productivity: it measures and punishes position. In a game, people leave. At work they cannot, so they compensate with dangerous shortcuts.'
+			es: 'Una tabla pública que nunca se apaga termina midiendo quién va de último, y castigándolo. Si fuera un juego, esa persona se iría. Como es su trabajo, se queda y busca atajos peligrosos.',
+			en: 'A public board that is never switched off ends up measuring who comes last, and punishing them. If it were a game, that person would leave. Since it is their job, they stay and look for dangerous shortcuts.'
 		},
 		alternative: {
-			es: 'Comparar a cada persona con su propio historial, en privado, entre grupos de condiciones parecidas y siempre con una forma de recuperarse.',
-			en: 'Compare each person with their own history, in private, among groups with similar conditions and always with a way to recover.'
+			es: 'Compararíamos a cada persona con su propio historial, en privado, entre grupos con condiciones parecidas y siempre con una forma de recuperarse.',
+			en: 'We would compare each person with their own history, in private, among groups with similar conditions and always with a way to recover.'
 		},
 		principle: { es: 'Indefensión aprendida', en: 'Learned helplessness' },
 		sources: [
@@ -211,12 +211,12 @@ export const driverDetails: Record<DriverSlug, DriverDetail> = {
 		voice: { es: '«Esto es más grande que yo.»', en: '“This is bigger than me.”' },
 		book: { es: 'Un ensayo político, religioso o cultural.', en: 'A political, religious or cultural essay.' },
 		design: {
-			es: 'Misiones comunes en las que el esfuerzo de todos desbloquea un hito, y roles con significado dentro de la historia.',
-			en: 'Shared missions where everyone’s effort unlocks a milestone, and roles that mean something within the story.'
+			es: 'Prueba con misiones comunes, en las que el esfuerzo de todos desbloquea algo, y con roles que signifiquen algo dentro de la historia.',
+			en: 'Try shared missions, where everyone’s effort unlocks something, and roles that mean something within the story.'
 		},
 		breaks: {
-			es: 'Se rompe cuando el sistema pide actuar en contra de los propios valores.',
-			en: 'It breaks when the system asks people to act against their own values.'
+			es: 'Se daña cuando el sistema te pide actuar en contra de lo que crees.',
+			en: 'It is spoiled when the system asks you to act against what you believe.'
 		}
 	},
 	discovery: {
@@ -224,12 +224,12 @@ export const driverDetails: Record<DriverSlug, DriverDetail> = {
 		voice: { es: '«¿Qué habrá detrás de esto?»', en: '“I wonder what is behind this.”' },
 		book: { es: 'Una crónica o un libro de datos curiosos.', en: 'A travel chronicle or a book of curious facts.' },
 		design: {
-			es: 'Mapas que se revelan poco a poco, acertijos que piden deducir y herramientas para crear.',
-			en: 'Maps revealed little by little, puzzles that call for deduction and tools to create with.'
+			es: 'Prueba con mapas que se van revelando, acertijos en los que haya que deducir y herramientas para crear.',
+			en: 'Try maps that reveal themselves bit by bit, puzzles that call for deduction and tools to create with.'
 		},
 		breaks: {
-			es: 'Se rompe cuando todo es predecible. También cuando hay tantas opciones que nadie sabe por dónde empezar.',
-			en: 'It breaks when everything is predictable. Also when there are so many options that nobody knows where to start.'
+			es: 'Se daña cuando todo es predecible, y también cuando hay tantas opciones que nadie sabe por dónde empezar.',
+			en: 'It is spoiled when everything is predictable, and also when there are so many options that nobody knows where to start.'
 		}
 	},
 	empowerment: {
@@ -237,12 +237,12 @@ export const driverDetails: Record<DriverSlug, DriverDetail> = {
 		voice: { es: '«Aquí decido yo.»', en: '“This is my call.”' },
 		book: { es: 'Un manual de «cómo hacerlo tú mismo».', en: 'A do-it-yourself manual.' },
 		design: {
-			es: 'Decisiones con consecuencias visibles, votaciones que cambian el entorno y herramientas que se desbloquean.',
-			en: 'Choices with visible consequences, votes that change the environment and tools to unlock.'
+			es: 'Prueba con decisiones que tengan consecuencias a la vista, votaciones que cambien el entorno y herramientas por desbloquear.',
+			en: 'Try decisions with consequences people can see, votes that change the environment and tools to unlock.'
 		},
 		breaks: {
-			es: 'Se rompe cuando la competencia es injusta o cuando elegir no cambia nada.',
-			en: 'It breaks when competition is unfair or when choosing changes nothing.'
+			es: 'Se daña cuando la competencia es injusta o cuando da lo mismo qué escojas.',
+			en: 'It is spoiled when the competition is unfair or when it makes no difference what you choose.'
 		}
 	},
 	mastery: {
@@ -250,12 +250,12 @@ export const driverDetails: Record<DriverSlug, DriverDetail> = {
 		voice: { es: '«Ayer no me salía. Hoy sí.»', en: '“Yesterday I couldn’t. Today I can.”' },
 		book: { es: 'Un tratado para dominar un tema a fondo.', en: 'A treatise for mastering a subject in depth.' },
 		design: {
-			es: 'Retos que crecen contigo, feedback que dice qué ajustar y capacidades nuevas que se ganan con práctica.',
-			en: 'Challenges that grow with you, feedback that says what to adjust and new abilities earned through practice.'
+			es: 'Prueba con retos que crezcan con la persona, feedback que le diga qué ajustar y capacidades nuevas que se ganen practicando.',
+			en: 'Try challenges that grow with people, feedback that tells them what to adjust and new abilities they earn by practising.'
 		},
 		breaks: {
-			es: 'Se rompe cuando se deja de ver el progreso, o cuando se trata a un experto como novato.',
-			en: 'It breaks when progress can no longer be seen, or when an expert is treated like a novice.'
+			es: 'Se daña cuando ya no ves tu progreso, o cuando te tratan como novato y llevas años en esto.',
+			en: 'It is spoiled when you can no longer see your progress, or when they treat you like a beginner and you have been at it for years.'
 		}
 	},
 	relatedness: {
@@ -263,12 +263,12 @@ export const driverDetails: Record<DriverSlug, DriverDetail> = {
 		voice: { es: '«No quiero fallarles.»', en: '“I don’t want to let them down.”' },
 		book: { es: 'Una guía para entenderse mejor con otros.', en: 'A guide to getting along better with others.' },
 		design: {
-			es: 'Retos que sólo salen con roles distintos, regalos entre personas y metas de comunidad.',
-			en: 'Challenges that need different roles, gifts between people and community goals.'
+			es: 'Prueba con retos que necesiten roles distintos, regalos entre personas y metas de toda la comunidad.',
+			en: 'Try challenges that need different roles, gifts between people and goals for the whole community.'
 		},
 		breaks: {
-			es: 'Se rompe cuando el sistema enfrenta a quienes debían ayudarse, o deja a la gente sola.',
-			en: 'It breaks when the system pits people against those they should be helping, or leaves them alone.'
+			es: 'Se daña cuando el sistema pone a pelear a quienes deberían ayudarse, o cuando deja a la gente sola.',
+			en: 'It is spoiled when the system sets people who should be helping each other against one another, or leaves them on their own.'
 		}
 	},
 	efficiency: {
@@ -276,12 +276,12 @@ export const driverDetails: Record<DriverSlug, DriverDetail> = {
 		voice: { es: '«Lo mismo, en la mitad del tiempo.»', en: '“Same result, half the time.”' },
 		book: { es: '«Cómo hacerse millonario en poco tiempo».', en: '“How to get rich fast.”' },
 		design: {
-			es: 'Recursos limitados que administrar, automatizaciones que se ganan y caminos cortos sin fricción.',
-			en: 'Limited resources to manage, automations to earn and short paths without friction.'
+			es: 'Prueba con recursos limitados que haya que administrar, automatizaciones que se ganen y caminos cortos.',
+			en: 'Try limited resources to manage, automations to earn and short paths.'
 		},
 		breaks: {
-			es: 'Se rompe cuando lo acumulado pierde valor o cuando la métrica se vuelve la meta.',
-			en: 'It breaks when what was accumulated loses value, or when the metric becomes the goal.'
+			es: 'Se daña cuando lo que acumulaste pierde valor, o cuando la métrica se vuelve la meta.',
+			en: 'It is spoiled when what you built up loses its value, or when the metric becomes the goal.'
 		}
 	},
 	hedonism: {
@@ -289,12 +289,12 @@ export const driverDetails: Record<DriverSlug, DriverDetail> = {
 		voice: { es: '«Qué gusto da usar esto.»', en: '“This just feels good to use.”' },
 		book: { es: 'Un libro de arte o para colorear.', en: 'An art book or a colouring book.' },
 		design: {
-			es: 'Movimiento, sonido y tacto cuidados; espacios que se decoran o se ordenan por el puro gusto.',
-			en: 'Careful motion, sound and touch; spaces to decorate or tidy for the sheer pleasure of it.'
+			es: 'Prueba cuidando el movimiento, el sonido y el tacto, y con espacios que la gente pueda decorar u ordenar porque sí.',
+			en: 'Try taking care of motion, sound and touch, and offer spaces people can decorate or tidy just because.'
 		},
 		breaks: {
-			es: 'Se rompe con ruido y saturación. Y el placer se gasta: hay que renovarlo.',
-			en: 'It breaks with noise and clutter. And pleasure wears off: it has to be renewed.'
+			es: 'Se daña con el ruido y la saturación. Además el placer se gasta, así que hay que renovarlo.',
+			en: 'It is spoiled by noise and clutter. Pleasure also wears off, so you have to renew it.'
 		}
 	}
 };
@@ -306,11 +306,11 @@ export const spectrum: {
 	activities: { id: string; name: T; scenes: T[] }[];
 } = {
 	stages: [
-		{ key: 'M', name: { es: 'Misión', en: 'Mission' }, note: { es: 'Voluntaria y con propósito.', en: 'Voluntary and purposeful.' } },
-		{ key: 'C', name: { es: 'Reto', en: 'Challenge' }, note: { es: 'Difícil, pero al alcance.', en: 'Hard, but within reach.' } },
-		{ key: 'P', name: { es: 'Placer', en: 'Pleasure' }, note: { es: 'Se hace por gusto.', en: 'Done for its own sake.' } },
-		{ key: 'F', name: { es: 'Farming', en: 'Farming' }, note: { es: 'Se hace por lo que deja.', en: 'Done for what it yields.' } },
-		{ key: 'T', name: { es: 'Tarea', en: 'Task' }, note: { es: 'Se hace para evitar un problema.', en: 'Done to avoid trouble.' } }
+		{ key: 'M', name: { es: 'Misión', en: 'Mission' }, note: { es: 'Lo haces porque te importa.', en: 'You do it because you care.' } },
+		{ key: 'C', name: { es: 'Reto', en: 'Challenge' }, note: { es: 'Es difícil, pero crees que puedes.', en: 'It is hard, but you think you can.' } },
+		{ key: 'P', name: { es: 'Placer', en: 'Pleasure' }, note: { es: 'Lo haces porque te gusta.', en: 'You do it because you like it.' } },
+		{ key: 'F', name: { es: 'Farming', en: 'Farming' }, note: { es: 'Lo haces por lo que te deja.', en: 'You do it for what it gets you.' } },
+		{ key: 'T', name: { es: 'Tarea', en: 'Task' }, note: { es: 'Lo haces para evitarte un problema.', en: 'You do it to stay out of trouble.' } }
 	],
 	activities: [
 		{
