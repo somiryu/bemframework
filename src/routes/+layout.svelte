@@ -33,6 +33,10 @@
 				{ label: lang === 'en' ? 'What is BEM?' : '¿Qué es BEM?', href: `/${lang}/framework` },
 				{ label: lang === 'en' ? 'The seven drivers' : 'Los siete drivers', href: `/${lang}/framework#drivers` },
 				{ label: lang === 'en' ? 'Design guide' : 'Guía de diseño', href: `/${lang}/framework/guide` },
+				{
+					label: lang === 'en' ? 'Essay: beyond points and badges' : 'Ensayo: más allá de puntos e insignias',
+					href: `/${lang}/academy/manifesto`
+				},
 				{ label: lang === 'en' ? 'Glossary' : 'Glosario', href: `/${lang}/framework/glossary` },
 				{ label: lang === 'en' ? 'Compare' : 'Comparar', href: `/${lang}/framework/compare` }
 			]
